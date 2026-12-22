@@ -15,12 +15,12 @@ import {
 function ResumeHeading({ children }) {
   return (
     <h3
-      className="relative inline-block text-lg font-extrabold text-[#1E2022] mb-4"
+      className="relative inline-block text-lg font-extrabold text-charcoal mb-4"
       style={{ fontFamily: 'var(--font-display)' }}
     >
       <span className="relative z-10">{children}</span>
       <span
-        className="absolute left-0 right-0 bottom-0.5 h-2 bg-[#3D5E6B]/22 -z-0 rounded-full"
+        className="absolute left-0 right-0 bottom-0.5 h-2 bg-accent/55 -z-0 rounded-full"
         aria-hidden="true"
       />
     </h3>
@@ -45,7 +45,8 @@ export default function About() {
     >
       {/* Faint rounded square outline */}
       <div
-        className="hidden lg:block absolute right-[-3rem] top-24 w-56 h-56 rounded-[36px] border border-[#1E2022]/8 pointer-events-none z-0"
+        data-anim="decor-shape"
+        className="hidden lg:block absolute right-[-3rem] top-24 w-56 h-56 rounded-[36px] border border-charcoal/10 pointer-events-none z-0"
         aria-hidden="true"
       />
 
@@ -60,25 +61,24 @@ export default function About() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 xl:gap-20 items-start">
           {/* Left Column: Portrait + Let's Work Together */}
-          <div className="lg:col-span-5 flex flex-col gap-9">
-            {/* Portrait with calm stone backdrop & subtle slate detail */}
+          <div data-scroll-col className="lg:col-span-5 flex flex-col gap-9">
+            {/* Portrait with soft neutral backdrop & flat amber detail */}
             <div
               data-anim="about-portrait"
-              className="relative bg-[#E1DFD8] border border-[#CBC7BE]/70 rounded-[28px] p-5 sm:p-7 overflow-hidden"
+              className="relative bg-surface border border-rule rounded-[28px] p-5 sm:p-7 overflow-hidden"
             >
               <span
-                className="w-20 h-20 rounded-full bg-[#3D5E6B]/18 absolute -top-6 -left-6"
+                className="w-20 h-20 rounded-full bg-accent/45 absolute -top-6 -left-6"
                 aria-hidden="true"
               />
               <span
-                className="w-16 h-1.5 rounded-full bg-[#3D5E6B] absolute top-4 right-6"
+                className="w-16 h-1.5 rounded-full bg-accent absolute top-4 right-6"
                 aria-hidden="true"
               />
-              <div className="relative z-10 aspect-[3/3.75] w-[86%] mx-auto rounded-[22px] overflow-hidden bg-[#36393C]">
+              <div className="relative z-10 aspect-[3/3.75] w-[86%] mx-auto rounded-[22px] overflow-hidden bg-surface-subtle border border-rule/60">
                 <PortraitPlaceholder
                   src={portfolioData.portraitImage}
                   alt={`About portrait of ${portfolioData.fullName}`}
-                  caption="B&W cutout portrait"
                 />
               </div>
             </div>
@@ -86,7 +86,7 @@ export default function About() {
             {/* Let's Work Together + QR + Contact Rows */}
             <div data-anim="about-contact">
               <h3
-                className="text-lg font-extrabold text-[#1E2022] mb-4"
+                className="text-lg font-extrabold text-charcoal mb-4"
                 style={{ fontFamily: 'var(--font-display)' }}
               >
                 Let&apos;s Work Together:
@@ -94,10 +94,10 @@ export default function About() {
               <div className="flex flex-wrap items-center gap-5">
                 <QrPlaceholder />
 
-                <ul className="flex flex-col gap-2.5 text-sm text-[#5A5D60]">
+                <ul className="flex flex-col gap-2.5 text-sm text-slate">
                   {contactItems.map(({ icon: Icon, label, href }) => (
                     <li key={label} className="flex items-center gap-3">
-                      <span className="w-7 h-7 rounded-full border-[1.5px] border-[#1E2022] flex items-center justify-center text-[#1E2022] shrink-0">
+                      <span className="w-7 h-7 rounded-full border-[1.5px] border-charcoal flex items-center justify-center text-charcoal shrink-0">
                         <Icon className="w-3.5 h-3.5" strokeWidth={1.9} />
                       </span>
                       {href ? (
@@ -105,7 +105,7 @@ export default function About() {
                           href={href}
                           target={href.startsWith('http') ? '_blank' : undefined}
                           rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                          className="font-medium hover:text-[#3D5E6B] hover:underline underline-offset-2 break-all transition-colors"
+                          className="font-medium hover:text-charcoal hover:underline decoration-accent decoration-2 underline-offset-2 break-all transition-colors"
                         >
                           {label}
                         </a>
@@ -120,24 +120,26 @@ export default function About() {
           </div>
 
           {/* Right Column: HELLO. + Bio + Education + Software Skills + Working Experience */}
-          <div className="lg:col-span-7 flex flex-col gap-9">
+          <div data-scroll-col className="lg:col-span-7 flex flex-col gap-9">
             <div data-anim="about-reveal">
               <div className="flex items-center justify-between gap-4 mb-5">
                 <h2
                   id="about-heading"
-                  className="inline-flex items-start font-black text-[#1E2022] tracking-[-0.025em] leading-[0.95] text-[3.1rem] sm:text-[4.2rem] md:text-[5rem] xl:text-[5.5rem]"
+                  className="inline-flex items-start font-black text-charcoal tracking-[-0.025em] leading-[0.95] text-[3.1rem] sm:text-[4.2rem] md:text-[5rem] xl:text-[5.5rem]"
                   style={{ fontFamily: 'var(--font-display)' }}
                 >
                   <QuoteMark className="text-[0.65em] mr-2 mt-1" />
-                  <span>
+                  <span data-scroll-heading className="inline-block">
                     HELLO
                     <AmberDot />
                   </span>
                 </h2>
-                <DoodleCamera className="opacity-80 shrink-0 scale-110" />
+                <span data-anim="idle-doodle" className="inline-flex shrink-0">
+                  <DoodleCamera className="opacity-80 scale-110" />
+                </span>
               </div>
 
-              <div className="space-y-4 text-[#5A5D60] text-base lg:text-[1.06rem] leading-relaxed max-w-2xl">
+              <div data-anim="bio-copy" className="space-y-4 text-slate text-base lg:text-[1.06rem] leading-relaxed max-w-2xl">
                 {portfolioData.aboutParagraphs.map((para, idx) => (
                   <p key={idx}>{para}</p>
                 ))}
@@ -150,15 +152,15 @@ export default function About() {
                 <ResumeHeading>Education</ResumeHeading>
                 <ul className="space-y-4">
                   {portfolioData.education.map((edu, idx) => (
-                    <li key={idx} className="grid grid-cols-[5.6rem_1fr] gap-3 items-baseline">
-                      <span className="text-xs font-bold text-[#3D5E6B] whitespace-nowrap">
+                    <li key={idx} data-anim="resume-row" className="grid grid-cols-[5.6rem_1fr] gap-3 items-baseline">
+                      <span className="text-xs font-bold text-charcoal bg-accent-soft px-1.5 py-0.5 rounded-md w-fit whitespace-nowrap">
                         {edu.period}
                       </span>
                       <div>
-                        <p className="text-sm font-bold text-[#1E2022] leading-snug">
+                        <p className="text-sm font-bold text-charcoal leading-snug">
                           {edu.degree}
                         </p>
-                        <p className="text-xs text-[#5A5D60] mt-0.5">{edu.school}</p>
+                        <p className="text-xs text-slate mt-0.5">{edu.school}</p>
                       </div>
                     </li>
                   ))}
@@ -177,10 +179,10 @@ export default function About() {
                       key={skill.code}
                       data-anim="skill-tile"
                       title={skill.name}
-                      className="aspect-square rounded-2xl bg-[#E1DFD8] border border-[#CBC7BE] text-[#1E2022] flex items-center justify-center font-extrabold text-base sm:text-lg transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#3D5E6B] hover:border-[#3D5E6B] hover:text-[#F6F5F1]"
+                      className="aspect-square rounded-2xl bg-surface border border-rule text-charcoal flex items-center justify-center font-extrabold text-base sm:text-lg transition-colors duration-200 hover:bg-accent hover:border-accent"
                       style={{ fontFamily: 'var(--font-display)' }}
                     >
-                      {skill.code}
+                      <span className="inline-block" data-scroll-lift>{skill.code}</span>
                     </li>
                   ))}
                 </ul>
@@ -188,14 +190,17 @@ export default function About() {
             </div>
 
             {/* Working Experience (2-column typographic timeline) */}
-            <div data-anim="about-reveal" className="pt-6 border-t border-[#CBC7BE]">
+            <div data-anim="about-reveal" className="pt-6 border-t border-rule">
               <ResumeHeading>Working Experience</ResumeHeading>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-5">
                 {portfolioData.experience.map((exp, idx) => (
-                  <div key={idx} className="space-y-0.5">
-                    <p className="text-sm font-bold text-[#1E2022]">{exp.role}</p>
-                    <p className="text-xs text-[#5A5D60]">{exp.company}</p>
-                    <p className="text-xs font-semibold text-[#3D5E6B]">{exp.period}</p>
+                  <div key={idx} data-anim="resume-row" className="space-y-0.5">
+                    <p className="text-sm font-bold text-charcoal">{exp.role}</p>
+                    <p className="text-xs text-slate">{exp.company}</p>
+                    <p className="text-xs font-bold text-slate inline-flex items-center gap-1.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true" />
+                      {exp.period}
+                    </p>
                   </div>
                 ))}
               </div>

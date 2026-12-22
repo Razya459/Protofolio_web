@@ -7,22 +7,23 @@ export default function Footer() {
   return (
     <footer
       id="contact"
-      className="relative overflow-x-clip border-t border-[#CBC7BE] py-16 md:py-24"
+      className="relative overflow-x-clip border-t border-rule py-16 md:py-24"
     >
       {/* Faint rounded square outline */}
       <div
-        className="hidden md:block absolute -right-10 top-10 w-44 h-44 rounded-[28px] border border-[#1E2022]/8 pointer-events-none z-0"
+        data-anim="decor-shape"
+        className="hidden md:block absolute -right-10 top-10 w-44 h-44 rounded-[28px] border border-charcoal/10 pointer-events-none z-0"
         aria-hidden="true"
       />
 
       <div className="relative z-10 w-full max-w-[1480px] mx-auto px-5 sm:px-8 lg:px-14 xl:px-16 flex flex-col items-center text-center gap-8">
         <h2
           data-anim="footer-reveal"
-          className="inline-flex items-start font-black uppercase text-[#1E2022] tracking-[-0.02em] leading-[1.02] text-[2.2rem] sm:text-[3.5rem] md:text-[4.5rem] xl:text-[5.2rem]"
+          className="inline-flex items-start font-black uppercase text-charcoal tracking-[-0.02em] leading-[1.02] text-[2.2rem] sm:text-[3.5rem] md:text-[4.5rem] xl:text-[5.2rem]"
           style={{ fontFamily: 'var(--font-display)' }}
         >
           <QuoteMark className="text-[0.55em] mr-2 mt-1" />
-          <span>
+          <span data-scroll-heading className="inline-block">
             LET&apos;S COLLABORATE
             <AmberDot />
           </span>
@@ -30,8 +31,9 @@ export default function Footer() {
 
         <a
           data-anim="footer-reveal"
+          data-scroll-cta="true"
           href={`mailto:${portfolioData.contact.email}`}
-          className="inline-flex items-center justify-center px-12 py-4 rounded-full bg-[#3D5E6B] text-[#F6F5F1] text-base sm:text-lg font-bold transition-colors hover:bg-[#2E4954]"
+          className="inline-flex items-center justify-center px-12 py-4 rounded-full bg-accent text-charcoal text-base sm:text-lg font-bold transition-colors hover:bg-accent-hover"
         >
           Get in Touch
         </a>
@@ -47,7 +49,7 @@ export default function Footer() {
               <React.Fragment key={social.label}>
                 {idx > 0 && (
                   <span
-                    className="w-1.5 h-1.5 rounded-full bg-[#BFBBB2]"
+                    className="w-1.5 h-1.5 rounded-full bg-accent"
                     aria-hidden="true"
                   />
                 )}
@@ -55,7 +57,7 @@ export default function Footer() {
                   href={href || '#contact'}
                   target={href.startsWith('http') ? '_blank' : undefined}
                   rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                  className="text-sm font-bold text-[#1E2022] hover:text-[#3D5E6B] transition-colors"
+                  className="text-sm font-bold text-charcoal hover:underline decoration-accent decoration-2 underline-offset-4 transition-colors"
                 >
                   {social.label}
                 </a>
@@ -64,7 +66,7 @@ export default function Footer() {
           })}
         </nav>
 
-        <p className="text-xs text-[#5A5D60] mt-3">
+        <p className="text-xs text-slate mt-3">
           &copy; 2026 {portfolioData.fullName}. All rights reserved.
         </p>
       </div>

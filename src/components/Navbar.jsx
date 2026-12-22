@@ -24,18 +24,18 @@ export default function Navbar() {
   return (
     <header
       className={`sticky top-0 z-40 transition-colors duration-200 ${
-        scrolled ? 'bg-[#ECEAE4]/95 backdrop-blur-sm border-b border-[#CBC7BE]' : 'bg-[#ECEAE4]'
+        scrolled ? 'bg-canvas border-b border-rule' : 'bg-canvas border-b border-transparent'
       }`}
     >
       <div className="max-w-[1480px] mx-auto px-5 sm:px-8 lg:px-14 xl:px-16 h-[5rem] flex items-center justify-between">
-        {/* Two small overlapping slate-and-charcoal circular dots */}
+        {/* Two overlapping amber-and-charcoal circular dots */}
         <a
           href="#hero"
           aria-label={`${portfolioData.name} — Back to top`}
           className="inline-flex items-center group"
         >
-          <span className="w-5 h-5 rounded-full bg-[#3D5E6B] block transition-transform duration-200 group-hover:-translate-x-0.5" />
-          <span className="w-5 h-5 rounded-full bg-[#1E2022] -ml-1.5 block transition-transform duration-200 group-hover:translate-x-0.5" />
+          <span className="w-5 h-5 rounded-full bg-accent block transition-transform duration-200 group-hover:-translate-x-0.5" />
+          <span className="w-5 h-5 rounded-full bg-charcoal -ml-1.5 block transition-transform duration-200 group-hover:translate-x-0.5" />
         </a>
 
         {/* Desktop Nav */}
@@ -44,7 +44,7 @@ export default function Navbar() {
             <a
               key={link.href}
               href={link.href}
-              className="text-[15px] font-semibold text-[#5A5D60] hover:text-[#1E2022] transition-colors relative py-1 after:content-[''] after:absolute after:left-0 after:right-0 after:bottom-0 after:h-[2px] after:bg-[#3D5E6B] after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:origin-left"
+              className="text-[15px] font-semibold text-slate hover:text-charcoal transition-colors relative py-1 after:content-[''] after:absolute after:left-0 after:right-0 after:bottom-0 after:h-[2px] after:bg-accent after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:origin-left"
             >
               {link.label}
             </a>
@@ -58,7 +58,7 @@ export default function Navbar() {
           aria-expanded={menuOpen}
           aria-controls="mobile-nav-drawer"
           aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          className="sm:hidden w-10 h-10 rounded-full border-[1.5px] border-[#1E2022] flex items-center justify-center text-[#1E2022] bg-[#F6F5F1]/80 hover:bg-[#3D5E6B] hover:border-[#3D5E6B] hover:text-[#F6F5F1] transition-colors"
+          className="sm:hidden w-10 h-10 rounded-full border-[1.5px] border-charcoal flex items-center justify-center text-charcoal bg-surface hover:bg-accent hover:border-accent transition-colors"
         >
           {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
@@ -69,19 +69,19 @@ export default function Navbar() {
         <nav
           id="mobile-nav-drawer"
           aria-label="Mobile navigation"
-          className="sm:hidden border-t border-[#CBC7BE] bg-[#ECEAE4] px-5 py-5"
+          className="sm:hidden border-t border-rule bg-canvas px-5 py-4"
         >
-          <ul className="flex flex-col divide-y divide-[#D6D3CB]">
+          <ul className="flex flex-col divide-y divide-rule/70">
             {portfolioData.navLinks.map((link, idx) => (
               <li key={link.href}>
                 <a
                   href={link.href}
                   onClick={() => setMenuOpen(false)}
-                  className="flex items-center justify-between py-3.5 text-lg font-extrabold text-[#1E2022] hover:text-[#3D5E6B] transition-colors"
+                  className="flex items-center justify-between py-3.5 text-lg font-extrabold text-charcoal hover:text-slate transition-colors"
                   style={{ fontFamily: 'var(--font-display)' }}
                 >
                   <span>{link.label}</span>
-                  <span className="text-xs font-semibold text-[#5A5D60] tracking-widest">
+                  <span className="text-xs font-bold text-slate tracking-widest">
                     0{idx + 2}
                   </span>
                 </a>

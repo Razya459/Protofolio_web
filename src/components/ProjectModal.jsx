@@ -123,7 +123,7 @@ export default function ProjectModal({ isOpen, editingProject, onClose, onSave }
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-[#141618]/65 flex items-center justify-center p-4"
+      className="fixed inset-0 z-50 bg-[#2B2D2F]/65 flex items-center justify-center p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="project-modal-title"
@@ -131,12 +131,12 @@ export default function ProjectModal({ isOpen, editingProject, onClose, onSave }
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="bg-[#F6F5F1] w-full max-w-xl max-h-[90svh] rounded-[24px] border border-[#CBC7BE] flex flex-col overflow-hidden">
+      <div className="bg-[#F7F7F7] w-full max-w-xl max-h-[90svh] rounded-[24px] border border-[#C9CCCE] flex flex-col overflow-hidden">
         {/* Header */}
-        <div className="px-6 py-4 border-b border-[#D8D5CE] bg-[#EAE8E2] flex items-center justify-between">
+        <div className="px-6 py-4 border-b border-[#D5D8DA] bg-[#F1F2F2] flex items-center justify-between">
           <h3
             id="project-modal-title"
-            className="text-xl font-extrabold text-[#1E2022]"
+            className="text-xl font-extrabold text-[#2B2D2F]"
             style={{ fontFamily: 'var(--font-display)' }}
           >
             {editingProject ? 'Edit Project' : 'Add New Project'}
@@ -145,7 +145,7 @@ export default function ProjectModal({ isOpen, editingProject, onClose, onSave }
             type="button"
             onClick={onClose}
             aria-label="Close project form"
-            className="w-9 h-9 rounded-full border border-[#CBC7BE] bg-[#F6F5F1] flex items-center justify-center text-[#1E2022] hover:bg-[#3D5E6B] hover:border-[#3D5E6B] hover:text-[#F6F5F1] transition-colors"
+            className="w-9 h-9 rounded-full border border-[#C9CCCE] bg-[#F7F7F7] flex items-center justify-center text-[#2B2D2F] hover:bg-[#F6B519] hover:border-[#F6B519] hover:text-[#2B2D2F] transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
@@ -165,7 +165,7 @@ export default function ProjectModal({ isOpen, editingProject, onClose, onSave }
 
             {/* Title */}
             <div>
-              <label htmlFor="proj-title" className="block text-xs font-bold uppercase tracking-wider text-[#1E2022] mb-1.5">
+              <label htmlFor="proj-title" className="block text-xs font-bold uppercase tracking-wider text-[#2B2D2F] mb-1.5">
                 Project Title <span className="text-[#8E3B33]">*</span>
               </label>
               <input
@@ -174,21 +174,21 @@ export default function ProjectModal({ isOpen, editingProject, onClose, onSave }
                 value={form.title}
                 onChange={(e) => updateField('title', e.target.value)}
                 placeholder="e.g. Nike Concept Reel 2026"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#CBC7BE] bg-[#F0EEE9] text-[#1E2022] focus:outline-none focus:border-[#3D5E6B] focus:bg-[#F6F5F1]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#C9CCCE] bg-[#F1F2F2] text-[#2B2D2F] focus:outline-none focus:border-[#F6B519] focus:bg-[#F7F7F7]"
               />
             </div>
 
             {/* Category & Software */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label htmlFor="proj-category" className="block text-xs font-bold uppercase tracking-wider text-[#1E2022] mb-1.5">
+                <label htmlFor="proj-category" className="block text-xs font-bold uppercase tracking-wider text-[#2B2D2F] mb-1.5">
                   Category <span className="text-[#8E3B33]">*</span>
                 </label>
                 <select
                   id="proj-category"
                   value={form.category}
                   onChange={(e) => updateField('category', e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#CBC7BE] bg-[#F0EEE9] text-[#1E2022] focus:outline-none focus:border-[#3D5E6B] focus:bg-[#F6F5F1]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#C9CCCE] bg-[#F1F2F2] text-[#2B2D2F] focus:outline-none focus:border-[#F6B519] focus:bg-[#F7F7F7]"
                 >
                   {ALLOWED_CATEGORIES.map((cat) => (
                     <option key={cat} value={cat}>
@@ -199,7 +199,7 @@ export default function ProjectModal({ isOpen, editingProject, onClose, onSave }
               </div>
 
               <div>
-                <label htmlFor="proj-software" className="block text-xs font-bold uppercase tracking-wider text-[#1E2022] mb-1.5">
+                <label htmlFor="proj-software" className="block text-xs font-bold uppercase tracking-wider text-[#2B2D2F] mb-1.5">
                   Software Used
                 </label>
                 <input
@@ -208,7 +208,7 @@ export default function ProjectModal({ isOpen, editingProject, onClose, onSave }
                   value={form.software}
                   onChange={(e) => updateField('software', e.target.value)}
                   placeholder="e.g. After Effects, Premiere Pro"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#CBC7BE] bg-[#F0EEE9] text-[#1E2022] focus:outline-none focus:border-[#3D5E6B] focus:bg-[#F6F5F1]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#C9CCCE] bg-[#F1F2F2] text-[#2B2D2F] focus:outline-none focus:border-[#F6B519] focus:bg-[#F7F7F7]"
                 />
               </div>
             </div>
@@ -216,7 +216,7 @@ export default function ProjectModal({ isOpen, editingProject, onClose, onSave }
             {/* Aspect Ratio & Duration */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <span className="block text-xs font-bold uppercase tracking-wider text-[#1E2022] mb-1.5">
+                <span className="block text-xs font-bold uppercase tracking-wider text-[#2B2D2F] mb-1.5">
                   Aspect Ratio
                 </span>
                 <div className="grid grid-cols-2 gap-2">
@@ -227,8 +227,8 @@ export default function ProjectModal({ isOpen, editingProject, onClose, onSave }
                       onClick={() => updateField('aspectRatio', ratio)}
                       className={`py-2.5 rounded-xl border text-xs font-bold transition-colors ${
                         form.aspectRatio === ratio
-                          ? 'bg-[#3D5E6B] border-[#3D5E6B] text-[#F6F5F1]'
-                          : 'bg-[#F0EEE9] border-[#CBC7BE] text-[#5A5D60] hover:border-[#1E2022] hover:text-[#1E2022]'
+                          ? 'bg-[#F6B519] border-[#F6B519] text-[#2B2D2F]'
+                          : 'bg-[#F1F2F2] border-[#C9CCCE] text-[#55575A] hover:border-[#2B2D2F] hover:text-[#2B2D2F]'
                       }`}
                     >
                       {ratio} {ratio === '16:9' ? '(Wide)' : '(Reel)'}
@@ -238,7 +238,7 @@ export default function ProjectModal({ isOpen, editingProject, onClose, onSave }
               </div>
 
               <div>
-                <label htmlFor="proj-duration" className="block text-xs font-bold uppercase tracking-wider text-[#1E2022] mb-1.5">
+                <label htmlFor="proj-duration" className="block text-xs font-bold uppercase tracking-wider text-[#2B2D2F] mb-1.5">
                   Duration
                 </label>
                 <input
@@ -247,14 +247,14 @@ export default function ProjectModal({ isOpen, editingProject, onClose, onSave }
                   value={form.duration}
                   onChange={(e) => updateField('duration', e.target.value)}
                   placeholder="e.g. 01:24"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#CBC7BE] bg-[#F0EEE9] text-[#1E2022] focus:outline-none focus:border-[#3D5E6B] focus:bg-[#F6F5F1]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#C9CCCE] bg-[#F1F2F2] text-[#2B2D2F] focus:outline-none focus:border-[#F6B519] focus:bg-[#F7F7F7]"
                 />
               </div>
             </div>
 
             {/* Video URL */}
             <div>
-              <label htmlFor="proj-video" className="block text-xs font-bold uppercase tracking-wider text-[#1E2022] mb-1.5">
+              <label htmlFor="proj-video" className="block text-xs font-bold uppercase tracking-wider text-[#2B2D2F] mb-1.5">
                 Video URL (YouTube, Vimeo, or .mp4) <span className="text-[#8E3B33]">*</span>
               </label>
               <input
@@ -263,14 +263,14 @@ export default function ProjectModal({ isOpen, editingProject, onClose, onSave }
                 value={form.videoUrl}
                 onChange={(e) => updateField('videoUrl', e.target.value)}
                 placeholder="https://www.youtube.com/watch?v=... or https://.../video.mp4"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#CBC7BE] bg-[#F0EEE9] text-[#1E2022] focus:outline-none focus:border-[#3D5E6B] focus:bg-[#F6F5F1]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#C9CCCE] bg-[#F1F2F2] text-[#2B2D2F] focus:outline-none focus:border-[#F6B519] focus:bg-[#F7F7F7]"
               />
             </div>
 
             {/* Thumbnail URL or Upload */}
             <div className="space-y-2">
-              <label htmlFor="proj-thumb" className="block text-xs font-bold uppercase tracking-wider text-[#1E2022]">
-                Thumbnail URL <span className="text-[#5A5D60] font-medium normal-case">(optional)</span>
+              <label htmlFor="proj-thumb" className="block text-xs font-bold uppercase tracking-wider text-[#2B2D2F]">
+                Thumbnail URL <span className="text-[#55575A] font-medium normal-case">(optional)</span>
               </label>
               <div className="flex flex-col sm:flex-row gap-2">
                 <input
@@ -282,9 +282,9 @@ export default function ProjectModal({ isOpen, editingProject, onClose, onSave }
                     updateField('thumbnailUrl', e.target.value);
                   }}
                   placeholder="https://... or upload image below"
-                  className="flex-1 px-3.5 py-2.5 rounded-xl border border-[#CBC7BE] bg-[#F0EEE9] text-[#1E2022] focus:outline-none focus:border-[#3D5E6B] focus:bg-[#F6F5F1]"
+                  className="flex-1 px-3.5 py-2.5 rounded-xl border border-[#C9CCCE] bg-[#F1F2F2] text-[#2B2D2F] focus:outline-none focus:border-[#F6B519] focus:bg-[#F7F7F7]"
                 />
-                <label className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-[#1E2022] text-xs font-bold text-[#1E2022] cursor-pointer hover:bg-[#3D5E6B] hover:border-[#3D5E6B] hover:text-[#F6F5F1] transition-colors shrink-0">
+                <label className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-[#2B2D2F] text-xs font-bold text-[#2B2D2F] cursor-pointer hover:bg-[#F6B519] hover:border-[#F6B519] hover:text-[#2B2D2F] transition-colors shrink-0">
                   <Upload className="w-3.5 h-3.5" />
                   <span>Upload</span>
                   <input
@@ -296,14 +296,14 @@ export default function ProjectModal({ isOpen, editingProject, onClose, onSave }
                 </label>
               </div>
               {fileName && (
-                <p className="text-xs text-[#5A5D60]">Loaded local image: {fileName}</p>
+                <p className="text-xs text-[#55575A]">Loaded local image: {fileName}</p>
               )}
               {form.thumbnailUrl && (
                 <div className="flex items-center gap-3 pt-1">
                   <img
                     src={form.thumbnailUrl}
                     alt="Thumbnail preview"
-                    className="w-24 aspect-[16/10] object-cover rounded-lg border border-[#CBC7BE] grayscale"
+                    className="w-24 aspect-[16/10] object-cover rounded-lg border border-[#C9CCCE] grayscale"
                   />
                   <button
                     type="button"
@@ -321,7 +321,7 @@ export default function ProjectModal({ isOpen, editingProject, onClose, onSave }
 
             {/* Description */}
             <div>
-              <label htmlFor="proj-desc" className="block text-xs font-bold uppercase tracking-wider text-[#1E2022] mb-1.5">
+              <label htmlFor="proj-desc" className="block text-xs font-bold uppercase tracking-wider text-[#2B2D2F] mb-1.5">
                 Short Description <span className="text-[#8E3B33]">*</span>
               </label>
               <textarea
@@ -330,23 +330,23 @@ export default function ProjectModal({ isOpen, editingProject, onClose, onSave }
                 value={form.description}
                 onChange={(e) => updateField('description', e.target.value)}
                 placeholder="One-line summary of the concept, editing pace, or motion style."
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#CBC7BE] bg-[#F0EEE9] text-[#1E2022] focus:outline-none focus:border-[#3D5E6B] focus:bg-[#F6F5F1] resize-none"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#C9CCCE] bg-[#F1F2F2] text-[#2B2D2F] focus:outline-none focus:border-[#F6B519] focus:bg-[#F7F7F7] resize-none"
               />
             </div>
           </div>
 
           {/* Footer Buttons */}
-          <div className="px-6 py-4 border-t border-[#D8D5CE] bg-[#EAE8E2] flex items-center justify-end gap-2.5">
+          <div className="px-6 py-4 border-t border-[#D5D8DA] bg-[#F1F2F2] flex items-center justify-end gap-2.5">
             <button
               type="button"
               onClick={onClose}
-              className="px-5 py-2.5 rounded-full border border-[#CBC7BE] bg-[#F6F5F1] text-xs font-bold text-[#1E2022] hover:border-[#1E2022] transition-colors"
+              className="px-5 py-2.5 rounded-full border border-[#C9CCCE] bg-[#F7F7F7] text-xs font-bold text-[#2B2D2F] hover:border-[#2B2D2F] transition-colors"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="px-6 py-2.5 rounded-full bg-[#3D5E6B] text-[#F6F5F1] text-xs font-bold hover:bg-[#2E4954] transition-colors"
+              className="px-6 py-2.5 rounded-full bg-[#F6B519] text-[#2B2D2F] text-xs font-bold hover:bg-[#E2A30E] transition-colors"
             >
               {editingProject ? 'Save Changes' : 'Add Project'}
             </button>

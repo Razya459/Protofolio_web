@@ -27,7 +27,7 @@ function loadInitialProjects() {
 export default function App() {
   const [projects, setProjects] = useState(loadInitialProjects);
   const [activeCategory, setActiveCategory] = useState('All');
-  const [manageMode, setManageMode] = useState(true);
+  const [manageMode, setManageMode] = useState(false);
 
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [editingProject, setEditingProject] = useState(null);
@@ -80,17 +80,17 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-svh bg-[#ECEAE4] text-[#1E2022] relative overflow-x-clip">
+    <div className="min-h-svh bg-canvas text-charcoal relative overflow-x-clip">
       {/* Top Scroll Progress Bar (GSAP scrub) */}
       <div
         data-anim="scroll-progress"
-        className="fixed top-0 left-0 right-0 h-[3px] bg-[#3D5E6B] z-50 origin-left scale-x-0 pointer-events-none"
+        className="fixed top-0 left-0 right-0 h-[3px] bg-accent z-50 origin-left scale-x-0 pointer-events-none"
         aria-hidden="true"
       />
 
       {/* Subtle vertical rotated watermark fixed along the far right margin on desktop */}
       <div
-        className="edge-watermark-text hidden xl:block fixed right-3 top-1/2 -translate-y-1/2 z-30 text-[10px] font-bold tracking-[0.2em] text-[#1E2022]/40 select-none pointer-events-none"
+        className="edge-watermark-text hidden xl:block fixed right-3 top-1/2 -translate-y-1/2 z-30 text-[10px] font-bold tracking-[0.2em] text-charcoal/45 select-none pointer-events-none"
         aria-hidden="true"
       >
         {portfolioData.copyrightLabel}

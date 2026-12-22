@@ -6,11 +6,11 @@ import { Camera, Clapperboard, Monitor, PenTool, Play, Film, SlidersHorizontal, 
  */
 export function QuoteMark({ className = '' }) {
   return (
-    <span className={`inline-flex items-center gap-[0.18em] shrink-0 select-none ${className}`} aria-hidden="true">
-      <svg viewBox="0 0 18 30" className="w-[0.34em] h-[0.58em] fill-[#3D5E6B]">
+    <span data-anim="quote-mark" className={`inline-flex items-center gap-[0.18em] shrink-0 select-none ${className}`} aria-hidden="true">
+      <svg viewBox="0 0 18 30" className="w-[0.34em] h-[0.58em] fill-accent">
         <path d="M12.5 3C7.2 6.8 3.8 12.2 3.2 19.2C3 22.8 5.2 26 9 26C12.8 26 15.6 23.1 15.6 19.5C15.6 16.4 13.7 13.8 10.6 13.2C11.3 10.4 13.3 8 15.8 6.4L12.5 3Z" />
       </svg>
-      <svg viewBox="0 0 18 30" className="w-[0.34em] h-[0.58em] fill-[#3D5E6B]">
+      <svg viewBox="0 0 18 30" className="w-[0.34em] h-[0.58em] fill-accent">
         <path d="M12.5 3C7.2 6.8 3.8 12.2 3.2 19.2C3 22.8 5.2 26 9 26C12.8 26 15.6 23.1 15.6 19.5C15.6 16.4 13.7 13.8 10.6 13.2C11.3 10.4 13.3 8 15.8 6.4L12.5 3Z" />
       </svg>
     </span>
@@ -18,12 +18,13 @@ export function QuoteMark({ className = '' }) {
 }
 
 /**
- * Trailing accent circular period dot (.) placed after major display headings.
+ * Trailing amber circular period dot (.) placed after major display headings.
  */
 export function AmberDot({ className = '' }) {
   return (
     <span
-      className={`inline-block w-[0.23em] h-[0.23em] rounded-full bg-[#3D5E6B] ml-[0.1em] align-baseline ${className}`}
+      data-anim="amber-dot"
+      className={`inline-block w-[0.23em] h-[0.23em] rounded-full bg-accent ml-[0.1em] align-baseline ${className}`}
       aria-hidden="true"
     />
   );
@@ -36,22 +37,30 @@ export function SectionDivider({ label, nextHref }) {
   return (
     <div
       data-anim="divider"
-      className="relative z-10 flex items-center justify-between gap-4 pb-3 border-b border-[#CBC7BE] mb-10 md:mb-14"
+      className="relative z-10 flex items-center justify-between gap-4 pb-3 border-b border-rule mb-10 md:mb-14"
     >
+      <span
+        data-anim="divider-line"
+        className="absolute bottom-[-1px] left-0 w-full h-[2px] bg-accent origin-left scale-x-0 pointer-events-none"
+        aria-hidden="true"
+      />
       <div className="flex items-center gap-3">
-        <span className="text-sm font-bold tracking-wide text-[#1E2022]">{label}</span>
+        <span data-anim="divider-dot" className="w-2 h-2 rounded-full bg-accent" aria-hidden="true" />
+        <span className="text-sm font-bold tracking-wide text-charcoal">{label}</span>
       </div>
       {nextHref ? (
         <a
+          data-anim="divider-arrow"
           href={nextHref}
           aria-label={`Jump to next section after ${label}`}
-          className="w-8 h-8 rounded-full border-[1.75px] border-[#1E2022] flex items-center justify-center text-[#1E2022] font-bold text-xs transition-colors hover:bg-[#3D5E6B] hover:border-[#3D5E6B] hover:text-[#F6F5F1]"
+          className="w-8 h-8 rounded-full border-[1.75px] border-charcoal flex items-center justify-center text-charcoal font-bold text-xs transition-colors hover:bg-accent hover:border-accent hover:text-charcoal"
         >
           &gt;
         </a>
       ) : (
         <span
-          className="w-8 h-8 rounded-full border-[1.75px] border-[#1E2022] flex items-center justify-center text-[#1E2022] font-bold text-xs"
+          data-anim="divider-arrow"
+          className="w-8 h-8 rounded-full border-[1.75px] border-charcoal flex items-center justify-center text-charcoal font-bold text-xs"
           aria-hidden="true"
         >
           &gt;
@@ -78,11 +87,11 @@ export function HollowWatermark({ number, className = '' }) {
 }
 
 /**
- * Playful monoline black-and-white doodle icons placed lightly around major headlines.
+ * Thin monoline doodle icons placed lightly around major headlines.
  */
 export function DoodleCamera({ className = '' }) {
   return (
-    <span className={`inline-flex text-[#1E2022]/85 pointer-events-none select-none ${className}`} aria-hidden="true">
+    <span className={`inline-flex text-charcoal/75 pointer-events-none select-none ${className}`} aria-hidden="true">
       <Camera className="w-7 h-7" strokeWidth={1.6} />
     </span>
   );
@@ -90,7 +99,7 @@ export function DoodleCamera({ className = '' }) {
 
 export function DoodlePen({ className = '' }) {
   return (
-    <span className={`inline-flex text-[#1E2022]/85 pointer-events-none select-none ${className}`} aria-hidden="true">
+    <span className={`inline-flex text-charcoal/75 pointer-events-none select-none ${className}`} aria-hidden="true">
       <PenTool className="w-6 h-6" strokeWidth={1.6} />
     </span>
   );
@@ -98,7 +107,7 @@ export function DoodlePen({ className = '' }) {
 
 export function DoodlePlay({ className = '' }) {
   return (
-    <span className={`inline-flex items-center justify-center w-9 h-9 rounded-full border-[1.6px] border-[#1E2022]/80 text-[#1E2022]/85 pointer-events-none select-none ${className}`} aria-hidden="true">
+    <span className={`inline-flex items-center justify-center w-9 h-9 rounded-full border-[1.6px] border-charcoal/70 text-charcoal/80 pointer-events-none select-none ${className}`} aria-hidden="true">
       <Play className="w-3.5 h-3.5 ml-0.5" strokeWidth={1.8} />
     </span>
   );
@@ -106,7 +115,7 @@ export function DoodlePlay({ className = '' }) {
 
 export function DoodleMonitor({ className = '' }) {
   return (
-    <span className={`inline-flex text-[#1E2022]/85 pointer-events-none select-none ${className}`} aria-hidden="true">
+    <span className={`inline-flex text-charcoal/75 pointer-events-none select-none ${className}`} aria-hidden="true">
       <Monitor className="w-7 h-7" strokeWidth={1.6} />
     </span>
   );
@@ -114,7 +123,7 @@ export function DoodleMonitor({ className = '' }) {
 
 export function DoodleFilm({ className = '' }) {
   return (
-    <span className={`inline-flex text-[#1E2022]/85 pointer-events-none select-none ${className}`} aria-hidden="true">
+    <span className={`inline-flex text-charcoal/75 pointer-events-none select-none ${className}`} aria-hidden="true">
       <Film className="w-6 h-6" strokeWidth={1.6} />
     </span>
   );
@@ -122,7 +131,7 @@ export function DoodleFilm({ className = '' }) {
 
 export function DoodleTimeline({ className = '' }) {
   return (
-    <span className={`inline-flex text-[#1E2022]/85 pointer-events-none select-none ${className}`} aria-hidden="true">
+    <span className={`inline-flex text-charcoal/75 pointer-events-none select-none ${className}`} aria-hidden="true">
       <SlidersHorizontal className="w-6 h-6" strokeWidth={1.6} />
     </span>
   );
@@ -130,63 +139,81 @@ export function DoodleTimeline({ className = '' }) {
 
 export function DoodleClapper({ className = '' }) {
   return (
-    <span className={`inline-flex text-[#1E2022]/85 pointer-events-none select-none ${className}`} aria-hidden="true">
+    <span className={`inline-flex text-charcoal/75 pointer-events-none select-none ${className}`} aria-hidden="true">
       <Clapperboard className="w-6 h-6" strokeWidth={1.6} />
     </span>
   );
 }
 
 /**
- * Stylized grayscale cutout portrait placeholder (uses real image if provided).
+ * Editorial portrait frame: renders the real photo in grayscale when provided,
+ * otherwise a clean flat monoline cutout illustration (no debug-style labels).
  */
-export function PortraitPlaceholder({ src, alt, caption = 'B&W cutout portrait', subcaption = '', className = '' }) {
+export function PortraitPlaceholder({ src, alt, caption = '', subcaption = '', className = '' }) {
   if (src) {
     return (
       <img
         src={src}
         alt={alt}
-        className={`w-full h-full object-cover grayscale contrast-110 ${className}`}
+        className={`w-full h-full object-contain grayscale contrast-110 ${className}`}
       />
     );
   }
 
   return (
     <div
-      className={`w-full h-full bg-[#36393C] flex flex-col items-center justify-center text-center px-4 relative overflow-hidden ${className}`}
+      className={`w-full h-full bg-surface-subtle flex flex-col items-center justify-center text-center relative overflow-hidden ${className}`}
       role="img"
       aria-label={alt}
     >
-      <div className="w-24 h-24 rounded-full bg-white/10 mb-3 flex items-center justify-center text-white/40">
-        <User className="w-12 h-12" strokeWidth={1.4} />
-      </div>
-      <div className="w-40 h-28 rounded-t-full bg-white/10 absolute -bottom-6" aria-hidden="true" />
-      <p className="relative z-10 text-sm font-semibold text-white/90">{caption}</p>
-      {subcaption ? <p className="relative z-10 text-xs text-white/60 mt-1">{subcaption}</p> : null}
+      <div className="w-[62%] aspect-square rounded-full bg-accent/45 absolute top-[12%] right-[-14%]" aria-hidden="true" />
+      <div className="w-[38%] h-[2px] bg-accent absolute bottom-[16%] left-[12%]" aria-hidden="true" />
+      <svg
+        viewBox="0 0 240 320"
+        className="relative z-10 w-[74%] h-auto text-charcoal"
+        fill="none"
+        aria-hidden="true"
+      >
+        {/* Cap / headwear */}
+        <path d="M78 108C78 74 97 54 122 54C147 54 166 74 166 108" fill="currentColor" />
+        <path d="M72 110C92 102 154 102 184 112C186 114 184 119 178 119H76C70 119 68 113 72 110Z" fill="currentColor" />
+        {/* Head */}
+        <path d="M90 114V142C90 160 104 174 122 174C140 174 154 160 154 142V114" fill="currentColor" />
+        {/* Neck + jacket / shoulders */}
+        <path d="M108 170V192L122 204L136 192V170" fill="currentColor" />
+        <path
+          d="M42 312V270C42 232 68 206 100 198L122 226L144 198C176 206 202 232 202 270V312H42Z"
+          fill="currentColor"
+        />
+        {/* Monoline jacket detail */}
+        <path d="M122 226V312" stroke="#F7F7F7" strokeWidth="2.5" strokeLinecap="round" />
+        <path d="M96 214L122 248L148 214" stroke="#F7F7F7" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
     </div>
   );
 }
 
 /**
- * Crisp square slate-bordered QR code placeholder.
+ * Crisp square charcoal-bordered QR placeholder.
  */
 export function QrPlaceholder() {
   return (
     <div
-      className="w-24 h-24 rounded-2xl border-[3px] border-[#3D5E6B] bg-[#F6F5F1] p-2.5 flex items-center justify-center shrink-0"
+      className="w-24 h-24 rounded-2xl border-[3px] border-charcoal bg-surface p-2.5 flex items-center justify-center shrink-0"
       aria-hidden="true"
     >
-      <svg viewBox="0 0 80 80" className="w-full h-full fill-[#1E2022]">
+      <svg viewBox="0 0 80 80" className="w-full h-full fill-charcoal">
         <rect x="4" y="4" width="24" height="24" rx="2" />
-        <rect x="10" y="10" width="12" height="12" rx="1" fill="#F6F5F1" />
+        <rect x="10" y="10" width="12" height="12" rx="1" fill="#F7F7F7" />
         <rect x="13" y="13" width="6" height="6" />
         <rect x="52" y="4" width="24" height="24" rx="2" />
-        <rect x="58" y="10" width="12" height="12" rx="1" fill="#F6F5F1" />
+        <rect x="58" y="10" width="12" height="12" rx="1" fill="#F7F7F7" />
         <rect x="61" y="13" width="6" height="6" />
         <rect x="4" y="52" width="24" height="24" rx="2" />
-        <rect x="10" y="58" width="12" height="12" rx="1" fill="#F6F5F1" />
+        <rect x="10" y="58" width="12" height="12" rx="1" fill="#F7F7F7" />
         <rect x="13" y="61" width="6" height="6" />
         <rect x="35" y="12" width="8" height="8" rx="1" />
-        <rect x="35" y="34" width="10" height="10" rx="1" />
+        <rect x="35" y="34" width="10" height="10" rx="1" fill="#F6B519" />
         <rect x="52" y="36" width="8" height="8" rx="1" />
         <rect x="66" y="36" width="10" height="10" rx="1" />
         <rect x="36" y="54" width="12" height="12" rx="1" />

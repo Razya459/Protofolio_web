@@ -1,21 +1,21 @@
 @import "tailwindcss";
 
 @theme {
-  --color-canvas: #ECEAE4;
-  --color-surface: #F6F5F1;
-  --color-surface-muted: #E1DFD8;
-  --color-surface-subtle: #F0EEE9;
-  --color-rule: #CBC7BE;
-  --color-charcoal: #1E2022;
-  --color-slate: #5A5D60;
-  --color-accent: #3D5E6B;
-  --color-accent-hover: #2E4954;
-  --color-accent-soft: #D6E0E4;
-  --color-accent-ink: #F6F5F1;
+  /* Flat editorial palette — single source of truth (see AGENTS.md) */
+  --color-canvas: #EAEBEB;
+  --color-surface: #F7F7F7;
+  --color-surface-muted: #DFE1E2;
+  --color-surface-subtle: #F1F2F2;
+  --color-rule: #C9CCCE;
+  --color-charcoal: #2B2D2F;
+  --color-slate: #55575A;
+  --color-accent: #F6B519;
+  --color-accent-hover: #E2A30E;
+  --color-accent-soft: #FBE6B4;
 
   /* Aliases kept for backwards compatibility */
-  --color-amber: #3D5E6B;
-  --color-amber-hover: #2E4954;
+  --color-amber: #F6B519;
+  --color-amber-hover: #E2A30E;
 
   --font-display: 'Poppins', system-ui, -apple-system, sans-serif;
   --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
@@ -34,26 +34,31 @@
     font-family: var(--font-body);
     overflow-x: clip;
   }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-charcoal);
+  }
 }
 
 /* Hollow outlined display text (for giant watermarks & Table of Content echo) */
 .text-hollow-watermark {
   color: transparent;
-  -webkit-text-stroke: 2px rgba(30, 32, 34, 0.08);
+  -webkit-text-stroke: 2px rgba(43, 45, 47, 0.09);
   user-select: none;
   pointer-events: none;
 }
 
 .text-hollow-toc {
   color: transparent;
-  -webkit-text-stroke: 1.5px rgba(30, 32, 34, 0.1);
+  -webkit-text-stroke: 1.5px rgba(43, 45, 47, 0.09);
   user-select: none;
   pointer-events: none;
 }
 
 @media (min-width: 768px) {
   .text-hollow-toc {
-    -webkit-text-stroke: 2px rgba(30, 32, 34, 0.09);
+    -webkit-text-stroke: 2px rgba(43, 45, 47, 0.08);
   }
 }
 
@@ -65,11 +70,11 @@
 
 /* Flat dashed outline for "+ Add Project" card */
 .add-card-dashed {
-  background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' rx='24' ry='24' stroke='%23949088' stroke-width='2' stroke-dasharray='7%2c 7' stroke-dashoffset='0' stroke-linecap='round'/%3e%3c/svg%3e");
+  background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' rx='24' ry='24' stroke='%239EA2A5' stroke-width='2' stroke-dasharray='7%2c 7' stroke-dashoffset='0' stroke-linecap='round'/%3e%3c/svg%3e");
 }
 
 .add-card-dashed:hover {
-  background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' rx='24' ry='24' stroke='%233D5E6B' stroke-width='2' stroke-dasharray='7%2c 7' stroke-dashoffset='0' stroke-linecap='round'/%3e%3c/svg%3e");
+  background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' rx='24' ry='24' stroke='%23F6B519' stroke-width='2' stroke-dasharray='7%2c 7' stroke-dashoffset='0' stroke-linecap='round'/%3e%3c/svg%3e");
 }
 
 @media (prefers-reduced-motion: reduce) {

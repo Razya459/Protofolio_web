@@ -23,7 +23,7 @@ export default function VideoLightboxModal({ project, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-[#141618]/80 flex items-center justify-center p-4"
+      className="fixed inset-0 z-50 bg-[#2B2D2F]/80 flex items-center justify-center p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="lightbox-title"
@@ -32,22 +32,25 @@ export default function VideoLightboxModal({ project, onClose }) {
       }}
     >
       <div
-        className={`bg-[#F6F5F1] rounded-[24px] overflow-hidden border border-[#CBC7BE] w-full flex flex-col max-h-[92svh] ${
+        className={`bg-[#F7F7F7] rounded-[24px] overflow-hidden border border-[#C9CCCE] w-full flex flex-col max-h-[92svh] ${
           isVertical ? 'max-w-sm' : 'max-w-4xl'
         }`}
       >
         {/* Top bar */}
-        <div className="px-5 py-3.5 bg-[#EAE8E2] border-b border-[#CBC7BE] flex items-center justify-between gap-3">
+        <div className="px-5 py-3.5 bg-[#F1F2F2] border-b border-[#C9CCCE] flex items-center justify-between gap-3">
           <div className="min-w-0">
             <h3
               id="lightbox-title"
-              className="font-extrabold text-[#1E2022] text-base sm:text-lg truncate"
+              className="font-extrabold text-[#2B2D2F] text-base sm:text-lg truncate"
               style={{ fontFamily: 'var(--font-display)' }}
             >
               {project.title}
             </h3>
-            <div className="flex items-center gap-2 mt-0.5 text-xs text-[#5A5D60]">
-              <span className="font-bold text-[#3D5E6B]">{project.category}</span>
+            <div className="flex items-center gap-2 mt-0.5 text-xs text-[#55575A]">
+              <span className="inline-flex items-center gap-1.5 font-bold text-[#2B2D2F]">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#F6B519]" aria-hidden="true" />
+                {project.category}
+              </span>
               {project.software && <span>&bull; {project.software}</span>}
               {project.duration && <span>&bull; {project.duration}</span>}
             </div>
@@ -57,7 +60,7 @@ export default function VideoLightboxModal({ project, onClose }) {
             type="button"
             onClick={onClose}
             aria-label="Close video player"
-            className="w-9 h-9 rounded-full border border-[#CBC7BE] bg-[#F6F5F1] flex items-center justify-center text-[#1E2022] hover:bg-[#3D5E6B] hover:border-[#3D5E6B] hover:text-[#F6F5F1] transition-colors shrink-0"
+            className="w-9 h-9 rounded-full border border-[#C9CCCE] bg-[#F7F7F7] flex items-center justify-center text-[#2B2D2F] hover:bg-[#F6B519] hover:border-[#F6B519] hover:text-[#2B2D2F] transition-colors shrink-0"
           >
             <X className="w-4 h-4" />
           </button>
@@ -65,7 +68,7 @@ export default function VideoLightboxModal({ project, onClose }) {
 
         {/* Video Frame */}
         <div
-          className={`w-full bg-[#141618] relative ${
+          className={`w-full bg-[#2B2D2F] relative ${
             isVertical ? 'aspect-[9/16] max-h-[68svh] mx-auto' : 'aspect-video'
           }`}
         >
@@ -90,8 +93,8 @@ export default function VideoLightboxModal({ project, onClose }) {
           )}
 
           {(parsed.type === 'external' || parsed.type === 'none' || parsed.type === 'invalid') && (
-            <div className="w-full h-full flex flex-col items-center justify-center text-center px-6 text-[#F6F5F1] gap-3">
-              <p className="text-sm font-semibold text-[#F6F5F1]/90">
+            <div className="w-full h-full flex flex-col items-center justify-center text-center px-6 text-[#F7F7F7] gap-3">
+              <p className="text-sm font-semibold text-[#F7F7F7]/90">
                 {parsed.type === 'external'
                   ? 'This video link cannot be embedded directly.'
                   : 'No playable video URL provided for this project.'}
@@ -101,7 +104,7 @@ export default function VideoLightboxModal({ project, onClose }) {
                   href={parsed.src}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#3D5E6B] text-[#F6F5F1] text-xs font-bold hover:bg-[#2E4954] transition-colors"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#F6B519] text-[#2B2D2F] text-xs font-bold hover:bg-[#E2A30E] transition-colors"
                 >
                   <span>Open Video Link</span>
                   <ExternalLink className="w-3.5 h-3.5" />
@@ -113,8 +116,8 @@ export default function VideoLightboxModal({ project, onClose }) {
 
         {/* Caption */}
         {project.description && (
-          <div className="px-5 py-3.5 bg-[#F6F5F1] border-t border-[#D8D5CE]">
-            <p className="text-sm text-[#5A5D60] leading-relaxed">{project.description}</p>
+          <div className="px-5 py-3.5 bg-[#F7F7F7] border-t border-[#D5D8DA]">
+            <p className="text-sm text-[#55575A] leading-relaxed">{project.description}</p>
           </div>
         )}
       </div>

@@ -10,7 +10,7 @@ export const portfolioData = {
   copyrightLabel: 'RAZYA FAHMI © 2026',
   heroBadge: 'Creative Visual',
   heroNote: 'Selected Video & Motion Works Until 2026',
-  portraitImage: '', // Optional: e.g. '/images/portrait.webp' (leave empty to show stylized placeholder)
+  portraitImage: '/images/img1.webp', // Portrait photo (converted from img1.png/HEIC for browser support)
 
   // Navigation
   navLinks: [

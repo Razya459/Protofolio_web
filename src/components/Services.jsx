@@ -40,10 +40,12 @@ export default function Services({ onSelectCategory }) {
         <SectionDivider label="Table Of Content" nextHref="#projects" />
 
         <div className="hidden sm:flex justify-end pr-8 mb-2">
-          <DoodleFilm className="opacity-75 scale-110" />
+          <span data-anim="idle-doodle" className="inline-flex">
+            <DoodleFilm className="opacity-75 scale-110" />
+          </span>
         </div>
 
-        {/* Centered bold heading overlaid directly across giant pale-gray hollow outlined duplicate */}
+        {/* Centered bold heading overlaid directly across giant pale hollow outlined duplicate */}
         <div className="relative flex items-center justify-center text-center py-8 md:py-10 mb-12 md:mb-16">
           <span
             data-anim="toc-hollow"
@@ -57,17 +59,22 @@ export default function Services({ onSelectCategory }) {
           <h2
             id="services-heading"
             data-anim="toc-title"
-            className="relative z-10 font-black uppercase text-[#1E2022] tracking-[-0.02em] leading-none text-[2rem] sm:text-[3.4rem] md:text-[4.3rem] xl:text-[5rem]"
+            className="relative z-10 font-black uppercase text-charcoal tracking-[-0.02em] leading-none text-[2rem] sm:text-[3.4rem] md:text-[4.3rem] xl:text-[5rem]"
             style={{ fontFamily: 'var(--font-display)' }}
           >
-            TABLE{' '}
-            <span className="text-[#3D5E6B] px-1">&ldquo;OF&rdquo;</span>{' '}
-            CONTENT
-            <AmberDot />
+            <span data-scroll-heading className="inline-block">
+              TABLE{' '}
+              <span className="relative inline-block px-1">
+                <span className="relative z-10">&ldquo;OF&rdquo;</span>
+                <span className="absolute inset-x-0 bottom-[0.06em] h-[0.16em] bg-accent rounded-full" aria-hidden="true" />
+              </span>{' '}
+              CONTENT
+              <AmberDot />
+            </span>
           </h2>
         </div>
 
-        {/* 4-column row of calm matte stone squircle cards */}
+        {/* 4-column row of flat amber squircle cards */}
         <div data-anim="service-grid" className="grid grid-cols-2 md:grid-cols-4 gap-5 sm:gap-7">
           {portfolioData.services.map((service) => {
             const Icon = SERVICE_ICONS[service.id] || Monitor;
@@ -77,15 +84,15 @@ export default function Services({ onSelectCategory }) {
                 type="button"
                 data-anim="service-card"
                 onClick={() => handleCardClick(service.targetFilter)}
-                className="group flex flex-col items-center gap-4 text-center focus-visible:outline-2 focus-visible:outline-[#3D5E6B] focus-visible:outline-offset-4 rounded-3xl"
+                className="group flex flex-col items-center gap-4 text-center focus-visible:outline-2 focus-visible:outline-charcoal focus-visible:outline-offset-4 rounded-3xl"
               >
-                <div className="w-full aspect-square rounded-[28px] sm:rounded-[34px] bg-[#E1DFD8] border border-[#CBC7BE] flex items-center justify-center transition-all duration-200 group-hover:-translate-y-1.5 group-hover:bg-[#3D5E6B] group-hover:border-[#3D5E6B]">
+                <div data-scroll-lift className="w-full aspect-square rounded-[28px] sm:rounded-[34px] bg-accent border border-accent flex items-center justify-center transition-colors duration-200 group-hover:-translate-y-1.5 group-hover:bg-accent-hover group-hover:border-accent-hover">
                   <Icon
-                    className="w-[44%] h-[44%] text-[#1E2022] transition-colors duration-200 group-hover:text-[#F6F5F1]"
+                    className="w-[44%] h-[44%] text-charcoal"
                     strokeWidth={1.9}
                   />
                 </div>
-                <span className="w-full max-w-[14.5rem] inline-flex items-center justify-center px-4 sm:px-5 py-2.5 rounded-full bg-[#1E2022] text-[#F6F5F1] text-xs sm:text-[15px] font-bold transition-colors group-hover:bg-[#3D5E6B]">
+                <span className="w-full max-w-[14.5rem] inline-flex items-center justify-center px-4 sm:px-5 py-2.5 rounded-full bg-charcoal text-surface text-xs sm:text-[15px] font-bold transition-colors group-hover:bg-accent group-hover:text-charcoal">
                   {service.title}
                 </span>
               </button>

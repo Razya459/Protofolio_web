@@ -20,7 +20,8 @@ export default function Hero() {
     >
       {/* Faint thin geometric circle outline */}
       <div
-        className="hidden md:block absolute top-[-5rem] left-[36%] w-[34rem] h-[34rem] rounded-full border border-[#1E2022]/8 pointer-events-none z-0"
+        data-anim="hero-circle"
+        className="hidden md:block absolute top-[-5rem] left-[36%] w-[34rem] h-[34rem] rounded-full border border-charcoal/10 pointer-events-none z-0"
         aria-hidden="true"
       />
 
@@ -33,7 +34,7 @@ export default function Hero() {
       <div className="relative z-10 w-full max-w-[1480px] mx-auto px-5 sm:px-8 lg:px-14 xl:px-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
           {/* Left Column: Massive stacked PORT / FOLIO. */}
-          <div className="lg:col-span-7 relative pt-10 lg:pt-6">
+          <div data-scroll-col className="lg:col-span-7 relative pt-10 lg:pt-6">
             {/* Floating monoline doodle icons positioned clear of display text */}
             <span data-anim="hero-doodle" className="hidden sm:inline-flex absolute -top-4 left-[38%] opacity-80 -rotate-6 scale-110">
               <DoodleCamera />
@@ -52,7 +53,7 @@ export default function Hero() {
 
               <h1
                 id="hero-heading"
-                className="font-black text-[#1E2022] tracking-[-0.04em] leading-[0.86] text-[clamp(4.4rem,17vw,7rem)] sm:text-[7.4rem] md:text-[8.8rem] lg:text-[7.9rem] xl:text-[10.8rem] 2xl:text-[11.9rem] select-none"
+                className="font-black text-charcoal tracking-[-0.04em] leading-[0.86] text-[clamp(4.4rem,17vw,7rem)] sm:text-[7.4rem] md:text-[8.8rem] lg:text-[7.9rem] xl:text-[10.8rem] 2xl:text-[11.9rem] select-none"
                 style={{ fontFamily: 'var(--font-display)' }}
               >
                 <span data-anim="hero-line" className="block whitespace-nowrap relative">
@@ -65,7 +66,7 @@ export default function Hero() {
                     >
                       <span
                         data-anim="hero-badge"
-                        className="inline-flex items-center px-[1.25em] py-[0.52em] rounded-full bg-[#3D5E6B] text-[#F6F5F1] text-[0.115em] font-extrabold tracking-normal leading-none whitespace-nowrap -rotate-[11deg]"
+                        className="inline-flex items-center px-[1.25em] py-[0.52em] rounded-full bg-accent text-charcoal text-[0.115em] font-extrabold tracking-normal leading-none whitespace-nowrap -rotate-[11deg]"
                         style={{ fontFamily: 'var(--font-body)' }}
                       >
                         {portfolioData.heroBadge}
@@ -81,34 +82,32 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Right Column: Grayscale cutout portrait overlapping muted slate organic shape */}
-          <div className="lg:col-span-5 relative flex justify-center lg:justify-end">
+          {/* Right Column: Editorial portrait cutout over flat amber organic shape */}
+          <div data-scroll-col className="lg:col-span-5 relative flex justify-center lg:justify-end">
             <span data-anim="hero-doodle" className="hidden sm:inline-flex absolute -top-4 right-8 z-20 opacity-85 scale-110">
               <DoodleMonitor />
             </span>
 
             <div className="relative w-full max-w-[27rem] lg:max-w-[30rem] xl:max-w-[32rem] aspect-[1/1.08] flex items-center justify-center">
-              {/* Large muted cinema-slate organic shape */}
+              {/* Large flat amber organic shape */}
               <div
                 data-anim="hero-blob"
-                className="absolute inset-x-0 top-[6%] bottom-[6%] bg-[#3D5E6B] rounded-[46%_54%_52%_48%/48%_44%_56%_52%] z-0"
+                className="absolute inset-x-0 top-[6%] bottom-[6%] bg-accent rounded-[46%_54%_52%_48%/48%_44%_56%_52%] z-0"
                 aria-hidden="true"
               />
 
               {/* Portrait placeholder frame */}
               <div
                 data-anim="hero-portrait"
-                className="relative z-10 w-[68%] aspect-[3/4] rounded-[28px] overflow-hidden border-2 border-[#ECEAE4] bg-[#36393C]"
+                className="relative z-10 w-[68%] aspect-[3/4] rounded-[28px] overflow-hidden border-[3px] border-canvas bg-transparent"
               >
                 <PortraitPlaceholder
                   src={portfolioData.portraitImage}
                   alt={`Portrait of ${portfolioData.fullName}`}
-                  caption="B&W cutout portrait"
-                  subcaption="(headwear + jacket)"
                 />
-                {/* Signature thin slate notch at bottom-left */}
+                {/* Signature thin charcoal notch at bottom-left */}
                 <span
-                  className="absolute left-6 bottom-0 w-1.5 h-6 bg-[#3D5E6B] rounded-t-sm"
+                  className="absolute left-6 bottom-0 w-1.5 h-6 bg-charcoal rounded-t-sm"
                   aria-hidden="true"
                 />
               </div>
@@ -116,7 +115,7 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Bottom Row: (>) [Name] left | italic note with thin slate bar right */}
+        {/* Bottom Row: (>) [Name] left | italic note with thin amber bar right */}
         <div
           data-anim="hero-footer"
           className="mt-14 md:mt-20 pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
@@ -125,15 +124,15 @@ export default function Hero() {
             href="#about"
             className="inline-flex items-center gap-3.5 group w-fit"
           >
-            <span className="w-11 h-11 rounded-full border-[1.8px] border-[#1E2022] flex items-center justify-center text-[#1E2022] font-bold text-base transition-colors group-hover:bg-[#3D5E6B] group-hover:border-[#3D5E6B] group-hover:text-[#F6F5F1]">
+            <span className="w-11 h-11 rounded-full border-[1.8px] border-charcoal flex items-center justify-center text-charcoal font-bold text-base transition-colors group-hover:bg-accent group-hover:border-accent">
               &gt;
             </span>
-            <span className="text-lg font-bold text-[#1E2022]">{portfolioData.name}</span>
+            <span className="text-lg font-bold text-charcoal">{portfolioData.name}</span>
           </a>
 
           <div className="flex items-center gap-3.5 sm:justify-end">
-            <span className="w-12 h-[3px] rounded-full bg-[#3D5E6B] shrink-0" aria-hidden="true" />
-            <p className="text-base font-medium italic text-[#5A5D60]">
+            <span className="w-12 h-[3px] rounded-full bg-accent shrink-0" aria-hidden="true" />
+            <p className="text-base font-medium italic text-slate">
               {portfolioData.heroNote}
             </p>
           </div>
