@@ -1,0 +1,36 @@
+Buatkan file AGENTS.md di root workspace ini tanpa mengedit file lain dulu. Isi file dengan aturan proyek berikut untuk website portofolio pribadi:
+
+## Tujuan Proyek
+Website portofolio satu halaman yang ringan, cepat dimuat, responsif, dan estetik dengan animasi GSAP yang halus.
+
+## Tech Stack Wajib
+- Vite + Semantic HTML5 + Modern CSS (CSS Custom Properties, Flexbox/Grid) + Vanilla JavaScript (ES Modules).
+- Animasi: GSAP versi terbaru (>= 3.13) lewat `npm install gsap`, gunakan plugin gratis `ScrollTrigger` dan `SplitText`.
+- Font: Google Fonts (1 display font berkarakter + 1 body font mudah dibaca, load dengan `display=swap`).
+
+## Struktur Folder Target
+- index.html
+- public/images/ (untuk aset gambar lokal)
+- src/styles/tokens.css (warna, tipografi, spacing, radius)
+- src/styles/base.css (reset, tipografi, utility)
+- src/styles/sections.css (styling tiap section & responsive)
+- src/data/projects.js (data proyek agar gampang diedit)
+- src/js/main.js (render data dinamis + init animasi + navigasi)
+- src/js/animations.js (seluruh timeline & ScrollTrigger GSAP)
+
+## Aturan Desain & Performa Animasi
+- Gaya visual: [Isi gaya, misal: editorial minimal modern / dark sleek dengan aksen neon lembut / monochrome clean].
+- Palet warna: background utama [kode/nama warna], teks utama [kode/nama warna], 1 warna aksen [kode/nama warna].
+- Hanya animasikan properti GPU-friendly: `transform`, `opacity`, dan `clip-path`.
+- DILARANG menganimasikan `width`, `height`, `top`, `left`, atau `margin`.
+- Semua elemen media wajib punya atribut ukuran eksplisit (`width`/`height` atau `aspect-ratio`) dan panggil `ScrollTrigger.refresh()` setelah `document.fonts.ready`.
+- Bungkus animasi responsif dan aksesibilitas dengan `gsap.matchMedia()` serta hormati `prefers-reduced-motion: reduce`.
+- Animasi tidak boleh menghalangi pengguna membaca konten (durasi masuk cepat, tidak ada preloader panjang).
+
+## Batasan Negatif (Wajib Dipatuhi)
+- DILARANG memasang React, Vue, Next.js, Tailwind, atau library animasi tambahan selain GSAP.
+- DILARANG menaruh seluruh kode CSS dan JS dalam satu file besar.
+- DILARANG menggunakan link gambar eksternal acak yang rawan rusak; gunakan placeholder SVG/gradient lokal yang rapi sampai aset asli dimasukkan.
+
+## Perintah Verifikasi
+Setelah setiap perubahan kode, jalankan `npm run build` untuk memastikan tidak ada error build, lalu cek tampilan via `/browser`.

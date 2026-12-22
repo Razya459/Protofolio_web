@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #ECEAE4;
+  --color-surface: #F6F5F1;
+  --color-surface-muted: #E1DFD8;
+  --color-surface-subtle: #F0EEE9;
+  --color-rule: #CBC7BE;
+  --color-charcoal: #1E2022;
+  --color-slate: #5A5D60;
+  --color-accent: #3D5E6B;
+  --color-accent-hover: #2E4954;
+  --color-accent-soft: #D6E0E4;
+  --color-accent-ink: #F6F5F1;
+
+  /* Aliases kept for backwards compatibility */
+  --color-amber: #3D5E6B;
+  --color-amber-hover: #2E4954;
+
+  --font-display: 'Poppins', system-ui, -apple-system, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-charcoal);
+    font-family: var(--font-body);
+    overflow-x: clip;
+  }
+}
+
+/* Hollow outlined display text (for giant watermarks & Table of Content echo) */
+.text-hollow-watermark {
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(30, 32, 34, 0.08);
+  user-select: none;
+  pointer-events: none;
+}
+
+.text-hollow-toc {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(30, 32, 34, 0.1);
+  user-select: none;
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .text-hollow-toc {
+    -webkit-text-stroke: 2px rgba(30, 32, 34, 0.09);
+  }
+}
+
+/* Vertical right-margin rotated watermark on desktop */
+.edge-watermark-text {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+/* Flat dashed outline for "+ Add Project" card */
+.add-card-dashed {
+  background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' rx='24' ry='24' stroke='%23949088' stroke-width='2' stroke-dasharray='7%2c 7' stroke-dashoffset='0' stroke-linecap='round'/%3e%3c/svg%3e");
+}
+
+.add-card-dashed:hover {
+  background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' rx='24' ry='24' stroke='%233D5E6B' stroke-width='2' stroke-dasharray='7%2c 7' stroke-dashoffset='0' stroke-linecap='round'/%3e%3c/svg%3e");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
