@@ -2,16 +2,16 @@ import React from 'react';
 
 const TONES = {
   charcoal: {
-    plus: 'text-charcoal/25',
-    stroke: 'text-charcoal/30',
-    ring: 'border-charcoal/15',
-    squircle: 'border-charcoal/18',
+    plus: 'text-charcoal/20',
+    stroke: 'text-charcoal/25',
+    ring: 'border-charcoal/12',
+    squircle: 'border-charcoal/15',
   },
   amber: {
-    plus: 'text-accent/45',
-    stroke: 'text-accent/55',
-    ring: 'border-accent/32',
-    squircle: 'border-accent/35 bg-accent/5',
+    plus: 'text-accent/38',
+    stroke: 'text-accent/45',
+    ring: 'border-accent/26',
+    squircle: 'border-accent/28 bg-accent/[0.04]',
   },
 };
 
@@ -69,9 +69,9 @@ function Crosshair({ className = '', tone = 'charcoal' }) {
 function AmberCluster({ className = '' }) {
   return (
     <div data-anim="bg-decor" data-bg-float className={`flex items-center gap-2.5 ${className}`} aria-hidden="true">
-      <span className="w-2.5 h-2.5 rounded-full bg-accent/80 block" />
-      <span className="w-4 h-4 rounded-full border-2 border-accent/60 block" />
-      <span className="w-2 h-2 rounded-full bg-accent/55 block" />
+      <span className="w-2 h-2 rounded-full bg-accent/70 block" />
+      <span className="w-3.5 h-3.5 rounded-full border-[1.5px] border-accent/50 block" />
+      <span className="w-1.5 h-1.5 rounded-full bg-accent/45 block" />
     </div>
   );
 }
@@ -82,7 +82,7 @@ function AmberBar({ className = '' }) {
     <span
       data-anim="bg-decor"
       data-bg-drift
-      className={`block h-[3px] rounded-full bg-accent/75 ${className}`}
+      className={`block h-[2px] rounded-full bg-accent/60 ${className}`}
       aria-hidden="true"
     />
   );
@@ -118,7 +118,7 @@ function AmberArc({ className = '' }) {
     <div
       data-anim="bg-decor"
       data-bg-spin
-      className={`rounded-full border-[1.5px] border-accent/45 border-b-transparent border-l-transparent ${className}`}
+      className={`rounded-full border-[1.5px] border-accent/35 border-b-transparent border-l-transparent ${className}`}
       aria-hidden="true"
     />
   );

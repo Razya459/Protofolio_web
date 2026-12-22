@@ -61,14 +61,10 @@ export const portfolioData = {
 
   // Software Skills (4-column rounded-square grid)
   softwareSkills: [
-    { code: 'Ae', name: 'After Effects' },
-    { code: 'Pr', name: 'Premiere Pro' },
-    { code: 'Ps', name: 'Photoshop' },
-    { code: 'Dr', name: 'DaVinci Resolve' },
-    { code: 'Ai', name: 'Illustrator' },
-    { code: 'Lr', name: 'Lightroom' },
-    { code: 'Au', name: 'Audition' },
-    { code: 'Bl', name: 'Blender' },
+    { name: 'Adobe Premiere Pro', logo: '/images/logo-img/Adobe%20Premiere%20Pro.jpeg' },
+    { name: 'Alight Motion', logo: '/images/logo-img/Alight%20Motion.jpeg' },
+    { name: 'CapCut', logo: '/images/logo-img/Cap%20Cut.jpeg' },
+    { name: 'VN', logo: '/images/logo-img/download%20(4).jpeg' },
   ],
 
   // Working Experience (2-column typographic timeline)

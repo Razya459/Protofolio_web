@@ -28,7 +28,7 @@ export default function Services({ onSelectCategory }) {
   return (
     <section
       id="services"
-      className="relative overflow-x-clip py-20 md:py-28"
+      className="relative overflow-x-clip py-24 md:py-32"
       aria-labelledby="services-heading"
     >
       <BackgroundDecor variant="services" />

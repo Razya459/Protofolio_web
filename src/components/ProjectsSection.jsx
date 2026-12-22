@@ -32,7 +32,7 @@ export default function ProjectsSection({
   return (
     <section
       id="projects"
-      className="relative overflow-x-clip py-20 md:py-28"
+      className="relative overflow-x-clip py-24 md:py-32"
       aria-labelledby="projects-heading"
     >
       <BackgroundDecor variant="projects" />
@@ -40,7 +40,7 @@ export default function ProjectsSection({
       {/* Faint circle outline right side */}
       <div
         data-anim="decor-shape"
-        className="hidden md:block absolute right-[-5rem] top-20 w-80 h-80 rounded-full border-[1.5px] border-charcoal/20 pointer-events-none z-0"
+        className="hidden md:block absolute right-[-5rem] top-20 w-80 h-80 rounded-full border border-charcoal/10 pointer-events-none z-0"
         aria-hidden="true"
       />
 
@@ -68,19 +68,19 @@ export default function ProjectsSection({
           </h2>
 
           <div className="hidden md:flex items-center gap-6 pr-8">
-            <span data-anim="idle-doodle" className="inline-flex"><DoodleClapper className="opacity-75 -rotate-6" /></span>
-            <span data-anim="idle-doodle" className="inline-flex"><DoodleCamera className="opacity-75 translate-y-2" /></span>
-            <span data-anim="idle-doodle" className="inline-flex"><DoodleTimeline className="opacity-70 -translate-y-1" /></span>
+            <span data-anim="idle-doodle" className="inline-flex"><DoodleClapper className="opacity-60 -rotate-6" /></span>
+            <span data-anim="idle-doodle" className="inline-flex"><DoodleCamera className="opacity-60 translate-y-2" /></span>
+            <span data-anim="idle-doodle" className="inline-flex"><DoodleTimeline className="opacity-55 -translate-y-1" /></span>
           </div>
         </div>
 
         {/* Category Filter Pills + Subtle Manage Mode Toggle Switch */}
         <div
           data-anim="projects-header"
-          className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-9"
+          className="flex flex-col md:flex-row md:items-center justify-between gap-5 mb-10"
         >
           <div
-            className="flex flex-wrap items-center gap-2"
+            className="flex flex-wrap items-center gap-2.5"
             role="tablist"
             aria-label="Filter projects by category"
           >
@@ -96,7 +96,7 @@ export default function ProjectsSection({
                   className={`px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-colors border ${
                     isActive
                       ? 'bg-accent text-viewport border-accent'
-                      : 'bg-transparent text-slate border-rule hover:border-charcoal hover:text-charcoal'
+                      : 'bg-transparent text-slate border-rule/80 hover:border-charcoal/50 hover:text-charcoal'
                   }`}
                 >
                   {category}
@@ -107,7 +107,7 @@ export default function ProjectsSection({
 
           {/* Manage Mode Toggle Switch */}
           <label className="inline-flex items-center gap-3 cursor-pointer select-none self-start md:self-auto">
-            <span className="text-xs font-bold uppercase tracking-wider text-slate">
+            <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-slate/90">
               Manage Mode
             </span>
             <button

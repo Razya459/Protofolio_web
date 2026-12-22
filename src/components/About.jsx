@@ -41,7 +41,7 @@ export default function About() {
   return (
     <section
       id="about"
-      className="relative overflow-x-clip py-20 md:py-28"
+      className="relative overflow-x-clip py-24 md:py-32"
       aria-labelledby="about-heading"
     >
       <BackgroundDecor variant="about" />
@@ -49,7 +49,7 @@ export default function About() {
       {/* Faint rounded square outline */}
       <div
         data-anim="decor-shape"
-        className="hidden lg:block absolute right-[-3rem] top-24 w-56 h-56 rounded-[36px] border-[1.5px] border-charcoal/20 pointer-events-none z-0"
+        className="hidden lg:block absolute right-[-3rem] top-24 w-56 h-56 rounded-[36px] border border-charcoal/10 pointer-events-none z-0"
         aria-hidden="true"
       />
 
@@ -68,14 +68,14 @@ export default function About() {
             {/* Portrait with soft neutral backdrop & flat amber detail */}
             <div
               data-anim="about-portrait"
-              className="relative bg-surface border border-rule rounded-[28px] p-5 sm:p-7 overflow-hidden"
+              className="relative bg-surface border border-rule/70 rounded-[28px] p-5 sm:p-7 overflow-hidden"
             >
               <span
-                className="w-20 h-20 rounded-full bg-accent/45 absolute -top-6 -left-6"
+                className="w-20 h-20 rounded-full bg-accent/30 absolute -top-6 -left-6"
                 aria-hidden="true"
               />
               <span
-                className="w-16 h-1.5 rounded-full bg-accent absolute top-4 right-6"
+                className="w-14 h-[3px] rounded-full bg-accent/70 absolute top-5 right-7"
                 aria-hidden="true"
               />
               <div className="relative z-10 aspect-[3/3.75] w-[86%] mx-auto rounded-[22px] overflow-hidden bg-surface-subtle border border-rule/60">
@@ -142,7 +142,7 @@ export default function About() {
                 </span>
               </div>
 
-              <div data-anim="bio-copy" className="space-y-4 text-slate text-base lg:text-[1.06rem] leading-relaxed max-w-2xl">
+              <div data-anim="bio-copy" className="space-y-5 text-slate text-base lg:text-[1.06rem] leading-[1.85] max-w-2xl">
                 {portfolioData.aboutParagraphs.map((para, idx) => (
                   <p key={idx}>{para}</p>
                 ))}
@@ -150,20 +150,20 @@ export default function About() {
             </div>
 
             {/* Education & Software Skills */}
-            <div data-anim="about-reveal" className="grid grid-cols-1 sm:grid-cols-12 gap-8">
+            <div data-anim="about-reveal" className="grid grid-cols-1 sm:grid-cols-12 gap-8 sm:gap-10">
               <div className="sm:col-span-7">
                 <ResumeHeading>Education</ResumeHeading>
                 <ul className="space-y-4">
                   {portfolioData.education.map((edu, idx) => (
                     <li key={idx} data-anim="resume-row" className="grid grid-cols-[5.6rem_1fr] gap-3 items-baseline">
-                      <span className="text-xs font-bold text-charcoal bg-accent-soft px-1.5 py-0.5 rounded-md w-fit whitespace-nowrap">
+                      <span className="text-[11px] font-bold text-slate bg-surface-muted/70 px-2 py-1 rounded-md w-fit whitespace-nowrap">
                         {edu.period}
                       </span>
                       <div>
                         <p className="text-sm font-bold text-charcoal leading-snug">
                           {edu.degree}
                         </p>
-                        <p className="text-xs text-slate mt-0.5">{edu.school}</p>
+                        <p className="text-xs text-slate mt-1">{edu.school}</p>
                       </div>
                     </li>
                   ))}
@@ -174,18 +174,33 @@ export default function About() {
                 <ResumeHeading>Software Skills</ResumeHeading>
                 <ul
                   data-anim="skill-grid"
-                  className="grid grid-cols-4 gap-3 max-w-[20rem]"
+                  className="grid grid-cols-4 gap-3 max-w-[22rem]"
                   aria-label="Software skills"
                 >
                   {portfolioData.softwareSkills.map((skill) => (
                     <li
-                      key={skill.code}
+                      key={skill.name}
                       data-anim="skill-tile"
                       title={skill.name}
-                      className="aspect-square rounded-2xl bg-surface border border-rule text-charcoal flex items-center justify-center font-extrabold text-base sm:text-lg transition-colors duration-200 hover:bg-accent hover:border-accent hover:text-viewport"
-                      style={{ fontFamily: 'var(--font-display)' }}
+                      className="aspect-square rounded-2xl bg-surface-subtle border border-rule/80 flex items-center justify-center p-2.5 transition-colors duration-200 hover:border-accent/50"
                     >
-                      <span className="inline-block" data-scroll-lift>{skill.code}</span>
+                      <span className="inline-flex w-full h-full items-center justify-center" data-scroll-lift>
+                        {skill.logo ? (
+                          <img
+                            src={skill.logo}
+                            alt={skill.name}
+                            className="w-full h-full object-contain rounded-lg"
+                            loading="lazy"
+                          />
+                        ) : (
+                          <span
+                            className="text-charcoal font-extrabold text-base sm:text-lg"
+                            style={{ fontFamily: 'var(--font-display)' }}
+                          >
+                            {skill.code}
+                          </span>
+                        )}
+                      </span>
                     </li>
                   ))}
                 </ul>
@@ -193,9 +208,9 @@ export default function About() {
             </div>
 
             {/* Working Experience (2-column typographic timeline) */}
-            <div data-anim="about-reveal" className="pt-6 border-t border-rule">
+            <div data-anim="about-reveal" className="pt-7 border-t border-rule/70">
               <ResumeHeading>Working Experience</ResumeHeading>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-6">
                 {portfolioData.experience.map((exp, idx) => (
                   <div key={idx} data-anim="resume-row" className="space-y-0.5">
                     <p className="text-sm font-bold text-charcoal">{exp.role}</p>

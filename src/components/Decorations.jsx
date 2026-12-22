@@ -37,16 +37,16 @@ export function SectionDivider({ label, nextHref }) {
   return (
     <div
       data-anim="divider"
-      className="relative z-10 flex items-center justify-between gap-4 pb-3 border-b border-rule mb-10 md:mb-14"
+      className="relative z-10 flex items-center justify-between gap-4 pb-4 border-b border-rule/80 mb-12 md:mb-16"
     >
       <span
         data-anim="divider-line"
-        className="absolute bottom-[-1px] left-0 w-full h-[2px] bg-accent origin-left scale-x-0 pointer-events-none"
+        className="absolute bottom-[-1px] left-0 w-full h-px bg-accent/70 origin-left scale-x-0 pointer-events-none"
         aria-hidden="true"
       />
       <div className="flex items-center gap-3">
-        <span data-anim="divider-dot" className="w-2 h-2 rounded-full bg-accent" aria-hidden="true" />
-        <span className="text-sm font-bold tracking-wide text-charcoal">{label}</span>
+        <span data-anim="divider-dot" className="w-1.5 h-1.5 rounded-full bg-accent/90" aria-hidden="true" />
+        <span className="text-[13px] font-bold tracking-[0.08em] uppercase text-slate">{label}</span>
       </div>
       {nextHref ? (
         <a
@@ -91,7 +91,7 @@ export function HollowWatermark({ number, className = '' }) {
  */
 export function DoodleCamera({ className = '' }) {
   return (
-    <span className={`inline-flex text-charcoal/75 pointer-events-none select-none ${className}`} aria-hidden="true">
+    <span className={`inline-flex text-charcoal/55 pointer-events-none select-none ${className}`} aria-hidden="true">
       <Camera className="w-7 h-7" strokeWidth={1.6} />
     </span>
   );
@@ -99,7 +99,7 @@ export function DoodleCamera({ className = '' }) {
 
 export function DoodlePen({ className = '' }) {
   return (
-    <span className={`inline-flex text-charcoal/75 pointer-events-none select-none ${className}`} aria-hidden="true">
+    <span className={`inline-flex text-charcoal/55 pointer-events-none select-none ${className}`} aria-hidden="true">
       <PenTool className="w-6 h-6" strokeWidth={1.6} />
     </span>
   );
@@ -107,7 +107,7 @@ export function DoodlePen({ className = '' }) {
 
 export function DoodlePlay({ className = '' }) {
   return (
-    <span className={`inline-flex items-center justify-center w-9 h-9 rounded-full border-[1.6px] border-charcoal/70 text-charcoal/80 pointer-events-none select-none ${className}`} aria-hidden="true">
+    <span className={`inline-flex items-center justify-center w-9 h-9 rounded-full border-[1.5px] border-charcoal/45 text-charcoal/60 pointer-events-none select-none ${className}`} aria-hidden="true">
       <Play className="w-3.5 h-3.5 ml-0.5" strokeWidth={1.8} />
     </span>
   );
@@ -115,7 +115,7 @@ export function DoodlePlay({ className = '' }) {
 
 export function DoodleMonitor({ className = '' }) {
   return (
-    <span className={`inline-flex text-charcoal/75 pointer-events-none select-none ${className}`} aria-hidden="true">
+    <span className={`inline-flex text-charcoal/55 pointer-events-none select-none ${className}`} aria-hidden="true">
       <Monitor className="w-7 h-7" strokeWidth={1.6} />
     </span>
   );
@@ -123,7 +123,7 @@ export function DoodleMonitor({ className = '' }) {
 
 export function DoodleFilm({ className = '' }) {
   return (
-    <span className={`inline-flex text-charcoal/75 pointer-events-none select-none ${className}`} aria-hidden="true">
+    <span className={`inline-flex text-charcoal/55 pointer-events-none select-none ${className}`} aria-hidden="true">
       <Film className="w-6 h-6" strokeWidth={1.6} />
     </span>
   );
@@ -131,7 +131,7 @@ export function DoodleFilm({ className = '' }) {
 
 export function DoodleTimeline({ className = '' }) {
   return (
-    <span className={`inline-flex text-charcoal/75 pointer-events-none select-none ${className}`} aria-hidden="true">
+    <span className={`inline-flex text-charcoal/55 pointer-events-none select-none ${className}`} aria-hidden="true">
       <SlidersHorizontal className="w-6 h-6" strokeWidth={1.6} />
     </span>
   );
@@ -139,7 +139,7 @@ export function DoodleTimeline({ className = '' }) {
 
 export function DoodleClapper({ className = '' }) {
   return (
-    <span className={`inline-flex text-charcoal/75 pointer-events-none select-none ${className}`} aria-hidden="true">
+    <span className={`inline-flex text-charcoal/55 pointer-events-none select-none ${className}`} aria-hidden="true">
       <Clapperboard className="w-6 h-6" strokeWidth={1.6} />
     </span>
   );

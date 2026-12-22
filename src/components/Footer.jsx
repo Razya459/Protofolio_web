@@ -8,14 +8,14 @@ export default function Footer() {
   return (
     <footer
       id="contact"
-      className="relative overflow-x-clip border-t border-rule py-16 md:py-24"
+      className="relative overflow-x-clip border-t border-rule py-20 md:py-28"
     >
       <BackgroundDecor variant="footer" />
 
       {/* Faint rounded square outline */}
       <div
         data-anim="decor-shape"
-        className="hidden md:block absolute -right-10 top-10 w-44 h-44 rounded-[28px] border-[1.5px] border-charcoal/20 pointer-events-none z-0"
+        className="hidden md:block absolute -right-10 top-10 w-44 h-44 rounded-[28px] border border-charcoal/10 pointer-events-none z-0"
         aria-hidden="true"
       />
 

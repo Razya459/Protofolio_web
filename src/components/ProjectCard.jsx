@@ -19,7 +19,7 @@ export default function ProjectCard({
   return (
     <article
       data-anim="project-card"
-      className="group bg-surface rounded-[24px] p-5 flex flex-col border border-rule h-full"
+      className="group bg-surface rounded-[24px] p-5 flex flex-col border border-rule/80 h-full"
     >
       {/* Top Thumbnail Frame (Deep Charcoal Editing Viewport) */}
       <button
@@ -131,7 +131,7 @@ export default function ProjectCard({
 
         {/* 1-line gray description */}
         {project.description && (
-          <p className="text-sm text-slate leading-relaxed line-clamp-1 mt-auto pt-1">
+          <p className="text-sm text-slate/90 leading-relaxed line-clamp-1 mt-auto pt-2">
             {project.description}
           </p>
         )}
