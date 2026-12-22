@@ -28,10 +28,10 @@ export const portfolioData = {
 
   // Contact Details (displayed beside QR card & Footer CTA)
   contact: {
-    email: 'halo@razyafahmi.dev',
-    whatsapp: '+62 812 3456 7890',
-    whatsappHref: 'https://wa.me/6281234567890',
-    instagram: '@razyafahmi',
+    email: 'razyafahmi459@gmail.com',
+    whatsapp: '+6285290698590',
+    whatsappHref: 'https://wa.me/6285290698590',
+    instagram: '@myrfy459',
     instagramHref: 'https://instagram.com',
     portfolioLabel: 'razyafahmi.dev',
     portfolioHref: '#projects',
