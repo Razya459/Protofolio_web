@@ -2,6 +2,7 @@ import React from 'react';
 import { AtSign, Globe, Mail, Phone } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 import { sanitizeHref } from '../utils/videoUtils';
+import BackgroundDecor from './BackgroundDecor';
 import {
   AmberDot,
   DoodleCamera,
@@ -43,10 +44,12 @@ export default function About() {
       className="relative overflow-x-clip py-20 md:py-28"
       aria-labelledby="about-heading"
     >
+      <BackgroundDecor variant="about" />
+
       {/* Faint rounded square outline */}
       <div
         data-anim="decor-shape"
-        className="hidden lg:block absolute right-[-3rem] top-24 w-56 h-56 rounded-[36px] border border-charcoal/10 pointer-events-none z-0"
+        className="hidden lg:block absolute right-[-3rem] top-24 w-56 h-56 rounded-[36px] border-[1.5px] border-charcoal/20 pointer-events-none z-0"
         aria-hidden="true"
       />
 
@@ -179,7 +182,7 @@ export default function About() {
                       key={skill.code}
                       data-anim="skill-tile"
                       title={skill.name}
-                      className="aspect-square rounded-2xl bg-surface border border-rule text-charcoal flex items-center justify-center font-extrabold text-base sm:text-lg transition-colors duration-200 hover:bg-accent hover:border-accent"
+                      className="aspect-square rounded-2xl bg-surface border border-rule text-charcoal flex items-center justify-center font-extrabold text-base sm:text-lg transition-colors duration-200 hover:bg-accent hover:border-accent hover:text-viewport"
                       style={{ fontFamily: 'var(--font-display)' }}
                     >
                       <span className="inline-block" data-scroll-lift>{skill.code}</span>

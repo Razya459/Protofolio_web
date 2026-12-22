@@ -1,21 +1,31 @@
 @import "tailwindcss";
 
 @theme {
-  /* Flat editorial palette — single source of truth (see AGENTS.md) */
-  --color-canvas: #EAEBEB;
-  --color-surface: #F7F7F7;
-  --color-surface-muted: #DFE1E2;
-  --color-surface-subtle: #F1F2F2;
-  --color-rule: #C9CCCE;
-  --color-charcoal: #2B2D2F;
-  --color-slate: #55575A;
-  --color-accent: #F6B519;
-  --color-accent-hover: #E2A30E;
-  --color-accent-soft: #FBE6B4;
+  /* Dark editorial palette — single source of truth (see AGENTS.md) */
+  --color-canvas: #17191B;
+  --color-surface: #202326;
+  --color-surface-muted: #2B2F33;
+  --color-surface-subtle: #25282B;
+  --color-rule: #363A3E;
+  --color-viewport: #101214;
+
+  /* Primary text / icon tone (charcoal token now renders as warm off-white on dark) */
+  --color-charcoal: #F1F0EC;
+  --color-slate: #A4A8AC;
+
+  /* Restrained warm brass accent */
+  --color-accent: #DFA946;
+  --color-accent-hover: #C99634;
+  --color-accent-soft: #3A3020;
+
+  /* Muted danger tone for destructive actions */
+  --color-danger: #E09A92;
+  --color-danger-soft: #3A2524;
+  --color-danger-rule: #6E403B;
 
   /* Aliases kept for backwards compatibility */
-  --color-amber: #F6B519;
-  --color-amber-hover: #E2A30E;
+  --color-amber: #DFA946;
+  --color-amber-hover: #C99634;
 
   --font-display: 'Poppins', system-ui, -apple-system, sans-serif;
   --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
@@ -37,28 +47,39 @@
 
   ::selection {
     background-color: var(--color-accent);
-    color: var(--color-charcoal);
+    color: var(--color-viewport);
   }
+}
+
+/* Quiet editorial dot texture over the flat dark canvas (parallaxed via GSAP) */
+.editorial-dot-grid {
+  background-image:
+    radial-gradient(rgba(223, 169, 70, 0.22) 1.5px, transparent 1.5px),
+    radial-gradient(rgba(241, 240, 236, 0.08) 1px, transparent 1px);
+  background-size: 128px 128px, 32px 32px;
+  background-position: 16px 16px, 0 0;
+  opacity: 0.85;
+  will-change: transform;
 }
 
 /* Hollow outlined display text (for giant watermarks & Table of Content echo) */
 .text-hollow-watermark {
   color: transparent;
-  -webkit-text-stroke: 2px rgba(43, 45, 47, 0.09);
+  -webkit-text-stroke: 2px rgba(241, 240, 236, 0.15);
   user-select: none;
   pointer-events: none;
 }
 
 .text-hollow-toc {
   color: transparent;
-  -webkit-text-stroke: 1.5px rgba(43, 45, 47, 0.09);
+  -webkit-text-stroke: 1.5px rgba(241, 240, 236, 0.14);
   user-select: none;
   pointer-events: none;
 }
 
 @media (min-width: 768px) {
   .text-hollow-toc {
-    -webkit-text-stroke: 2px rgba(43, 45, 47, 0.08);
+    -webkit-text-stroke: 2px rgba(241, 240, 236, 0.12);
   }
 }
 
@@ -70,11 +91,11 @@
 
 /* Flat dashed outline for "+ Add Project" card */
 .add-card-dashed {
-  background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' rx='24' ry='24' stroke='%239EA2A5' stroke-width='2' stroke-dasharray='7%2c 7' stroke-dashoffset='0' stroke-linecap='round'/%3e%3c/svg%3e");
+  background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' rx='24' ry='24' stroke='%235A6064' stroke-width='2' stroke-dasharray='7%2c 7' stroke-dashoffset='0' stroke-linecap='round'/%3e%3c/svg%3e");
 }
 
 .add-card-dashed:hover {
-  background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' rx='24' ry='24' stroke='%23F6B519' stroke-width='2' stroke-dasharray='7%2c 7' stroke-dashoffset='0' stroke-linecap='round'/%3e%3c/svg%3e");
+  background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' rx='24' ry='24' stroke='%23DFA946' stroke-width='2' stroke-dasharray='7%2c 7' stroke-dashoffset='0' stroke-linecap='round'/%3e%3c/svg%3e");
 }
 
 @media (prefers-reduced-motion: reduce) {

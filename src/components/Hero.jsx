@@ -1,5 +1,6 @@
 import React from 'react';
 import { portfolioData } from '../data/portfolioData';
+import BackgroundDecor from './BackgroundDecor';
 import {
   AmberDot,
   DoodleCamera,
@@ -18,10 +19,12 @@ export default function Hero() {
       className="relative overflow-x-clip min-h-[calc(100svh-5rem)] flex flex-col justify-center py-10 md:py-14 lg:py-16"
       aria-labelledby="hero-heading"
     >
+      <BackgroundDecor variant="hero" />
+
       {/* Faint thin geometric circle outline */}
       <div
         data-anim="hero-circle"
-        className="hidden md:block absolute top-[-5rem] left-[36%] w-[34rem] h-[34rem] rounded-full border border-charcoal/10 pointer-events-none z-0"
+        className="hidden md:block absolute top-[-5rem] left-[36%] w-[34rem] h-[34rem] rounded-full border-[1.5px] border-charcoal/20 pointer-events-none z-0"
         aria-hidden="true"
       />
 
@@ -66,7 +69,7 @@ export default function Hero() {
                     >
                       <span
                         data-anim="hero-badge"
-                        className="inline-flex items-center px-[1.25em] py-[0.52em] rounded-full bg-accent text-charcoal text-[0.115em] font-extrabold tracking-normal leading-none whitespace-nowrap -rotate-[11deg]"
+                        className="inline-flex items-center px-[1.25em] py-[0.52em] rounded-full bg-accent text-viewport text-[0.115em] font-extrabold tracking-normal leading-none whitespace-nowrap -rotate-[11deg]"
                         style={{ fontFamily: 'var(--font-body)' }}
                       >
                         {portfolioData.heroBadge}
@@ -107,7 +110,7 @@ export default function Hero() {
                 />
                 {/* Signature thin charcoal notch at bottom-left */}
                 <span
-                  className="absolute left-6 bottom-0 w-1.5 h-6 bg-charcoal rounded-t-sm"
+                  className="absolute left-6 bottom-0 w-1.5 h-6 bg-viewport rounded-t-sm"
                   aria-hidden="true"
                 />
               </div>
@@ -124,7 +127,7 @@ export default function Hero() {
             href="#about"
             className="inline-flex items-center gap-3.5 group w-fit"
           >
-            <span className="w-11 h-11 rounded-full border-[1.8px] border-charcoal flex items-center justify-center text-charcoal font-bold text-base transition-colors group-hover:bg-accent group-hover:border-accent">
+            <span className="w-11 h-11 rounded-full border-[1.8px] border-charcoal flex items-center justify-center text-charcoal font-bold text-base transition-colors group-hover:bg-accent group-hover:border-accent group-hover:text-viewport">
               &gt;
             </span>
             <span className="text-lg font-bold text-charcoal">{portfolioData.name}</span>

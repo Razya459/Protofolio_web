@@ -27,7 +27,7 @@ export default function ProjectCard({
         data-scroll-lift
         onClick={() => onPlay(project)}
         aria-label={`Play video: ${project.title}`}
-        className="relative w-full aspect-[16/10] rounded-[16px] overflow-hidden bg-charcoal text-left focus-visible:outline-2 focus-visible:outline-charcoal focus-visible:outline-offset-2"
+        className="relative w-full aspect-[16/10] rounded-[16px] overflow-hidden bg-viewport text-left focus-visible:outline-2 focus-visible:outline-charcoal focus-visible:outline-offset-2"
       >
         {safeThumb ? (
           <img
@@ -38,7 +38,7 @@ export default function ProjectCard({
           />
         ) : (
           /* Minimalist monochrome video reel placeholder */
-          <div className="w-full h-full bg-charcoal relative flex items-center justify-center overflow-hidden">
+          <div className="w-full h-full bg-viewport relative flex items-center justify-center overflow-hidden">
             {/* Subtle film/frame corner marks */}
             <span className="absolute top-3 left-3 w-4 h-4 border-t border-l border-white/25" aria-hidden="true" />
             <span className="absolute top-3 right-3 w-4 h-4 border-t border-r border-white/25" aria-hidden="true" />
@@ -56,13 +56,13 @@ export default function ProjectCard({
         )}
 
         {/* Top-left Aspect Ratio Badge */}
-        <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-charcoal/90 text-surface text-[11px] font-bold tracking-wide border border-white/15">
+        <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-viewport/90 text-charcoal text-[11px] font-bold tracking-wide border border-white/15">
           {project.aspectRatio || '16:9'}
         </span>
 
         {/* Centered Circular Cinema Play Button */}
         <span className="absolute inset-0 flex items-center justify-center">
-          <span className="w-14 h-14 rounded-full bg-accent text-charcoal flex items-center justify-center transition-all duration-200 group-hover:scale-110 group-hover:bg-accent-hover">
+          <span className="w-14 h-14 rounded-full bg-accent text-viewport flex items-center justify-center transition-all duration-200 group-hover:scale-110 group-hover:bg-accent-hover">
             <span data-scroll-play className="inline-flex">
               <Play className="w-6 h-6 fill-current ml-0.5" strokeWidth={1.8} />
             </span>
@@ -71,7 +71,7 @@ export default function ProjectCard({
 
         {/* Bottom-right Duration Badge */}
         {project.duration && (
-          <span className="absolute bottom-3 right-3 px-2.5 py-0.5 rounded-full bg-charcoal/90 text-surface text-[11px] font-bold tabular-nums">
+          <span className="absolute bottom-3 right-3 px-2.5 py-0.5 rounded-full bg-viewport/90 text-charcoal text-[11px] font-bold tabular-nums">
             {project.duration}
           </span>
         )}
@@ -100,7 +100,7 @@ export default function ProjectCard({
                 onClick={() => onEdit(project)}
                 aria-label={`Edit ${project.title}`}
                 title="Edit project"
-                className="w-7 h-7 rounded-full border border-rule flex items-center justify-center text-slate hover:text-charcoal hover:border-accent hover:bg-accent transition-colors"
+                className="w-7 h-7 rounded-full border border-rule flex items-center justify-center text-slate hover:text-viewport hover:border-accent hover:bg-accent transition-colors"
               >
                 <Pencil className="w-3.5 h-3.5" />
               </button>
@@ -109,7 +109,7 @@ export default function ProjectCard({
                 onClick={() => onDelete(project)}
                 aria-label={`Delete ${project.title}`}
                 title="Delete project"
-                className="w-7 h-7 rounded-full border border-[#DEC8C5] flex items-center justify-center text-[#8E3B33] hover:bg-[#F4E3E1] hover:border-[#8E3B33] transition-colors"
+                className="w-7 h-7 rounded-full border border-danger-rule flex items-center justify-center text-danger hover:bg-danger-soft hover:border-danger transition-colors"
               >
                 <Trash2 className="w-3.5 h-3.5" />
               </button>

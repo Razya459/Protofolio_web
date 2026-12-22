@@ -53,7 +53,7 @@ export function SectionDivider({ label, nextHref }) {
           data-anim="divider-arrow"
           href={nextHref}
           aria-label={`Jump to next section after ${label}`}
-          className="w-8 h-8 rounded-full border-[1.75px] border-charcoal flex items-center justify-center text-charcoal font-bold text-xs transition-colors hover:bg-accent hover:border-accent hover:text-charcoal"
+          className="w-8 h-8 rounded-full border-[1.75px] border-charcoal flex items-center justify-center text-charcoal font-bold text-xs transition-colors hover:bg-accent hover:border-accent hover:text-viewport"
         >
           &gt;
         </a>
@@ -186,8 +186,8 @@ export function PortraitPlaceholder({ src, alt, caption = '', subcaption = '', c
           fill="currentColor"
         />
         {/* Monoline jacket detail */}
-        <path d="M122 226V312" stroke="#F7F7F7" strokeWidth="2.5" strokeLinecap="round" />
-        <path d="M96 214L122 248L148 214" stroke="#F7F7F7" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M122 226V312" stroke="var(--color-surface)" strokeWidth="2.5" strokeLinecap="round" />
+        <path d="M96 214L122 248L148 214" stroke="var(--color-surface)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     </div>
   );
@@ -204,16 +204,16 @@ export function QrPlaceholder() {
     >
       <svg viewBox="0 0 80 80" className="w-full h-full fill-charcoal">
         <rect x="4" y="4" width="24" height="24" rx="2" />
-        <rect x="10" y="10" width="12" height="12" rx="1" fill="#F7F7F7" />
+        <rect x="10" y="10" width="12" height="12" rx="1" fill="var(--color-surface)" />
         <rect x="13" y="13" width="6" height="6" />
         <rect x="52" y="4" width="24" height="24" rx="2" />
-        <rect x="58" y="10" width="12" height="12" rx="1" fill="#F7F7F7" />
+        <rect x="58" y="10" width="12" height="12" rx="1" fill="var(--color-surface)" />
         <rect x="61" y="13" width="6" height="6" />
         <rect x="4" y="52" width="24" height="24" rx="2" />
-        <rect x="10" y="58" width="12" height="12" rx="1" fill="#F7F7F7" />
+        <rect x="10" y="58" width="12" height="12" rx="1" fill="var(--color-surface)" />
         <rect x="13" y="61" width="6" height="6" />
         <rect x="35" y="12" width="8" height="8" rx="1" />
-        <rect x="35" y="34" width="10" height="10" rx="1" fill="#F6B519" />
+        <rect x="35" y="34" width="10" height="10" rx="1" fill="var(--color-accent)" />
         <rect x="52" y="36" width="8" height="8" rx="1" />
         <rect x="66" y="36" width="10" height="10" rx="1" />
         <rect x="36" y="54" width="12" height="12" rx="1" />

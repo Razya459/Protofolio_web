@@ -58,7 +58,7 @@ export default function Navbar() {
           aria-expanded={menuOpen}
           aria-controls="mobile-nav-drawer"
           aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          className="sm:hidden w-10 h-10 rounded-full border-[1.5px] border-charcoal flex items-center justify-center text-charcoal bg-surface hover:bg-accent hover:border-accent transition-colors"
+          className="sm:hidden w-10 h-10 rounded-full border-[1.5px] border-charcoal flex items-center justify-center text-charcoal bg-surface hover:bg-accent hover:border-accent hover:text-viewport transition-colors"
         >
           {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>

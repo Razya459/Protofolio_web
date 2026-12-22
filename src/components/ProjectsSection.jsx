@@ -1,6 +1,7 @@
 import React from 'react';
 import { Plus } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
+import BackgroundDecor from './BackgroundDecor';
 import {
   AmberDot,
   DoodleCamera,
@@ -34,10 +35,12 @@ export default function ProjectsSection({
       className="relative overflow-x-clip py-20 md:py-28"
       aria-labelledby="projects-heading"
     >
+      <BackgroundDecor variant="projects" />
+
       {/* Faint circle outline right side */}
       <div
         data-anim="decor-shape"
-        className="hidden md:block absolute right-[-5rem] top-20 w-80 h-80 rounded-full border border-charcoal/10 pointer-events-none z-0"
+        className="hidden md:block absolute right-[-5rem] top-20 w-80 h-80 rounded-full border-[1.5px] border-charcoal/20 pointer-events-none z-0"
         aria-hidden="true"
       />
 
@@ -92,7 +95,7 @@ export default function ProjectsSection({
                   onClick={() => onSelectCategory(category)}
                   className={`px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-colors border ${
                     isActive
-                      ? 'bg-accent text-charcoal border-accent'
+                      ? 'bg-accent text-viewport border-accent'
                       : 'bg-transparent text-slate border-rule hover:border-charcoal hover:text-charcoal'
                   }`}
                 >
@@ -120,7 +123,7 @@ export default function ProjectsSection({
             >
               <span
                 className={`block w-4 h-4 rounded-full transition-transform duration-200 mx-0.5 ${
-                  manageMode ? 'translate-x-5 bg-charcoal' : 'translate-x-0 bg-slate'
+                  manageMode ? 'translate-x-5 bg-viewport' : 'translate-x-0 bg-slate'
                 }`}
               />
             </button>
@@ -148,7 +151,7 @@ export default function ProjectsSection({
               onClick={onOpenAdd}
               className="add-card-dashed group rounded-[24px] min-h-[22rem] h-full px-6 py-12 flex flex-col items-center justify-center text-center gap-3.5 bg-transparent hover:bg-surface/70 transition-colors focus-visible:outline-2 focus-visible:outline-charcoal focus-visible:outline-offset-2"
             >
-              <span className="w-16 h-16 rounded-full bg-accent text-charcoal flex items-center justify-center transition-transform duration-200 group-hover:scale-105 group-hover:rotate-90 group-hover:bg-accent-hover">
+              <span className="w-16 h-16 rounded-full bg-accent text-viewport flex items-center justify-center transition-transform duration-200 group-hover:scale-105 group-hover:rotate-90 group-hover:bg-accent-hover">
                 <Plus className="w-8 h-8" strokeWidth={2.2} />
               </span>
               <span

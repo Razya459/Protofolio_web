@@ -88,6 +88,14 @@ export default function App() {
         aria-hidden="true"
       />
 
+      {/* Quiet animated dot texture across the whole canvas */}
+      <div
+        data-anim="bg-decor"
+        data-bg-grid
+        className="editorial-dot-grid fixed inset-[-8%] z-0 pointer-events-none"
+        aria-hidden="true"
+      />
+
       {/* Subtle vertical rotated watermark fixed along the far right margin on desktop */}
       <div
         className="edge-watermark-text hidden xl:block fixed right-3 top-1/2 -translate-y-1/2 z-30 text-[10px] font-bold tracking-[0.2em] text-charcoal/45 select-none pointer-events-none"

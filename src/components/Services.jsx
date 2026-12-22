@@ -1,6 +1,7 @@
 import React from 'react';
 import { Camera, Film, Monitor, SlidersHorizontal } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
+import BackgroundDecor from './BackgroundDecor';
 import {
   AmberDot,
   DoodleFilm,
@@ -30,6 +31,8 @@ export default function Services({ onSelectCategory }) {
       className="relative overflow-x-clip py-20 md:py-28"
       aria-labelledby="services-heading"
     >
+      <BackgroundDecor variant="services" />
+
       {/* Faint hollow outlined watermark 03 */}
       <HollowWatermark
         number="03"
@@ -86,13 +89,13 @@ export default function Services({ onSelectCategory }) {
                 onClick={() => handleCardClick(service.targetFilter)}
                 className="group flex flex-col items-center gap-4 text-center focus-visible:outline-2 focus-visible:outline-charcoal focus-visible:outline-offset-4 rounded-3xl"
               >
-                <div data-scroll-lift className="w-full aspect-square rounded-[28px] sm:rounded-[34px] bg-accent border border-accent flex items-center justify-center transition-colors duration-200 group-hover:-translate-y-1.5 group-hover:bg-accent-hover group-hover:border-accent-hover">
+                <div data-scroll-lift className="w-full aspect-square rounded-[28px] sm:rounded-[34px] bg-accent-soft border border-accent/35 flex items-center justify-center transition-colors duration-200 group-hover:-translate-y-1.5 group-hover:bg-accent group-hover:border-accent">
                   <Icon
-                    className="w-[44%] h-[44%] text-charcoal"
+                    className="w-[44%] h-[44%] text-accent transition-colors duration-200 group-hover:text-viewport"
                     strokeWidth={1.9}
                   />
                 </div>
-                <span className="w-full max-w-[14.5rem] inline-flex items-center justify-center px-4 sm:px-5 py-2.5 rounded-full bg-charcoal text-surface text-xs sm:text-[15px] font-bold transition-colors group-hover:bg-accent group-hover:text-charcoal">
+                <span className="w-full max-w-[14.5rem] inline-flex items-center justify-center px-4 sm:px-5 py-2.5 rounded-full bg-surface border border-rule text-charcoal text-xs sm:text-[15px] font-bold transition-colors group-hover:bg-accent group-hover:border-accent group-hover:text-viewport">
                   {service.title}
                 </span>
               </button>

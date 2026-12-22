@@ -363,6 +363,70 @@ export function usePortfolioAnimations({ activeCategory, manageMode, projectsCou
         });
       });
 
+      // 3b. Editorial background ornaments — always alive with scroll & idle motion
+      const grid = document.querySelector('[data-bg-grid]');
+      if (grid) {
+        gsap.fromTo(
+          grid,
+          { yPercent: -5, scale: 1.02 },
+          {
+            yPercent: 5,
+            scale: 1.06,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: document.documentElement,
+              start: 'top top',
+              end: 'bottom bottom',
+              scrub: 1,
+            },
+          }
+        );
+      }
+
+      gsap.utils.toArray('[data-bg-drift]').forEach((el, i) => {
+        const section = el.closest('section, footer') || el.parentElement;
+        const dir = i % 2 === 0 ? 1 : -1;
+        gsap.fromTo(
+          el,
+          { yPercent: 20 * dir, xPercent: 6 * dir, rotation: -8 * dir },
+          {
+            yPercent: -20 * dir,
+            xPercent: -6 * dir,
+            rotation: 8 * dir,
+            ease: 'none',
+            scrollTrigger: { trigger: section, start: 'top bottom', end: 'bottom top', scrub: 0.75 },
+          }
+        );
+      });
+
+      gsap.utils.toArray('[data-bg-spin]').forEach((el, i) => {
+        const section = el.closest('section, footer') || el.parentElement;
+        const dir = i % 2 === 0 ? 1 : -1;
+        gsap.fromTo(
+          el,
+          { rotation: -55 * dir, scale: 0.9 },
+          {
+            rotation: 85 * dir,
+            scale: 1.1,
+            ease: 'none',
+            scrollTrigger: { trigger: section, start: 'top bottom', end: 'bottom top', scrub: 0.9 },
+          }
+        );
+      });
+
+      gsap.utils.toArray('[data-bg-float]').forEach((el, i) => {
+        gsap.to(el, {
+          y: i % 2 === 0 ? -10 : 9,
+          x: i % 2 === 0 ? 5 : -5,
+          rotation: i % 2 === 0 ? 14 : -14,
+          duration: 2.2 + (i % 4) * 0.45,
+          repeat: -1,
+          yoyo: true,
+          ease: 'sine.inOut',
+          delay: i * 0.16,
+        });
+      });
+
       // 4. Scroll-ordered reveals (batch reveals items naturally as they enter)
       const reveal = (targets, trigger, opts = {}) => {
         const items = gsap.utils.toArray(targets);

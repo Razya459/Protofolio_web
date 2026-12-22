@@ -1,6 +1,7 @@
 import React from 'react';
 import { portfolioData } from '../data/portfolioData';
 import { sanitizeHref } from '../utils/videoUtils';
+import BackgroundDecor from './BackgroundDecor';
 import { AmberDot, QuoteMark } from './Decorations';
 
 export default function Footer() {
@@ -9,10 +10,12 @@ export default function Footer() {
       id="contact"
       className="relative overflow-x-clip border-t border-rule py-16 md:py-24"
     >
+      <BackgroundDecor variant="footer" />
+
       {/* Faint rounded square outline */}
       <div
         data-anim="decor-shape"
-        className="hidden md:block absolute -right-10 top-10 w-44 h-44 rounded-[28px] border border-charcoal/10 pointer-events-none z-0"
+        className="hidden md:block absolute -right-10 top-10 w-44 h-44 rounded-[28px] border-[1.5px] border-charcoal/20 pointer-events-none z-0"
         aria-hidden="true"
       />
 
@@ -33,7 +36,7 @@ export default function Footer() {
           data-anim="footer-reveal"
           data-scroll-cta="true"
           href={`mailto:${portfolioData.contact.email}`}
-          className="inline-flex items-center justify-center px-12 py-4 rounded-full bg-accent text-charcoal text-base sm:text-lg font-bold transition-colors hover:bg-accent-hover"
+          className="inline-flex items-center justify-center px-12 py-4 rounded-full bg-accent text-viewport text-base sm:text-lg font-bold transition-colors hover:bg-accent-hover"
         >
           Get in Touch
         </a>
