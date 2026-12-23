@@ -8,6 +8,7 @@ import ProjectsSection from './components/ProjectsSection';
 import Footer from './components/Footer';
 import ProjectModal from './components/ProjectModal';
 import VideoLightboxModal from './components/VideoLightboxModal';
+import IntroOverlay from './components/IntroOverlay';
 import { usePortfolioAnimations } from './hooks/usePortfolioAnimations';
 
 const STORAGE_KEY = 'creative-portfolio-video-projects-v1';
@@ -28,6 +29,7 @@ export default function App() {
   const [projects, setProjects] = useState(loadInitialProjects);
   const [activeCategory, setActiveCategory] = useState('All');
   const [manageMode, setManageMode] = useState(false);
+  const [introDone, setIntroDone] = useState(false);
 
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [editingProject, setEditingProject] = useState(null);
@@ -37,6 +39,7 @@ export default function App() {
     activeCategory,
     manageMode,
     projectsCount: projects.length,
+    introReady: introDone,
   });
 
   // Persist projects to localStorage on every change
@@ -81,6 +84,8 @@ export default function App() {
 
   return (
     <div className="min-h-svh bg-canvas text-charcoal relative overflow-x-clip">
+      {!introDone && <IntroOverlay onDone={() => setIntroDone(true)} />}
+
       {/* Top Scroll Progress Bar (GSAP scrub) */}
       <div
         data-anim="scroll-progress"

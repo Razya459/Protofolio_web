@@ -16,7 +16,7 @@ const DOODLE_ROTATIONS = [-6, 0, 12, 0];
  * - GPU-friendly properties only (transform, opacity, clip-path)
  * - Respects prefers-reduced-motion through gsap.matchMedia()
  */
-export function usePortfolioAnimations({ activeCategory, manageMode, projectsCount }) {
+export function usePortfolioAnimations({ activeCategory, manageMode, projectsCount, introReady = true }) {
   const hasMountedRef = useRef(false);
 
   useEffect(() => {
@@ -49,100 +49,22 @@ export function usePortfolioAnimations({ activeCategory, manageMode, projectsCou
         );
       }
 
-      // 2. Hero intro choreography — crisp editorial reveal with soft settle
-      const heroTl = gsap.timeline({ defaults: { ease: EASE_DISPLAY } });
-
-      heroTl
-        .fromTo(
+      // 2. Hero stays static after the intro overlay to avoid a jarring entrance pop.
+      gsap.set(
+        [
           '[data-anim="hero-circle"]',
-          { opacity: 0, scale: 0.88 },
-          { opacity: 1, scale: 1, duration: 1.15, ease: EASE_SOFT, clearProps: 'opacity,transform' },
-          0
-        )
-        .fromTo(
           '[data-anim="hero-quote"]',
-          { opacity: 0, scale: 0.5, rotation: -12, y: 16 },
-          {
-            opacity: 1,
-            scale: 1,
-            rotation: 0,
-            y: 0,
-            duration: 0.55,
-            ease: 'back.out(1.7)',
-            clearProps: 'transform,opacity',
-          },
-          0.02
-        )
-        .fromTo(
           '[data-anim="hero-line"]',
-          { opacity: 0, yPercent: 26, clipPath: 'inset(0 0 100% 0)' },
-          {
-            opacity: 1,
-            yPercent: 0,
-            clipPath: 'inset(0 0 0% 0)',
-            duration: 0.9,
-            stagger: 0.11,
-            clearProps: 'transform,opacity,clipPath',
-          },
-          0.08
-        )
-        .fromTo(
           '[data-anim="hero-badge"]',
-          { opacity: 0, scale: 0.55, rotation: -24 },
-          {
-            opacity: 1,
-            scale: 1,
-            rotation: -11,
-            duration: 0.62,
-            ease: 'back.out(2)',
-            clearProps: 'opacity,scale',
-          },
-          0.44
-        )
-        .fromTo(
           '[data-anim="hero-blob"]',
-          { opacity: 0, scale: 0.78 },
-          {
-            opacity: 1,
-            scale: 1,
-            duration: 0.95,
-            clearProps: 'opacity,scale',
-          },
-          0.16
-        )
-        .fromTo(
           '[data-anim="hero-portrait"]',
-          { opacity: 0, y: 46, scale: 0.94, rotation: -2 },
-          {
-            opacity: 1,
-            y: 0,
-            scale: 1,
-            rotation: 0,
-            duration: 0.92,
-            clearProps: 'transform,opacity',
-          },
-          0.26
-        )
-        .fromTo(
           '[data-anim="hero-doodle"]',
-          { opacity: 0, scale: 0.6, rotation: (i) => (DOODLE_ROTATIONS[i] ?? 0) - 16 },
-          {
-            opacity: 0.85,
-            scale: 1.1,
-            rotation: (i) => DOODLE_ROTATIONS[i] ?? 0,
-            duration: 0.62,
-            stagger: 0.09,
-            ease: 'back.out(1.6)',
-            clearProps: 'opacity',
-          },
-          0.52
-        )
-        .fromTo(
           '[data-anim="hero-footer"]',
-          { opacity: 0, y: 18 },
-          { opacity: 1, y: 0, duration: 0.62, ease: EASE_OUT, clearProps: 'transform,opacity' },
-          0.62
-        );
+        ].join(', '),
+        { clearProps: 'transform,opacity,scale,clipPath,rotation' }
+      );
+      gsap.set('[data-anim="hero-badge"]', { rotation: -11 });
+      gsap.set('[data-anim="hero-doodle"]', { opacity: 0.85, scale: 1.1, rotation: (i) => DOODLE_ROTATIONS[i] ?? 0 });
 
       // Ambient life: each doodle floats on its own rhythm (no uniform yoyo)
       gsap.utils.toArray('[data-anim="hero-doodle"]').forEach((el, i) => {
@@ -617,7 +539,7 @@ export function usePortfolioAnimations({ activeCategory, manageMode, projectsCou
     return () => {
       mm.revert();
     };
-  }, []);
+  }, [introReady]);
 
   // Smoothly re-stage cards whenever filter, Manage Mode, or project count changes
   useEffect(() => {
