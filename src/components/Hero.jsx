@@ -107,6 +107,10 @@ export default function Hero() {
                       'linear-gradient(to bottom, rgba(0,0,0,1) 55%, rgba(0,0,0,0.72) 74%, rgba(0,0,0,0) 100%)',
                   }}
                   draggable={false}
+                  width={1100}
+                  height={1168}
+                  fetchPriority="high"
+                  decoding="async"
                 />
               ) : (
                 <div className="relative z-10 w-[86%] aspect-[3/4] rounded-[28px] overflow-hidden bg-surface-subtle border border-rule/60">
