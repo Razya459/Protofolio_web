@@ -18,11 +18,16 @@ const SERVICE_ICONS = {
 
 export default function Services({ onSelectCategory }) {
   const handleCardClick = (targetFilter) => {
-    if (onSelectCategory) {
-      onSelectCategory(targetFilter);
-    }
-    const el = document.querySelector('#projects');
-    el?.scrollIntoView({ behavior: 'smooth' });
+    onSelectCategory?.(targetFilter);
+
+    // Scroll after the filter state updates so the target position is stable.
+    requestAnimationFrame(() => {
+      const el = document.querySelector('#projects');
+      if (!el) return;
+      const navOffset = 96; // sticky navbar height
+      const top = el.getBoundingClientRect().top + window.scrollY - navOffset;
+      window.scrollTo({ top: Math.max(top, 0), behavior: 'smooth' });
+    });
   };
 
   return (
@@ -89,9 +94,9 @@ export default function Services({ onSelectCategory }) {
                 onClick={() => handleCardClick(service.targetFilter)}
                 className="group flex flex-col items-center gap-4 text-center focus-visible:outline-2 focus-visible:outline-charcoal focus-visible:outline-offset-4 rounded-3xl"
               >
-                <div data-scroll-lift className="w-full aspect-square rounded-[28px] sm:rounded-[34px] bg-accent-soft border border-accent/35 flex items-center justify-center transition-colors duration-200 group-hover:-translate-y-1.5 group-hover:bg-accent group-hover:border-accent">
+                <div data-scroll-lift className="service-icon-pop w-full aspect-square rounded-[28px] sm:rounded-[34px] bg-accent-soft border border-accent/35 flex items-center justify-center transition-all duration-300 group-hover:-translate-y-1 group-hover:bg-accent group-hover:border-accent group-hover:shadow-[0_8px_24px_rgba(223,169,70,0.18)]">
                   <Icon
-                    className="w-[44%] h-[44%] text-accent transition-colors duration-200 group-hover:text-viewport"
+                    className="w-[44%] h-[44%] text-accent transition-all duration-300 group-hover:text-viewport group-hover:scale-[1.03] group-hover:-rotate-3"
                     strokeWidth={1.9}
                   />
                 </div>

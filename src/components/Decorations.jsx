@@ -149,13 +149,18 @@ export function DoodleClapper({ className = '' }) {
  * Editorial portrait frame: renders the real photo in grayscale when provided,
  * otherwise a clean flat monoline cutout illustration (no debug-style labels).
  */
-export function PortraitPlaceholder({ src, alt, caption = '', subcaption = '', className = '' }) {
+export function PortraitPlaceholder({ src, alt, caption = '', subcaption = '', className = '', style, loading, decoding, fetchPriority, draggable }) {
   if (src) {
     return (
       <img
         src={src}
         alt={alt}
         className={`w-full h-full object-contain grayscale contrast-110 ${className}`}
+        style={style}
+        loading={loading}
+        decoding={decoding}
+        fetchPriority={fetchPriority}
+        draggable={draggable}
       />
     );
   }

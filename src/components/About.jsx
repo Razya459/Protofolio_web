@@ -82,6 +82,16 @@ export default function About() {
                 <PortraitPlaceholder
                   src={portfolioData.portraitImage}
                   alt={`About portrait of ${portfolioData.fullName}`}
+                  className="object-bottom"
+                  style={{
+                    WebkitMaskImage:
+                      'linear-gradient(to bottom, rgba(0,0,0,1) 55%, rgba(0,0,0,0.72) 74%, rgba(0,0,0,0) 100%)',
+                    maskImage:
+                      'linear-gradient(to bottom, rgba(0,0,0,1) 55%, rgba(0,0,0,0.72) 74%, rgba(0,0,0,0) 100%)',
+                  }}
+                  loading="lazy"
+                  decoding="async"
+                  draggable={false}
                 />
               </div>
             </div>

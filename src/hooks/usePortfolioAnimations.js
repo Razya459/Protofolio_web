@@ -530,13 +530,91 @@ export function usePortfolioAnimations({ activeCategory, manageMode, projectsCou
       // Footer
       revealBatch('[data-anim="footer-reveal"]', { y: 28, duration: 0.72, stagger: 0.1, repeat: true });
 
+      // 7. Playful pointer interactions (hover-capable devices only)
+      const canHover = window.matchMedia?.('(hover: hover) and (pointer: fine)').matches;
+      const hoverCleanups = [];
+      if (canHover) {
+        const on = (el, ev, fn, opts) => {
+          el.addEventListener(ev, fn, opts);
+          hoverCleanups.push(() => el.removeEventListener(ev, fn, opts));
+        };
+
+        // Skill tiles pop + wiggle
+        gsap.utils.toArray('[data-anim="skill-tile"]').forEach((tile) => {
+          on(tile, 'pointerenter', () => {
+            gsap.to(tile, { y: -10, scale: 1.14, rotation: gsap.utils.random(-8, 8), duration: 0.35, ease: 'back.out(2.4)', overwrite: 'auto' });
+          });
+          on(tile, 'pointerleave', () => {
+            gsap.to(tile, { y: 0, scale: 1, rotation: 0, duration: 0.65, ease: 'elastic.out(1, 0.45)', overwrite: 'auto' });
+          });
+        });
+
+        // CTA button pop
+        const cta = document.querySelector('[data-scroll-cta]');
+        if (cta) {
+          on(cta, 'pointerenter', () => gsap.to(cta, { y: -5, scale: 1.06, duration: 0.28, ease: 'back.out(2)', overwrite: 'auto' }));
+          on(cta, 'pointerleave', () => gsap.to(cta, { y: 0, scale: 1, duration: 0.6, ease: 'elastic.out(1, 0.45)', overwrite: 'auto' }));
+        }
+
+        // Nav links & small buttons get a playful nudge
+        gsap.utils.toArray('header nav a, header nav button, .filter-pill, [data-anim="footer-social"]').forEach((el) => {
+          on(el, 'pointerenter', () => gsap.to(el, { y: -3, scale: 1.06, duration: 0.25, ease: 'back.out(2.4)', overwrite: 'auto' }));
+          on(el, 'pointerleave', () => gsap.to(el, { y: 0, scale: 1, duration: 0.55, ease: 'elastic.out(1, 0.45)', overwrite: 'auto' }));
+        });
+
+        // Hero portrait reacts to cursor
+        const portrait = document.querySelector('[data-anim="hero-image"]');
+        if (portrait) {
+          let rect = null;
+          on(portrait, 'pointerenter', () => { rect = portrait.getBoundingClientRect(); portrait.style.willChange = 'transform'; });
+          on(portrait, 'pointermove', (e) => {
+            if (!rect) rect = portrait.getBoundingClientRect();
+            const rx = (e.clientX - rect.left) / rect.width - 0.5;
+            const ry = (e.clientY - rect.top) / rect.height - 0.5;
+            gsap.to(portrait, { y: -6 + ry * -8, x: rx * 10, rotation: rx * 2.5, duration: 0.4, ease: 'power3.out', overwrite: 'auto' });
+          });
+          on(portrait, 'pointerleave', () => { rect = null; gsap.to(portrait, { x: 0, y: 0, rotation: 0, duration: 0.8, ease: 'elastic.out(1, 0.5)', overwrite: 'auto', clearProps: 'willChange' }); });
+        }
+
+        // Delegated hover for project/service cards so it survives filter re-renders
+        const liftSel = '[data-anim="project-card"], [data-anim="service-card"]';
+        let aCard = null;
+        const resetC = (c) => { if(!c) return; gsap.to(c,{x:0,y:0,rotation:0,scale:1,duration:0.7,ease:'elastic.out(1,0.55)',overwrite:'auto',clearProps:'willChange'}); const ic=c.querySelector('[data-scroll-play], .service-icon-pop'); if(ic) gsap.to(ic,{scale:1,rotation:0,x:0,y:0,duration:0.6,ease:'elastic.out(1,0.5)',overwrite:'auto'}); };
+        const onD = (ev, fn) => { document.addEventListener(ev, fn); hoverCleanups.push(() => document.removeEventListener(ev, fn)); };
+        onD('pointerover', (e) => {
+          const c = e.target.closest(liftSel);
+          if (c && c !== aCard) { resetC(aCard); aCard = c; c.style.willChange = 'transform'; }
+        });
+        onD('pointermove', (e) => {
+          if (!aCard) return;
+          const r = aCard.getBoundingClientRect();
+          const rx = (e.clientX - r.left) / r.width - 0.5;
+          const ry = (e.clientY - r.top) / r.height - 0.5;
+          const isService = aCard.matches('[data-anim="service-card"]');
+          const st = isService ? 0.45 : 1;
+          const scale = isService ? 1.008 : 1.025;
+          gsap.to(aCard, { y: -10*st + ry*-4, x: rx*6*st, rotation: rx*2.2*st, scale, duration: 0.32, ease: 'power3.out', overwrite: 'auto' });
+          const ic = aCard.querySelector('[data-scroll-play], .service-icon-pop');
+          if (ic) gsap.to(ic, { scale: isService ? 1.06 : 1.2, rotation: rx*(isService ? 5 : 14), x: rx*(isService ? 2 : 5), y: ry*(isService ? 2 : 5), duration: 0.25, ease: 'power2.out', overwrite: 'auto' });
+        });
+        onD('pointerout', (e) => {
+          const to = e.relatedTarget && e.relatedTarget.closest ? e.relatedTarget.closest(liftSel) : null;
+          if (aCard && !to) { resetC(aCard); aCard = null; }
+          else if (aCard && to !== aCard) { resetC(aCard); aCard = null; }
+        });
+      }
+
       // Refresh after webfonts settle so trigger positions stay accurate
       if (document.fonts?.ready) {
         document.fonts.ready.then(() => ScrollTrigger.refresh());
       }
+
+      // store cleanup on mm for outer revert
+      mm._hoverCleanups = hoverCleanups;
     });
 
     return () => {
+      if (mm._hoverCleanups) mm._hoverCleanups.forEach((fn) => fn());
       mm.revert();
     };
   }, [introReady]);
