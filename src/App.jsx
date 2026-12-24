@@ -9,6 +9,7 @@ import Footer from './components/Footer';
 import ProjectModal from './components/ProjectModal';
 import VideoLightboxModal from './components/VideoLightboxModal';
 import IntroOverlay from './components/IntroOverlay';
+import CustomCursor from './components/CustomCursor';
 import { usePortfolioAnimations } from './hooks/usePortfolioAnimations';
 
 const STORAGE_KEY = 'creative-portfolio-video-projects-v1';
@@ -85,6 +86,7 @@ export default function App() {
   return (
     <div className="min-h-svh bg-canvas text-charcoal relative overflow-x-clip">
       {!introDone && <IntroOverlay onDone={() => setIntroDone(true)} />}
+      <CustomCursor />
 
       {/* Top Scroll Progress Bar (GSAP scrub) */}
       <div
