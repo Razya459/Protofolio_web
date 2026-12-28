@@ -94,13 +94,13 @@ export default function Services({ onSelectCategory }) {
                 onClick={() => handleCardClick(service.targetFilter)}
                 className="group flex flex-col items-center gap-4 text-center focus-visible:outline-2 focus-visible:outline-charcoal focus-visible:outline-offset-4 rounded-3xl"
               >
-                <div data-scroll-lift className="service-icon-pop w-full aspect-square rounded-[28px] sm:rounded-[34px] bg-accent-soft border border-accent/35 flex items-center justify-center transition-all duration-300 group-hover:-translate-y-1 group-hover:bg-accent group-hover:border-accent group-hover:shadow-[0_8px_24px_rgba(223,169,70,0.18)]">
+                <div data-scroll-lift className="service-icon-pop w-full aspect-square bg-accent-soft border-2 border-accent/45 flex items-center justify-center transition-all duration-300 group-hover:-translate-y-1 group-hover:bg-accent group-hover:border-accent group-hover:shadow-[6px_6px_0_0_#F6B519]">
                   <Icon
                     className="w-[44%] h-[44%] text-accent transition-all duration-300 group-hover:text-viewport group-hover:scale-[1.03] group-hover:-rotate-3"
                     strokeWidth={1.9}
                   />
                 </div>
-                <span className="w-full max-w-[14.5rem] inline-flex items-center justify-center px-4 sm:px-5 py-2.5 rounded-full bg-surface border border-rule text-charcoal text-xs sm:text-[15px] font-bold transition-colors group-hover:bg-accent group-hover:border-accent group-hover:text-viewport">
+                <span className="w-full max-w-[14.5rem] inline-flex items-center justify-center px-4 sm:px-5 py-2.5 bg-surface border-2 border-rule text-charcoal text-xs sm:text-[14px] font-bold transition-colors group-hover:bg-accent group-hover:border-accent group-hover:text-viewport">
                   {service.title}
                 </span>
               </button>

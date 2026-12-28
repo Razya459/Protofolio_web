@@ -78,11 +78,11 @@ export default function About() {
                 className="w-14 h-[3px] rounded-full bg-accent/70 absolute top-5 right-7"
                 aria-hidden="true"
               />
-              <div className="relative z-10 aspect-[3/3.75] w-[86%] mx-auto rounded-[22px] overflow-hidden bg-surface-subtle border border-rule/60">
+              <div className="relative z-10 aspect-[3/3.75] w-[86%] mx-auto pixel-frame overflow-hidden bg-surface-subtle border-2 border-rule">
                 <PortraitPlaceholder
                   src={portfolioData.portraitImage}
                   alt={`About portrait of ${portfolioData.fullName}`}
-                  className="object-bottom"
+                  className="pixel-photo object-bottom"
                   style={{
                     WebkitMaskImage:
                       'linear-gradient(to bottom, rgba(0,0,0,1) 55%, rgba(0,0,0,0.72) 74%, rgba(0,0,0,0) 100%)',

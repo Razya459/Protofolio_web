@@ -32,7 +32,7 @@ export default function VideoLightboxModal({ project, onClose }) {
       }}
     >
       <div
-        className={`bg-surface rounded-[24px] overflow-hidden border border-rule w-full flex flex-col max-h-[92svh] ${
+        className={`bg-surface overflow-hidden border-2 border-rule w-full flex flex-col max-h-[92svh] ${
           isVertical ? 'max-w-sm' : 'max-w-4xl'
         }`}
       >
@@ -104,7 +104,7 @@ export default function VideoLightboxModal({ project, onClose }) {
                   href={parsed.src}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-accent text-viewport text-xs font-bold hover:bg-accent-hover transition-colors"
+                  className="pixel-btn inline-flex items-center gap-2 px-5 py-2.5 bg-accent text-viewport border-viewport text-xs font-bold hover:bg-accent-hover transition-colors"
                 >
                   <span>Open Video Link</span>
                   <ExternalLink className="w-3.5 h-3.5" />

@@ -1,33 +1,33 @@
 @import "tailwindcss";
 
 @theme {
-  /* Dark editorial palette — single source of truth (see AGENTS.md) */
-  --color-canvas: #17191B;
-  --color-surface: #202326;
-  --color-surface-muted: #2B2F33;
-  --color-surface-subtle: #25282B;
-  --color-rule: #363A3E;
-  --color-viewport: #101214;
+  /* 8-bit Mojang-inspired dark stage — flat, crisp, no gradients or blur */
+  --color-canvas: #141618;
+  --color-surface: #1D2023;
+  --color-surface-muted: #282C30;
+  --color-surface-subtle: #23262A;
+  --color-rule: #3A3E42;
+  --color-viewport: #0C0E10;
 
-  /* Primary text / icon tone (charcoal token now renders as warm off-white on dark) */
   --color-charcoal: #F1F0EC;
   --color-slate: #A4A8AC;
 
-  /* Restrained warm brass accent */
-  --color-accent: #DFA946;
-  --color-accent-hover: #C99634;
+  /* Bright Minecraft amber */
+  --color-accent: #F6B519;
+  --color-accent-hover: #D99A0B;
   --color-accent-soft: #3A3020;
 
-  /* Muted danger tone for destructive actions */
   --color-danger: #E09A92;
   --color-danger-soft: #3A2524;
   --color-danger-rule: #6E403B;
 
-  /* Aliases kept for backwards compatibility */
-  --color-amber: #DFA946;
-  --color-amber-hover: #C99634;
+  --color-amber: #F6B519;
+  --color-amber-hover: #D99A0B;
 
-  --font-display: 'Poppins', system-ui, -apple-system, sans-serif;
+  /* Pixel typography: Pixelify Sans for big display, Silkscreen for UI labels,
+     Plus Jakarta Sans for readable long-form body copy */
+  --font-display: 'Pixelify Sans', 'Silkscreen', monospace;
+  --font-pixel: 'Silkscreen', 'Pixelify Sans', monospace;
   --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
 }
 
@@ -49,6 +49,81 @@
     background-color: var(--color-accent);
     color: var(--color-viewport);
   }
+
+  /* Every corner is a hard 90-degree pixel edge — no rounded UI anywhere */
+  *,
+  *::before,
+  *::after {
+    border-radius: 0 !important;
+  }
+
+  /* Crisp, square-ended icon strokes */
+  svg {
+    shape-rendering: crispEdges;
+    stroke-linecap: square !important;
+    stroke-linejoin: miter !important;
+  }
+
+  /* Pixel UI labels & buttons */
+  .uppercase,
+  button {
+    font-family: var(--font-pixel);
+    letter-spacing: 0.04em;
+  }
+
+  /* Chunky hard offset shadows on cards & modals (flat, never blurry) */
+  [data-anim="project-card"],
+  [data-anim="about-portrait"],
+  [data-anim="project-modal"],
+  [role="dialog"] > div {
+    box-shadow: 6px 6px 0 0 var(--color-rule);
+  }
+
+  [data-anim="project-card"]:hover,
+  [data-anim="about-portrait"]:hover {
+    box-shadow: 6px 6px 0 0 var(--color-accent);
+  }
+
+  /* Classic 8-bit pressable button: offset pixel shadow collapses on press */
+  .pixel-btn {
+    border: 2px solid var(--color-charcoal);
+    box-shadow: 4px 4px 0 0 var(--color-accent);
+    font-family: var(--font-pixel);
+    text-transform: uppercase;
+    transition: box-shadow 0.08s steps(2), background-color 0.12s steps(2), color 0.12s steps(2);
+  }
+
+  .pixel-btn:hover {
+    box-shadow: 6px 6px 0 0 var(--color-accent);
+  }
+
+  .pixel-btn:active {
+    box-shadow: 1px 1px 0 0 var(--color-accent);
+  }
+
+  /* Segmented pixel section divider line */
+  [data-anim="divider-line"] {
+    height: 3px !important;
+    background-image: repeating-linear-gradient(
+      to right,
+      var(--color-accent) 0 10px,
+      transparent 10px 14px
+    ) !important;
+  }
+
+  /* Interactive hover lights up the pixel Windows cursor in amber */
+  [data-active="true"] .cursor-fill {
+    fill: var(--color-accent);
+  }
+
+  /* Chunky square amber quotation marks & terminal blocks */
+  [data-anim="quote-mark"] svg {
+    shape-rendering: crispEdges;
+  }
+
+  [data-anim="amber-dot"] {
+    box-shadow: 3px 3px 0 0 rgba(246, 181, 25, 0.32);
+  }
 }
 
 /* Hide native cursor only when the custom cursor is active on fine-pointer devices */
@@ -59,35 +134,44 @@
   }
 }
 
-/* Quiet editorial dot texture over the flat dark canvas (parallaxed via GSAP) */
+/* Low-res pixel grid texture across the whole canvas */
 .editorial-dot-grid {
   background-image:
-    radial-gradient(rgba(223, 169, 70, 0.16) 1.5px, transparent 1.5px),
-    radial-gradient(rgba(241, 240, 236, 0.06) 1px, transparent 1px);
-  background-size: 128px 128px, 32px 32px;
-  background-position: 16px 16px, 0 0;
-  opacity: 0.7;
+    linear-gradient(90deg, rgba(246, 181, 25, 0.055) 1px, transparent 1px),
+    linear-gradient(rgba(246, 181, 25, 0.055) 1px, transparent 1px),
+    linear-gradient(var(--color-accent), var(--color-accent)),
+    linear-gradient(var(--color-charcoal), var(--color-charcoal));
+  background-size: 32px 32px, 32px 32px, 4px 4px, 3px 3px;
+  background-position: 0 0, 0 0, 48px 48px, 176px 112px;
+  background-repeat: repeat, repeat, no-repeat, no-repeat;
+  opacity: 0.75;
   will-change: transform;
+}
+
+/* Small blocky UI font utility for nav & labels */
+.font-pixel {
+  font-family: var(--font-pixel);
+  letter-spacing: 0.04em;
 }
 
 /* Hollow outlined display text (for giant watermarks & Table of Content echo) */
 .text-hollow-watermark {
   color: transparent;
-  -webkit-text-stroke: 1.5px rgba(241, 240, 236, 0.1);
+  -webkit-text-stroke: 2.5px rgba(246, 181, 25, 0.16);
   user-select: none;
   pointer-events: none;
 }
 
 .text-hollow-toc {
   color: transparent;
-  -webkit-text-stroke: 1.2px rgba(241, 240, 236, 0.09);
+  -webkit-text-stroke: 2px rgba(241, 240, 236, 0.09);
   user-select: none;
   pointer-events: none;
 }
 
 @media (min-width: 768px) {
   .text-hollow-toc {
-    -webkit-text-stroke: 1.5px rgba(241, 240, 236, 0.08);
+    -webkit-text-stroke: 2.5px rgba(241, 240, 236, 0.08);
   }
 }
 
@@ -95,15 +179,39 @@
 .edge-watermark-text {
   writing-mode: vertical-rl;
   text-orientation: mixed;
+  font-family: var(--font-pixel);
 }
 
-/* Flat dashed outline for "+ Add Project" card */
+/* Nearest-neighbor photo rendering + subtle 8-bit scanline dither */
+.pixel-photo {
+  image-rendering: pixelated;
+  filter: grayscale(1) contrast(1.2);
+}
+
+.pixel-frame {
+  position: relative;
+}
+
+.pixel-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(12, 14, 16, 0.24) 0 2px,
+    transparent 2px 4px
+  );
+  opacity: 0.6;
+}
+
+/* Flat dashed outline for "+ Add Project" card — square pixel dashes */
 .add-card-dashed {
-  background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' rx='24' ry='24' stroke='%235A6064' stroke-width='2' stroke-dasharray='7%2c 7' stroke-dashoffset='0' stroke-linecap='round'/%3e%3c/svg%3e");
+  background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' stroke='%235A6064' stroke-width='2' stroke-dasharray='8%2c 8' stroke-dashoffset='0'/%3e%3c/svg%3e");
 }
 
 .add-card-dashed:hover {
-  background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' rx='24' ry='24' stroke='%23DFA946' stroke-width='2' stroke-dasharray='7%2c 7' stroke-dashoffset='0' stroke-linecap='round'/%3e%3c/svg%3e");
+  background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' stroke='%23F6B519' stroke-width='2' stroke-dasharray='8%2c 8' stroke-dashoffset='0'/%3e%3c/svg%3e");
 }
 
 @media (prefers-reduced-motion: reduce) {

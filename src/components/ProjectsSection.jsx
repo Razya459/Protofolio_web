@@ -93,10 +93,10 @@ export default function ProjectsSection({
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => onSelectCategory(category)}
-                  className={`px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-colors border ${
+                  className={`px-4 py-2 text-xs sm:text-[13px] font-bold transition-colors border-2 ${
                     isActive
-                      ? 'bg-accent text-viewport border-accent'
-                      : 'bg-transparent text-slate border-rule/80 hover:border-charcoal/50 hover:text-charcoal'
+                      ? 'bg-accent text-viewport border-viewport shadow-[3px_3px_0_0_#F1F0EC]'
+                      : 'bg-transparent text-slate border-rule hover:border-charcoal/60 hover:text-charcoal'
                   }`}
                 >
                   {category}
@@ -115,14 +115,14 @@ export default function ProjectsSection({
               role="switch"
               aria-checked={manageMode}
               onClick={onToggleManageMode}
-              className={`relative w-11 h-6 rounded-full transition-colors duration-200 border ${
+              className={`relative w-11 h-6 transition-colors duration-200 border-2 ${
                 manageMode
-                  ? 'bg-accent border-accent'
+                  ? 'bg-accent border-viewport'
                   : 'bg-surface-muted border-rule'
               }`}
             >
               <span
-                className={`block w-4 h-4 rounded-full transition-transform duration-200 mx-0.5 ${
+                className={`block w-4 h-4 transition-transform duration-200 mx-0.5 ${
                   manageMode ? 'translate-x-5 bg-viewport' : 'translate-x-0 bg-slate'
                 }`}
               />
@@ -151,7 +151,7 @@ export default function ProjectsSection({
               onClick={onOpenAdd}
               className="add-card-dashed group rounded-[24px] min-h-[22rem] h-full px-6 py-12 flex flex-col items-center justify-center text-center gap-3.5 bg-transparent hover:bg-surface/70 transition-colors focus-visible:outline-2 focus-visible:outline-charcoal focus-visible:outline-offset-2"
             >
-              <span className="w-16 h-16 rounded-full bg-accent text-viewport flex items-center justify-center transition-transform duration-200 group-hover:scale-105 group-hover:rotate-90 group-hover:bg-accent-hover">
+              <span className="w-16 h-16 bg-accent text-viewport border-2 border-viewport flex items-center justify-center transition-transform duration-200 group-hover:scale-105 group-hover:rotate-90 group-hover:bg-accent-hover">
                 <Plus className="w-8 h-8" strokeWidth={2.2} />
               </span>
               <span

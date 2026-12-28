@@ -34,8 +34,8 @@ export default function Navbar() {
           aria-label={`${portfolioData.name} — Back to top`}
           className="inline-flex items-center group"
         >
-          <span className="w-5 h-5 rounded-full bg-accent block transition-transform duration-200 group-hover:-translate-x-0.5" />
-          <span className="w-5 h-5 rounded-full bg-charcoal -ml-1.5 block transition-transform duration-200 group-hover:translate-x-0.5" />
+          <span className="w-5 h-5 bg-accent block transition-transform duration-200 group-hover:-translate-x-0.5" />
+          <span className="w-5 h-5 bg-charcoal -ml-1.5 block transition-transform duration-200 group-hover:translate-x-0.5" />
         </a>
 
         {/* Desktop Nav */}
@@ -44,7 +44,7 @@ export default function Navbar() {
             <a
               key={link.href}
               href={link.href}
-              className="text-[15px] font-semibold text-slate hover:text-charcoal transition-colors relative py-1 after:content-[''] after:absolute after:left-0 after:right-0 after:bottom-0 after:h-[2px] after:bg-accent after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:origin-left"
+              className="font-pixel text-[13px] font-bold text-slate hover:text-charcoal transition-colors relative py-1 after:content-[''] after:absolute after:left-0 after:right-0 after:bottom-0 after:h-[3px] after:bg-accent after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:origin-left"
             >
               {link.label}
             </a>

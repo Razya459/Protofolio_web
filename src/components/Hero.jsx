@@ -69,8 +69,8 @@ export default function Hero() {
                     >
                       <span
                         data-anim="hero-badge"
-                        className="inline-flex items-center px-[1.25em] py-[0.52em] rounded-full bg-accent text-viewport text-[0.115em] font-extrabold tracking-normal leading-none whitespace-nowrap -rotate-[11deg]"
-                        style={{ fontFamily: 'var(--font-body)' }}
+                        className="inline-flex items-center px-[1.25em] py-[0.52em] bg-accent text-viewport text-[0.115em] font-extrabold tracking-normal leading-none whitespace-nowrap -rotate-[11deg] border-2 border-viewport"
+                        style={{ fontFamily: 'var(--font-pixel)' }}
                       >
                         {portfolioData.heroBadge}
                       </span>
@@ -96,24 +96,26 @@ export default function Hero() {
               className="relative w-full max-w-[30rem] sm:max-w-[34rem] lg:max-w-[39rem] xl:max-w-[44rem] aspect-[4/5] flex items-end justify-center lg:justify-end lg:-mr-6 xl:-mr-10"
             >
               {portfolioData.portraitImage ? (
-                <img
-                  src={portfolioData.portraitImage}
-                  alt={`Portrait of ${portfolioData.fullName}`}
-                  className="relative z-10 w-full h-full object-contain object-bottom grayscale contrast-110 select-none"
-                  style={{
-                    WebkitMaskImage:
-                      'linear-gradient(to bottom, rgba(0,0,0,1) 55%, rgba(0,0,0,0.72) 74%, rgba(0,0,0,0) 100%)',
-                    maskImage:
-                      'linear-gradient(to bottom, rgba(0,0,0,1) 55%, rgba(0,0,0,0.72) 74%, rgba(0,0,0,0) 100%)',
-                  }}
-                  draggable={false}
-                  width={1100}
-                  height={1168}
-                  fetchPriority="high"
-                  decoding="async"
-                />
+                <div className="relative z-10 w-full h-full pixel-frame">
+                  <img
+                    src={portfolioData.portraitImage}
+                    alt={`Portrait of ${portfolioData.fullName}`}
+                    className="pixel-photo w-full h-full object-contain object-bottom select-none"
+                    style={{
+                      WebkitMaskImage:
+                        'linear-gradient(to bottom, rgba(0,0,0,1) 55%, rgba(0,0,0,0.72) 74%, rgba(0,0,0,0) 100%)',
+                      maskImage:
+                        'linear-gradient(to bottom, rgba(0,0,0,1) 55%, rgba(0,0,0,0.72) 74%, rgba(0,0,0,0) 100%)',
+                    }}
+                    draggable={false}
+                    width={1100}
+                    height={1168}
+                    fetchPriority="high"
+                    decoding="async"
+                  />
+                </div>
               ) : (
-                <div className="relative z-10 w-[86%] aspect-[3/4] rounded-[28px] overflow-hidden bg-surface-subtle border border-rule/60">
+                <div className="relative z-10 w-[86%] aspect-[3/4] pixel-frame overflow-hidden bg-surface-subtle border-2 border-rule">
                   <PortraitPlaceholder alt={`Portrait of ${portfolioData.fullName}`} />
                 </div>
               )}
@@ -130,7 +132,10 @@ export default function Hero() {
             href="#about"
             className="inline-flex items-center gap-3.5 group w-fit"
           >
-            <span className="w-11 h-11 rounded-full border-[1.5px] border-charcoal/80 flex items-center justify-center text-charcoal font-bold text-base transition-colors group-hover:bg-accent group-hover:border-accent group-hover:text-viewport">
+            <span
+              className="w-11 h-11 border-2 border-charcoal/80 flex items-center justify-center text-charcoal font-bold text-base transition-colors group-hover:bg-accent group-hover:border-accent group-hover:text-viewport"
+              style={{ fontFamily: 'var(--font-pixel)' }}
+            >
               &gt;
             </span>
             <span className="text-lg font-bold tracking-tight text-charcoal">{portfolioData.name}</span>

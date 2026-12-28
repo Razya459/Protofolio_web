@@ -2,36 +2,42 @@ import React from 'react';
 import { Camera, Clapperboard, Monitor, PenTool, Play, Film, SlidersHorizontal, User } from 'lucide-react';
 
 /**
- * Two chunky amber opening quotation marks (“) placed before major display headings.
+ * Two chunky pixelated amber opening quotation marks (“) before major display headings.
  */
 export function QuoteMark({ className = '' }) {
   return (
     <span data-anim="quote-mark" className={`inline-flex items-center gap-[0.18em] shrink-0 select-none ${className}`} aria-hidden="true">
-      <svg viewBox="0 0 18 30" className="w-[0.34em] h-[0.58em] fill-accent">
-        <path d="M12.5 3C7.2 6.8 3.8 12.2 3.2 19.2C3 22.8 5.2 26 9 26C12.8 26 15.6 23.1 15.6 19.5C15.6 16.4 13.7 13.8 10.6 13.2C11.3 10.4 13.3 8 15.8 6.4L12.5 3Z" />
+      <svg viewBox="0 0 12 20" className="w-[0.34em] h-[0.58em] fill-accent">
+        <rect x="0" y="0" width="10" height="4" />
+        <rect x="0" y="4" width="4" height="8" />
+        <rect x="4" y="12" width="4" height="8" />
+        <rect x="8" y="12" width="4" height="4" />
       </svg>
-      <svg viewBox="0 0 18 30" className="w-[0.34em] h-[0.58em] fill-accent">
-        <path d="M12.5 3C7.2 6.8 3.8 12.2 3.2 19.2C3 22.8 5.2 26 9 26C12.8 26 15.6 23.1 15.6 19.5C15.6 16.4 13.7 13.8 10.6 13.2C11.3 10.4 13.3 8 15.8 6.4L12.5 3Z" />
+      <svg viewBox="0 0 12 20" className="w-[0.34em] h-[0.58em] fill-accent">
+        <rect x="0" y="0" width="10" height="4" />
+        <rect x="0" y="4" width="4" height="8" />
+        <rect x="4" y="12" width="4" height="8" />
+        <rect x="8" y="12" width="4" height="4" />
       </svg>
     </span>
   );
 }
 
 /**
- * Trailing amber circular period dot (.) placed after major display headings.
+ * Trailing amber square pixel period (.) placed after major display headings.
  */
 export function AmberDot({ className = '' }) {
   return (
     <span
       data-anim="amber-dot"
-      className={`inline-block w-[0.23em] h-[0.23em] rounded-full bg-accent ml-[0.1em] align-baseline ${className}`}
+      className={`inline-block w-[0.23em] h-[0.23em] bg-accent ml-[0.1em] align-baseline ${className}`}
       aria-hidden="true"
     />
   );
 }
 
 /**
- * Thin horizontal section divider labeled on the left with a circular right-arrow badge (>).
+ * Horizontal section divider labeled on the left with a square pixel right-arrow badge (>).
  */
 export function SectionDivider({ label, nextHref }) {
   return (
@@ -41,26 +47,28 @@ export function SectionDivider({ label, nextHref }) {
     >
       <span
         data-anim="divider-line"
-        className="absolute bottom-[-1px] left-0 w-full h-px bg-accent/70 origin-left scale-x-0 pointer-events-none"
+        className="absolute bottom-[-2px] left-0 w-full h-[3px] bg-accent/70 origin-left scale-x-0 pointer-events-none"
         aria-hidden="true"
       />
       <div className="flex items-center gap-3">
-        <span data-anim="divider-dot" className="w-1.5 h-1.5 rounded-full bg-accent/90" aria-hidden="true" />
-        <span className="text-[13px] font-bold tracking-[0.08em] uppercase text-slate">{label}</span>
+        <span data-anim="divider-dot" className="w-2 h-2 bg-accent/90" aria-hidden="true" />
+        <span className="text-[12px] font-bold tracking-[0.1em] uppercase text-slate">{label}</span>
       </div>
       {nextHref ? (
         <a
           data-anim="divider-arrow"
           href={nextHref}
           aria-label={`Jump to next section after ${label}`}
-          className="w-8 h-8 rounded-full border-[1.75px] border-charcoal flex items-center justify-center text-charcoal font-bold text-xs transition-colors hover:bg-accent hover:border-accent hover:text-viewport"
+          className="w-8 h-8 border-2 border-charcoal flex items-center justify-center text-charcoal font-bold text-xs transition-colors hover:bg-accent hover:border-accent hover:text-viewport"
+          style={{ fontFamily: 'var(--font-pixel)' }}
         >
           &gt;
         </a>
       ) : (
         <span
           data-anim="divider-arrow"
-          className="w-8 h-8 rounded-full border-[1.75px] border-charcoal flex items-center justify-center text-charcoal font-bold text-xs"
+          className="w-8 h-8 border-2 border-charcoal flex items-center justify-center text-charcoal font-bold text-xs"
+          style={{ fontFamily: 'var(--font-pixel)' }}
           aria-hidden="true"
         >
           &gt;
@@ -71,14 +79,14 @@ export function SectionDivider({ label, nextHref }) {
 }
 
 /**
- * Oversized hollow outlined watermark number (01, 02, 03, 04).
+ * Oversized hollow outlined pixel watermark number (01, 02, 03, 04).
  */
 export function HollowWatermark({ number, className = '' }) {
   return (
     <span
       data-anim="watermark"
-      className={`text-hollow-watermark absolute font-[var(--font-display)] font-black leading-none select-none pointer-events-none z-0 ${className}`}
-      style={{ fontFamily: 'var(--font-display)' }}
+      className={`text-hollow-watermark absolute font-black leading-none select-none pointer-events-none z-0 ${className}`}
+      style={{ fontFamily: 'var(--font-pixel)' }}
       aria-hidden="true"
     >
       {number}
@@ -171,7 +179,7 @@ export function PortraitPlaceholder({ src, alt, caption = '', subcaption = '', c
       role="img"
       aria-label={alt}
     >
-      <div className="w-[62%] aspect-square rounded-full bg-accent/45 absolute top-[12%] right-[-14%]" aria-hidden="true" />
+      <div className="w-[62%] aspect-square bg-accent/45 absolute top-[12%] right-[-14%]" aria-hidden="true" />
       <div className="w-[38%] h-[2px] bg-accent absolute bottom-[16%] left-[12%]" aria-hidden="true" />
       <svg
         viewBox="0 0 240 320"
@@ -208,23 +216,23 @@ export function QrPlaceholder() {
       aria-hidden="true"
     >
       <svg viewBox="0 0 80 80" className="w-full h-full fill-charcoal">
-        <rect x="4" y="4" width="24" height="24" rx="2" />
-        <rect x="10" y="10" width="12" height="12" rx="1" fill="var(--color-surface)" />
+        <rect x="4" y="4" width="24" height="24" />
+        <rect x="10" y="10" width="12" height="12" fill="var(--color-surface)" />
         <rect x="13" y="13" width="6" height="6" />
-        <rect x="52" y="4" width="24" height="24" rx="2" />
-        <rect x="58" y="10" width="12" height="12" rx="1" fill="var(--color-surface)" />
+        <rect x="52" y="4" width="24" height="24" />
+        <rect x="58" y="10" width="12" height="12" fill="var(--color-surface)" />
         <rect x="61" y="13" width="6" height="6" />
-        <rect x="4" y="52" width="24" height="24" rx="2" />
-        <rect x="10" y="58" width="12" height="12" rx="1" fill="var(--color-surface)" />
+        <rect x="4" y="52" width="24" height="24" />
+        <rect x="10" y="58" width="12" height="12" fill="var(--color-surface)" />
         <rect x="13" y="61" width="6" height="6" />
-        <rect x="35" y="12" width="8" height="8" rx="1" />
-        <rect x="35" y="34" width="10" height="10" rx="1" fill="var(--color-accent)" />
-        <rect x="52" y="36" width="8" height="8" rx="1" />
-        <rect x="66" y="36" width="10" height="10" rx="1" />
-        <rect x="36" y="54" width="12" height="12" rx="1" />
-        <rect x="54" y="52" width="10" height="10" rx="1" />
-        <rect x="66" y="64" width="10" height="12" rx="1" />
-        <rect x="10" y="36" width="14" height="8" rx="1" />
+        <rect x="35" y="12" width="8" height="8" />
+        <rect x="35" y="34" width="10" height="10" fill="var(--color-accent)" />
+        <rect x="52" y="36" width="8" height="8" />
+        <rect x="66" y="36" width="10" height="10" />
+        <rect x="36" y="54" width="12" height="12" />
+        <rect x="54" y="52" width="10" height="10" />
+        <rect x="66" y="64" width="10" height="12" />
+        <rect x="10" y="36" width="14" height="8" />
       </svg>
     </div>
   );

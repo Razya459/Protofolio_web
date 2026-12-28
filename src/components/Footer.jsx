@@ -36,7 +36,7 @@ export default function Footer() {
           data-anim="footer-reveal"
           data-scroll-cta="true"
           href={`mailto:${portfolioData.contact.email}`}
-          className="inline-flex items-center justify-center px-12 py-4 rounded-full bg-accent text-viewport text-base sm:text-lg font-bold transition-colors hover:bg-accent-hover"
+          className="pixel-btn inline-flex items-center justify-center px-12 py-4 bg-accent text-viewport text-sm sm:text-base font-bold hover:bg-accent-hover"
         >
           Get in Touch
         </a>
@@ -60,7 +60,7 @@ export default function Footer() {
                   href={href || '#contact'}
                   target={href.startsWith('http') ? '_blank' : undefined}
                   rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                  className="text-sm font-bold text-charcoal hover:underline decoration-accent decoration-2 underline-offset-4 transition-colors"
+                  className="font-pixel text-xs font-bold text-charcoal hover:underline decoration-accent decoration-2 underline-offset-4 transition-colors"
                 >
                   {social.label}
                 </a>

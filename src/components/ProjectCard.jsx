@@ -27,14 +27,14 @@ export default function ProjectCard({
         data-scroll-lift
         onClick={() => onPlay(project)}
         aria-label={`Play video: ${project.title}`}
-        className="relative w-full aspect-[16/10] rounded-[16px] overflow-hidden bg-viewport text-left focus-visible:outline-2 focus-visible:outline-charcoal focus-visible:outline-offset-2"
+        className="pixel-frame relative w-full aspect-[16/10] overflow-hidden bg-viewport border-2 border-rule text-left focus-visible:outline-2 focus-visible:outline-charcoal focus-visible:outline-offset-2"
       >
         {safeThumb ? (
           <img
             src={safeThumb}
             alt={`Thumbnail for ${project.title}`}
             onError={() => setImgError(true)}
-            className="w-full h-full object-cover grayscale contrast-105 opacity-85 transition-transform duration-300 group-hover:scale-105"
+            className="pixel-photo w-full h-full object-cover opacity-90 transition-transform duration-300 group-hover:scale-105"
           />
         ) : (
           /* Minimalist monochrome video reel placeholder */
@@ -60,9 +60,9 @@ export default function ProjectCard({
           {project.aspectRatio || '16:9'}
         </span>
 
-        {/* Centered Circular Cinema Play Button */}
+        {/* Centered Square Pixel Play Button */}
         <span className="absolute inset-0 flex items-center justify-center">
-          <span className="w-14 h-14 rounded-full bg-accent text-viewport flex items-center justify-center transition-all duration-200 group-hover:scale-110 group-hover:bg-accent-hover">
+          <span className="w-14 h-14 bg-accent text-viewport border-2 border-viewport shadow-[4px_4px_0_0_#F1F0EC] flex items-center justify-center transition-all duration-200 group-hover:scale-110 group-hover:bg-accent-hover">
             <span data-scroll-play className="inline-flex">
               <Play className="w-6 h-6 fill-current ml-0.5" strokeWidth={1.8} />
             </span>

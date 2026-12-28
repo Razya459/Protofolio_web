@@ -59,7 +59,7 @@ function Crosshair({ className = '', tone = 'charcoal' }) {
       className={`w-10 h-10 stroke-current fill-none ${TONES[tone].stroke} ${className}`}
       aria-hidden="true"
     >
-      <circle cx="18" cy="18" r="6" strokeWidth="1.5" />
+      <rect x="12" y="12" width="12" height="12" strokeWidth="1.5" />
       <path d="M18 1v8M18 27v8M1 18h8M27 18h8" strokeWidth="1.5" strokeLinecap="round" />
     </svg>
   );

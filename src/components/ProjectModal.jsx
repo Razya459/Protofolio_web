@@ -131,7 +131,7 @@ export default function ProjectModal({ isOpen, editingProject, onClose, onSave }
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="bg-surface w-full max-w-xl max-h-[90svh] rounded-[24px] border border-rule flex flex-col overflow-hidden">
+      <div className="bg-surface w-full max-w-xl max-h-[90svh] border-2 border-rule flex flex-col overflow-hidden">
         {/* Header */}
         <div className="px-6 py-4 border-b border-rule bg-surface-subtle flex items-center justify-between">
           <h3
@@ -340,13 +340,13 @@ export default function ProjectModal({ isOpen, editingProject, onClose, onSave }
             <button
               type="button"
               onClick={onClose}
-              className="px-5 py-2.5 rounded-full border border-rule bg-surface text-xs font-bold text-charcoal hover:border-charcoal transition-colors"
+              className="pixel-btn px-5 py-2.5 border-rule bg-surface text-xs font-bold text-charcoal hover:border-charcoal transition-colors"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="px-6 py-2.5 rounded-full bg-accent text-viewport text-xs font-bold hover:bg-accent-hover transition-colors"
+              className="pixel-btn px-6 py-2.5 bg-accent text-viewport border-viewport text-xs font-bold hover:bg-accent-hover transition-colors"
             >
               {editingProject ? 'Save Changes' : 'Add Project'}
             </button>
