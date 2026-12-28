@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/readme-banner.svg" alt="RAZYA — animated 8-bit pixel portfolio banner" width="100%" />
+<img src="assets/readme-banner-v2.svg" alt="RAZYA — animated 8-bit pixel portfolio banner" width="100%" />
 
 <br>
 
@@ -56,10 +56,10 @@
 ```text
 ├── index.html                       # Meta, Google Fonts, preload hero
 ├── assets/                          # SVG animasi untuk README ini
-│   ├── readme-banner.svg
+│   ├── readme-banner-v2.svg
 │   ├── readme-divider.svg
 │   ├── readme-stack.svg
-│   └── readme-footer.svg
+│   └── readme-footer-v2.svg
 ├── public/images/                   # Portrait, logo software, thumbnail
 ├── src/
 │   ├── App.jsx                      # State proyek, localStorage, modal
@@ -123,7 +123,7 @@ Semua konten pribadi, bio, kontak, layanan, skill, dan sample proyek ada di satu
 
 <div align="center">
 
-<img src="assets/readme-footer.svg" alt="Animated pixel cursor and marquee footer" width="100%" />
+<img src="assets/readme-footer-v2.svg" alt="Animated pixel cursor and marquee footer" width="100%" />
 
 <br>
 
