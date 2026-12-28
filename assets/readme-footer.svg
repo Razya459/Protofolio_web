@@ -19,7 +19,7 @@
   <rect width="960" height="4" fill="#F6B519"/>
   <rect x="0" y="4" width="960" height="2" fill="#3A3E42"/>
   <rect x="16" y="18" width="64" height="60" fill="#1D2023" stroke="#3A3E42" stroke-width="2"/>
-  <g class="arrow" transform="translate(24,20)">
+  <g transform="translate(24,20)"><g class="arrow">
       <rect x="0.0" y="0.0" width="2.6" height="2.6" fill="#F6B519"/>
       <rect x="0.0" y="2.6" width="2.6" height="2.6" fill="#0C0E10"/>
       <rect x="2.6" y="2.6" width="2.6" height="2.6" fill="#0C0E10"/>
@@ -146,7 +146,7 @@
       <rect x="23.4" y="46.8" width="2.6" height="2.6" fill="#0C0E10"/>
       <rect x="18.2" y="49.4" width="2.6" height="2.6" fill="#0C0E10"/>
       <rect x="20.8" y="49.4" width="2.6" height="2.6" fill="#0C0E10"/>
-  </g>
+  </g></g>
   <rect class="spark" x="54" y="26" width="6" height="6" fill="#F6B519"/>
   <rect x="98" y="18" width="844" height="60" fill="#0C0E10" stroke="#3A3E42" stroke-width="2"/>
   <g class="marquee">

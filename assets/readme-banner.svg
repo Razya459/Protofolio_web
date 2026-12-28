@@ -87,7 +87,7 @@
     <rect class="bgpx" x="740" y="276" width="10" height="10" fill="#F1F0EC" opacity=".22" style="animation-delay:1.71s"/>
 
   <!-- Chunky 8x8 Mojang-style wordmark -->
-    <g class="letter" transform="translate(189,92)" style="animation-delay:0.18s">
+    <g transform="translate(189,92)"><g class="letter" style="animation-delay:0.18s">
       <rect class="px" x="0" y="0" width="10" height="10" style="animation-delay:0.080s"/>
       <rect class="px" x="12" y="0" width="10" height="10" style="animation-delay:0.094s"/>
       <rect class="px" x="24" y="0" width="10" height="10" style="animation-delay:0.108s"/>
@@ -128,8 +128,8 @@
       <rect class="px" x="12" y="84" width="10" height="10" style="animation-delay:0.262s"/>
       <rect class="px" x="72" y="84" width="10" height="10" style="animation-delay:0.276s"/>
       <rect class="px" x="84" y="84" width="10" height="10" style="animation-delay:0.290s"/>
-    </g>
-    <g class="letter" transform="translate(301,92)" style="animation-delay:0.35s">
+    </g></g>
+    <g transform="translate(301,92)"><g class="letter" style="animation-delay:0.35s">
       <rect class="px" x="24" y="0" width="10" height="10" style="animation-delay:0.304s"/>
       <rect class="px" x="36" y="0" width="10" height="10" style="animation-delay:0.318s"/>
       <rect class="px" x="48" y="0" width="10" height="10" style="animation-delay:0.332s"/>
@@ -168,8 +168,8 @@
       <rect class="px" x="12" y="84" width="10" height="10" style="animation-delay:0.122s"/>
       <rect class="px" x="72" y="84" width="10" height="10" style="animation-delay:0.136s"/>
       <rect class="px" x="84" y="84" width="10" height="10" style="animation-delay:0.150s"/>
-    </g>
-    <g class="letter" transform="translate(413,92)" style="animation-delay:0.52s">
+    </g></g>
+    <g transform="translate(413,92)"><g class="letter" style="animation-delay:0.52s">
       <rect class="px" x="0" y="0" width="10" height="10" style="animation-delay:0.164s"/>
       <rect class="px" x="12" y="0" width="10" height="10" style="animation-delay:0.178s"/>
       <rect class="px" x="24" y="0" width="10" height="10" style="animation-delay:0.192s"/>
@@ -198,8 +198,8 @@
       <rect class="px" x="60" y="84" width="10" height="10" style="animation-delay:0.178s"/>
       <rect class="px" x="72" y="84" width="10" height="10" style="animation-delay:0.192s"/>
       <rect class="px" x="84" y="84" width="10" height="10" style="animation-delay:0.206s"/>
-    </g>
-    <g class="letter" transform="translate(525,92)" style="animation-delay:0.69s">
+    </g></g>
+    <g transform="translate(525,92)"><g class="letter" style="animation-delay:0.69s">
       <rect class="px" x="0" y="0" width="10" height="10" style="animation-delay:0.220s"/>
       <rect class="px" x="12" y="0" width="10" height="10" style="animation-delay:0.234s"/>
       <rect class="px" x="72" y="0" width="10" height="10" style="animation-delay:0.248s"/>
@@ -224,8 +224,8 @@
       <rect class="px" x="48" y="72" width="10" height="10" style="animation-delay:0.178s"/>
       <rect class="px" x="36" y="84" width="10" height="10" style="animation-delay:0.192s"/>
       <rect class="px" x="48" y="84" width="10" height="10" style="animation-delay:0.206s"/>
-    </g>
-    <g class="letter" transform="translate(637,92)" style="animation-delay:0.86s">
+    </g></g>
+    <g transform="translate(637,92)"><g class="letter" style="animation-delay:0.86s">
       <rect class="px" x="24" y="0" width="10" height="10" style="animation-delay:0.220s"/>
       <rect class="px" x="36" y="0" width="10" height="10" style="animation-delay:0.234s"/>
       <rect class="px" x="48" y="0" width="10" height="10" style="animation-delay:0.248s"/>
@@ -264,7 +264,7 @@
       <rect class="px" x="12" y="84" width="10" height="10" style="animation-delay:0.374s"/>
       <rect class="px" x="72" y="84" width="10" height="10" style="animation-delay:0.388s"/>
       <rect class="px" x="84" y="84" width="10" height="10" style="animation-delay:0.402s"/>
-    </g>
+    </g></g>
 
   <rect class="dot" x="749" y="164" width="22" height="22" fill="#F6B519"/>
 
