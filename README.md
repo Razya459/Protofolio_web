@@ -1,67 +1,136 @@
-# Portofolio — Razya Fahmi Afrianto
+<div align="center">
 
-Website portofolio satu halaman yang ringan, responsif, dan cepat dimuat dengan gaya **Editorial Minimal Modern**, dibangun menggunakan **Vite**, **Semantic HTML5**, **Modern CSS**, **Vanilla JavaScript (ES Modules)**, dan **GSAP** (`ScrollTrigger` + `SplitText`).
+<img src="assets/readme-banner.svg" alt="RAZYA — animated 8-bit pixel portfolio banner" width="100%" />
 
-## Struktur Folder
+<br>
+
+## ██ PORTFOLIO // RAZYA FAHMI ██
+
+**Video Editor & Motion Graphic Designer** — satu halaman, penuh tekstur pixel, dan berasa kayak level baru pas dibuka.
+
+![React](https://img.shields.io/badge/React-19-2B2D2F?style=flat-square)
+![Vite](https://img.shields.io/badge/Vite-8-F6B519?style=flat-square)
+![Tailwind](https://img.shields.io/badge/Tailwind-4-2B2D2F?style=flat-square)
+![GSAP](https://img.shields.io/badge/GSAP-3-F6B519?style=flat-square)
+![Lucide](https://img.shields.io/badge/lucide--react-1.94-2B2D2F?style=flat-square)
+
+<img src="assets/readme-divider.svg" alt="Animated pixel divider" width="100%" />
+
+</div>
+
+> [!NOTE]
+> **PRESS START →** Website ini dibangun ulang dengan gaya **8-bit / pixel** mengacu pada opening Mojang: huruf `RAZYA` tebal berbasis bitmap `8x8`, cursor panah Windows pixel tanpa trail, sudut kotak semua, hard shadow, dan palet gelap `#141618` + amber `#F6B519`.
+
+---
+
+## ▸ PLAYER ONE // FITUR
+
+| ▪ | Fitur | Deskripsi |
+|:---:|---|---|
+| **01** | **Mojang Pixel Intro** | Opening `RAZYA` bitmap `8x8` tebal, reveal per-blok, drop + squash/stretch, debu amber, splash text miring, dan efek suara 8-bit (bisa di-mute / di-skip). |
+| **02** | **Windows Pixel Cursor** | Panah klasik Windows versi 8-bit dengan hotspot ujung kiri-atas, isi amber saat hover, percikan kotak saat klik — **tanpa trail** saat digeser. |
+| **03** | **Editorial Pixel UI** | Semua sudut kotak (`border-radius: 0`), divider panah badge, watermark angka hollow `01`–`04`, kutipan amber, dan watermark vertikal `[NAME] © 2026`. |
+| **04** | **Manage Mode** | Tambah / edit / hapus proyek langsung dari website, tersimpan otomatis di `localStorage`. |
+| **05** | **Video Lightbox** | Putar proyek video (YouTube / URL langsung) dalam modal pixel tanpa meninggalkan halaman. |
+| **06** | **Responsif & Accessible** | Dukungan `prefers-reduced-motion`, keyboard-friendly, dan navigasi cepat anti-delay. |
+
+<img src="assets/readme-divider.svg" alt="Animated pixel divider" width="100%" />
+
+## ▸ INVENTORY // TECH STACK
+
+<img src="assets/readme-stack.svg" alt="Animated pixel tech stack cards" width="100%" />
+
 ```text
-├── index.html                  # Markup semantik, meta SEO, Google Fonts
-├── public/images/              # Aset gambar lokal proyek
+┌──────────────────────────────────────────────────────────┐
+│  TOKENS                                                  │
+│  canvas   #141618   ▪   surface  #1D2023                 │
+│  accent   #F6B519   ▪   charcoal #F1F0EC                 │
+│  slate    #A4A8AC   ▪   rule     #3A3E42                 │
+└──────────────────────────────────────────────────────────┘
+```
+
+---
+
+## ▸ STRUKTUR FOLDER
+
+```text
+├── index.html                       # Meta, Google Fonts, preload hero
+├── assets/                          # SVG animasi untuk README ini
+│   ├── readme-banner.svg
+│   ├── readme-divider.svg
+│   ├── readme-stack.svg
+│   └── readme-footer.svg
+├── public/images/                   # Portrait, logo software, thumbnail
 ├── src/
-│   ├── data/projects.js        # Data proyek produksi (awal: [])
-│   ├── styles/
-│   │   ├── tokens.css          # Palet warna, tipografi, spacing, radius
-│   │   ├── base.css            # Reset, fokus keyboard, utilitas, tombol
-│   │   ├── sections.css        # Styling tiap section & responsive
-│   │   └── dev-editor.css      # Styling editor lokal (hanya saat DEV)
-│   └── js/
-│       ├── main.js             # Entry point, navigasi, modal detail
-│       ├── animations.js       # Animasi GSAP, ScrollTrigger, SplitText
-│       ├── render.js           # Render aman (textContent) & placeholder SVG
-│       ├── projectsStore.js    # Baca/tulis localStorage & export projects.js
-│       ├── utils.js            # Helper DOM, sanitasi URL, kompresi canvas
-│       └── devEditor.js        # UI editor proyek lokal (hanya saat DEV)
+│   ├── App.jsx                      # State proyek, localStorage, modal
+│   ├── index.css                    # Tema pixel + Tailwind v4 tokens
+│   ├── data/portfolioData.js        # SATU file untuk semua data pribadi & proyek awal
+│   ├── hooks/usePortfolioAnimations.js  # GSAP + ScrollTrigger + hover motion
+│   └── components/
+│       ├── IntroOverlay.jsx         # Opening Mojang + audio 8-bit
+│       ├── CustomCursor.jsx         # Panah Windows pixel
+│       ├── Navbar.jsx  Hero.jsx  About.jsx  Services.jsx
+│       ├── ProjectsSection.jsx  ProjectCard.jsx
+│       ├── ProjectModal.jsx  VideoLightboxModal.jsx
+│       ├── Decorations.jsx  BackgroundDecor.jsx  Footer.jsx
 └── vite.config.js
 ```
 
-## Menjalankan Secara Lokal
+---
 
-1. Pasang dependency (cukup sekali):
-   ```bash
-   npm install
-   ```
-   *(Di PowerShell Windows jika `npm.ps1` diblokir Execution Policy, gunakan `npm.cmd`.)*
-2. Jalankan development server:
-   ```bash
-   npm run dev
-   ```
-3. Build produksi:
-   ```bash
-   npm run build
-   ```
-4. Pratinjau hasil build produksi secara lokal:
-   ```bash
-   npm run preview
-   ```
+## ▸ CARA MAIN // MENJALANKAN LOKAL
 
-## Menambah Proyek lewat Editor Lokal & Export
+**1. Install dependency** (cukup sekali):
 
-Saat menjalankan `npm run dev`, toolbar khusus **`DEV ONLY`** otomatis muncul di section **Karya Unggulan**:
-- **`+ Tambah Proyek`**: Tambah kartu baru (wajib isi *Judul* & *Kategori*; opsional *Tahun*, *Tag*, *Deskripsi*, *Link Live*, *Link Repo*, dan *Visual*).
-- **`Edit` / `Hapus`**: Perbarui atau hapus proyek di setiap kartu.
-- **`Reset ke data awal`**: Hapus data lokal di `localStorage` dan kembali ke isi `src/data/projects.js`.
-- **`Export projects.js`**: Mengunduh file `projects.js` siap pakai (`export const projects = [...];`).
+```bash
+npm install
+```
 
-Langkah memublikasikan proyek yang sudah dibuat:
-1. Klik **`Export projects.js`**.
-2. Gantikan isi file `src/data/projects.js` dengan file yang baru diunduh.
-3. Jalankan `npm run build` — seluruh kontrol editor lokal otomatis hilang dari hasil build (`dist/`) karena dibungkus `import.meta.env.DEV`.
+**2. Nyalakan dev server:**
 
-## Mengganti / Menambahkan Gambar Lokal
+```bash
+npm.cmd run dev
+```
 
-1. Simpan file gambar (disarankan format `.webp` atau `.jpg` terkompresi) ke dalam folder `public/images/`, misalnya `public/images/proyek-1.webp`.
-2. Pada editor lokal, pilih mode visual **Path Lokal** lalu isi `/images/proyek-1.webp` (atau tulis langsung di field `"image"` pada `src/data/projects.js`).
-3. Jika sebelumnya memakai **Upload Gambar** (base64 hasil kompresi `<canvas>`), sebaiknya pindahkan file aslinya ke `public/images/` sebelum build produksi agar ukuran bundle tetap ringan.
+> 🪟 Di PowerShell Windows, pakai `npm.cmd` kalau `npm.ps1` diblokir oleh Execution Policy.
 
-## Catatan Aksesibilitas & Animasi
-- Animasi GSAP dibungkus `gsap.matchMedia()` dan otomatis dinonaktifkan bagi pengguna dengan pengaturan `prefers-reduced-motion: reduce`.
-- Semua input pengguna dirender dengan `textContent` dan URL divalidasi (`https:`, `http:`, atau path relatif `/...`).
+**3. Build produksi & pratinjau:**
+
+```bash
+npm.cmd run build
+npm.cmd run preview
+```
+
+---
+
+## ▸ EDIT MODE // KUSTOMISASI
+
+Semua konten pribadi, bio, kontak, layanan, skill, dan sample proyek ada di satu tempat: **`src/data/portfolioData.js`**.
+
+- **Ubah identitas / kontak / bio** → edit field di `portfolioData`.
+- **Tambah / edit / hapus proyek dari browser** → nyalakan **Manage Mode** di section *Projects*. Perubahan tersimpan di `localStorage` (key: `creative-portfolio-video-projects-v1`).
+- **Gambar lokal** → taruh file `.webp` / `.jpg` di `public/images/`, lalu pakai path `/images/nama-file.webp` pada `image` / `thumbnailUrl`.
+
+---
+
+## ▸ SIDE QUEST // AKSESIBILITAS
+
+- Animasi GSAP & SVG README otomatis dimatikan saat `prefers-reduced-motion: reduce`.
+- Cursor kustom hanya aktif di perangkat *fine pointer*; touch tetap memakai cursor native.
+- Input proyek dirender aman dan URL divalidasi sebelum dipakai.
+
+---
+
+<div align="center">
+
+<img src="assets/readme-footer.svg" alt="Animated pixel cursor and marquee footer" width="100%" />
+
+<br>
+
+### ▪ THANKS FOR PLAYING ▪
+
+**Razya Fahmi Afrianto** · `razyafahmi459@gmail.com` · [Instagram](https://instagram.com) · [Behance](https://behance.net) · [Vimeo](https://vimeo.com)
+
+<sub>RAZYA FAHMI © 2026 — BUILT WITH PIXELS &amp; COFFEE ☕</sub>
+
+</div>

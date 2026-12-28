@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 36" width="960" height="36" role="img" aria-label="Animated pixel divider">
+  <style>
+    @keyframes march { to { stroke-dashoffset: -32; } }
+    @keyframes hop { 0%,100% { transform: translateX(0); } 50% { transform: translateX(10px); } }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+    .dash { animation: march 1.2s steps(8) infinite; }
+    .arrow { animation: hop 1.4s steps(4) infinite; }
+    .dot { animation: pulse .9s steps(2) infinite; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <rect width="960" height="36" fill="#141618"/>
+  <rect class="dot" x="12" y="14" width="8" height="8" fill="#F6B519"/>
+  <line class="dash" x1="32" y1="18" x2="908" y2="18" stroke="#F6B519" stroke-width="3" stroke-dasharray="12 8"/>
+  <g class="arrow">
+    <rect x="920" y="6" width="24" height="24" fill="#141618" stroke="#F1F0EC" stroke-width="2"/>
+    <text x="932" y="23" text-anchor="middle" fill="#F6B519" font-family="monospace" font-size="14" font-weight="bold">&gt;</text>
+  </g>
+</svg>

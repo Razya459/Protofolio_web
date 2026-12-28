@@ -1,0 +1,318 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" width="960" height="320" role="img" aria-label="RAZYA pixel portfolio animated banner">
+  <style>
+    @keyframes letterDrop {
+      0%   { opacity: 0; transform: translateY(-92px) scaleX(.7) scaleY(1.35); }
+      42%  { opacity: 1; transform: translateY(0) scaleX(1) scaleY(1); }
+      58%  { transform: translateY(0) scaleX(1.2) scaleY(.76); }
+      80%  { transform: translateY(0) scaleX(.94) scaleY(1.08); }
+      100% { transform: translateY(0) scaleX(1) scaleY(1); }
+    }
+    @keyframes pixelSnap {
+      0%, 92% { opacity: 0; transform: scale(.2); }
+      100%    { opacity: 1; transform: scale(1); }
+    }
+    @keyframes dust {
+      0%   { opacity: 0; transform: translate(0,0) scale(1); }
+      15%  { opacity: 1; }
+      100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0); }
+    }
+    @keyframes dotPop {
+      0%   { opacity: 0; transform: scale(0); }
+      70%  { opacity: 1; transform: scale(1.3); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes splashWobble {
+      0%   { transform: rotate(-7deg) translateY(0); }
+      100% { transform: rotate(-3deg) translateY(-5px); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translate(0,0); opacity: .22; }
+      50%      { transform: translate(4px,-8px); opacity: .6; }
+    }
+    @keyframes blink {
+      0%, 49%  { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    @keyframes progress {
+      0%   { transform: scaleX(0); }
+      100% { transform: scaleX(1); }
+    }
+    @keyframes arrowNudge {
+      0%, 100% { transform: translateX(0); }
+      50%      { transform: translateX(8px); }
+    }
+    .letter { transform-box: fill-box; transform-origin: center bottom; animation: letterDrop .72s steps(6) both; }
+    .px { transform-box: fill-box; transform-origin: center; fill: #F1F0EC; animation: pixelSnap .01s steps(1) both; }
+    .dust { animation: dust .48s steps(5) both; }
+    .dot { transform-box: fill-box; transform-origin: center bottom; animation: dotPop .3s steps(3) 1.02s both; }
+    .splash { transform-box: fill-box; transform-origin: center; animation: splashWobble 1.4s steps(4) 1.4s infinite alternate; }
+    .bgpx { animation: float 3.2s steps(6) infinite; }
+    .blink { animation: blink 1s steps(1) infinite; }
+    .bar { transform-origin: left center; animation: progress 2.4s steps(24) infinite; }
+    .arrow { animation: arrowNudge 1.6s steps(4) infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+    }
+  </style>
+
+  <defs>
+    <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse">
+      <path d="M16 0H0V16" fill="none" stroke="#F6B519" stroke-opacity=".07" stroke-width="1"/>
+    </pattern>
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="2" fill="#0C0E10" opacity=".24"/>
+    </pattern>
+  </defs>
+
+  <rect width="960" height="320" fill="#141618"/>
+  <rect width="960" height="320" fill="url(#grid)"/>
+  <rect x="6" y="6" width="948" height="308" fill="none" stroke="#3A3E42" stroke-width="2"/>
+  <rect x="6" y="6" width="948" height="6" fill="#F6B519"/>
+
+  <!-- HUD corners -->
+  <rect x="22" y="24" width="8" height="8" fill="#F6B519"/>
+  <text x="38" y="32" fill="#A4A8AC" font-family="monospace" font-size="11" font-weight="bold" letter-spacing="2">RAZYA FAHMI // 2026</text>
+  <text x="938" y="32" text-anchor="end" fill="#F6B519" font-family="monospace" font-size="11" font-weight="bold" letter-spacing="2">[ 8-BIT EDITION ]</text>
+
+  <!-- Floating pixel dust -->
+    <rect class="bgpx" x="105" y="44" width="10" height="10" fill="#F6B519" opacity=".55" style="animation-delay:0.00s"/>
+    <rect class="bgpx" x="820" y="58" width="14" height="14" fill="#F1F0EC" opacity=".22" style="animation-delay:0.19s"/>
+    <rect class="bgpx" x="70" y="242" width="14" height="14" fill="#F1F0EC" opacity=".22" style="animation-delay:0.38s"/>
+    <rect class="bgpx" x="870" y="246" width="10" height="10" fill="#F6B519" opacity=".55" style="animation-delay:0.57s"/>
+    <rect class="bgpx" x="52" y="150" width="6" height="6" fill="#F1F0EC" opacity=".22" style="animation-delay:0.76s"/>
+    <rect class="bgpx" x="910" y="160" width="8" height="8" fill="#F1F0EC" opacity=".22" style="animation-delay:0.95s"/>
+    <rect class="bgpx" x="610" y="34" width="8" height="8" fill="#F1F0EC" opacity=".22" style="animation-delay:1.14s"/>
+    <rect class="bgpx" x="300" y="272" width="6" height="6" fill="#F6B519" opacity=".55" style="animation-delay:1.33s"/>
+    <rect class="bgpx" x="420" y="40" width="6" height="6" fill="#F1F0EC" opacity=".22" style="animation-delay:1.52s"/>
+    <rect class="bgpx" x="740" y="276" width="10" height="10" fill="#F1F0EC" opacity=".22" style="animation-delay:1.71s"/>
+
+  <!-- Chunky 8x8 Mojang-style wordmark -->
+    <g class="letter" transform="translate(189,92)" style="animation-delay:0.18s">
+      <rect class="px" x="0" y="0" width="10" height="10" style="animation-delay:0.080s"/>
+      <rect class="px" x="12" y="0" width="10" height="10" style="animation-delay:0.094s"/>
+      <rect class="px" x="24" y="0" width="10" height="10" style="animation-delay:0.108s"/>
+      <rect class="px" x="36" y="0" width="10" height="10" style="animation-delay:0.122s"/>
+      <rect class="px" x="48" y="0" width="10" height="10" style="animation-delay:0.136s"/>
+      <rect class="px" x="60" y="0" width="10" height="10" style="animation-delay:0.150s"/>
+      <rect class="px" x="72" y="0" width="10" height="10" style="animation-delay:0.164s"/>
+      <rect class="px" x="84" y="0" width="10" height="10" style="animation-delay:0.178s"/>
+      <rect class="px" x="0" y="12" width="10" height="10" style="animation-delay:0.192s"/>
+      <rect class="px" x="12" y="12" width="10" height="10" style="animation-delay:0.206s"/>
+      <rect class="px" x="72" y="12" width="10" height="10" style="animation-delay:0.220s"/>
+      <rect class="px" x="84" y="12" width="10" height="10" style="animation-delay:0.234s"/>
+      <rect class="px" x="0" y="24" width="10" height="10" style="animation-delay:0.248s"/>
+      <rect class="px" x="12" y="24" width="10" height="10" style="animation-delay:0.262s"/>
+      <rect class="px" x="72" y="24" width="10" height="10" style="animation-delay:0.276s"/>
+      <rect class="px" x="84" y="24" width="10" height="10" style="animation-delay:0.290s"/>
+      <rect class="px" x="0" y="36" width="10" height="10" style="animation-delay:0.304s"/>
+      <rect class="px" x="12" y="36" width="10" height="10" style="animation-delay:0.318s"/>
+      <rect class="px" x="24" y="36" width="10" height="10" style="animation-delay:0.332s"/>
+      <rect class="px" x="36" y="36" width="10" height="10" style="animation-delay:0.346s"/>
+      <rect class="px" x="48" y="36" width="10" height="10" style="animation-delay:0.360s"/>
+      <rect class="px" x="60" y="36" width="10" height="10" style="animation-delay:0.374s"/>
+      <rect class="px" x="72" y="36" width="10" height="10" style="animation-delay:0.388s"/>
+      <rect class="px" x="84" y="36" width="10" height="10" style="animation-delay:0.402s"/>
+      <rect class="px" x="0" y="48" width="10" height="10" style="animation-delay:0.080s"/>
+      <rect class="px" x="12" y="48" width="10" height="10" style="animation-delay:0.094s"/>
+      <rect class="px" x="48" y="48" width="10" height="10" style="animation-delay:0.108s"/>
+      <rect class="px" x="60" y="48" width="10" height="10" style="animation-delay:0.122s"/>
+      <rect class="px" x="0" y="60" width="10" height="10" style="animation-delay:0.136s"/>
+      <rect class="px" x="12" y="60" width="10" height="10" style="animation-delay:0.150s"/>
+      <rect class="px" x="60" y="60" width="10" height="10" style="animation-delay:0.164s"/>
+      <rect class="px" x="72" y="60" width="10" height="10" style="animation-delay:0.178s"/>
+      <rect class="px" x="0" y="72" width="10" height="10" style="animation-delay:0.192s"/>
+      <rect class="px" x="12" y="72" width="10" height="10" style="animation-delay:0.206s"/>
+      <rect class="px" x="72" y="72" width="10" height="10" style="animation-delay:0.220s"/>
+      <rect class="px" x="84" y="72" width="10" height="10" style="animation-delay:0.234s"/>
+      <rect class="px" x="0" y="84" width="10" height="10" style="animation-delay:0.248s"/>
+      <rect class="px" x="12" y="84" width="10" height="10" style="animation-delay:0.262s"/>
+      <rect class="px" x="72" y="84" width="10" height="10" style="animation-delay:0.276s"/>
+      <rect class="px" x="84" y="84" width="10" height="10" style="animation-delay:0.290s"/>
+    </g>
+    <g class="letter" transform="translate(301,92)" style="animation-delay:0.35s">
+      <rect class="px" x="24" y="0" width="10" height="10" style="animation-delay:0.304s"/>
+      <rect class="px" x="36" y="0" width="10" height="10" style="animation-delay:0.318s"/>
+      <rect class="px" x="48" y="0" width="10" height="10" style="animation-delay:0.332s"/>
+      <rect class="px" x="60" y="0" width="10" height="10" style="animation-delay:0.346s"/>
+      <rect class="px" x="12" y="12" width="10" height="10" style="animation-delay:0.360s"/>
+      <rect class="px" x="24" y="12" width="10" height="10" style="animation-delay:0.374s"/>
+      <rect class="px" x="36" y="12" width="10" height="10" style="animation-delay:0.388s"/>
+      <rect class="px" x="48" y="12" width="10" height="10" style="animation-delay:0.402s"/>
+      <rect class="px" x="60" y="12" width="10" height="10" style="animation-delay:0.080s"/>
+      <rect class="px" x="72" y="12" width="10" height="10" style="animation-delay:0.094s"/>
+      <rect class="px" x="0" y="24" width="10" height="10" style="animation-delay:0.108s"/>
+      <rect class="px" x="12" y="24" width="10" height="10" style="animation-delay:0.122s"/>
+      <rect class="px" x="72" y="24" width="10" height="10" style="animation-delay:0.136s"/>
+      <rect class="px" x="84" y="24" width="10" height="10" style="animation-delay:0.150s"/>
+      <rect class="px" x="0" y="36" width="10" height="10" style="animation-delay:0.164s"/>
+      <rect class="px" x="12" y="36" width="10" height="10" style="animation-delay:0.178s"/>
+      <rect class="px" x="72" y="36" width="10" height="10" style="animation-delay:0.192s"/>
+      <rect class="px" x="84" y="36" width="10" height="10" style="animation-delay:0.206s"/>
+      <rect class="px" x="0" y="48" width="10" height="10" style="animation-delay:0.220s"/>
+      <rect class="px" x="12" y="48" width="10" height="10" style="animation-delay:0.234s"/>
+      <rect class="px" x="24" y="48" width="10" height="10" style="animation-delay:0.248s"/>
+      <rect class="px" x="36" y="48" width="10" height="10" style="animation-delay:0.262s"/>
+      <rect class="px" x="48" y="48" width="10" height="10" style="animation-delay:0.276s"/>
+      <rect class="px" x="60" y="48" width="10" height="10" style="animation-delay:0.290s"/>
+      <rect class="px" x="72" y="48" width="10" height="10" style="animation-delay:0.304s"/>
+      <rect class="px" x="84" y="48" width="10" height="10" style="animation-delay:0.318s"/>
+      <rect class="px" x="0" y="60" width="10" height="10" style="animation-delay:0.332s"/>
+      <rect class="px" x="12" y="60" width="10" height="10" style="animation-delay:0.346s"/>
+      <rect class="px" x="72" y="60" width="10" height="10" style="animation-delay:0.360s"/>
+      <rect class="px" x="84" y="60" width="10" height="10" style="animation-delay:0.374s"/>
+      <rect class="px" x="0" y="72" width="10" height="10" style="animation-delay:0.388s"/>
+      <rect class="px" x="12" y="72" width="10" height="10" style="animation-delay:0.402s"/>
+      <rect class="px" x="72" y="72" width="10" height="10" style="animation-delay:0.080s"/>
+      <rect class="px" x="84" y="72" width="10" height="10" style="animation-delay:0.094s"/>
+      <rect class="px" x="0" y="84" width="10" height="10" style="animation-delay:0.108s"/>
+      <rect class="px" x="12" y="84" width="10" height="10" style="animation-delay:0.122s"/>
+      <rect class="px" x="72" y="84" width="10" height="10" style="animation-delay:0.136s"/>
+      <rect class="px" x="84" y="84" width="10" height="10" style="animation-delay:0.150s"/>
+    </g>
+    <g class="letter" transform="translate(413,92)" style="animation-delay:0.52s">
+      <rect class="px" x="0" y="0" width="10" height="10" style="animation-delay:0.164s"/>
+      <rect class="px" x="12" y="0" width="10" height="10" style="animation-delay:0.178s"/>
+      <rect class="px" x="24" y="0" width="10" height="10" style="animation-delay:0.192s"/>
+      <rect class="px" x="36" y="0" width="10" height="10" style="animation-delay:0.206s"/>
+      <rect class="px" x="48" y="0" width="10" height="10" style="animation-delay:0.220s"/>
+      <rect class="px" x="60" y="0" width="10" height="10" style="animation-delay:0.234s"/>
+      <rect class="px" x="72" y="0" width="10" height="10" style="animation-delay:0.248s"/>
+      <rect class="px" x="84" y="0" width="10" height="10" style="animation-delay:0.262s"/>
+      <rect class="px" x="72" y="12" width="10" height="10" style="animation-delay:0.276s"/>
+      <rect class="px" x="84" y="12" width="10" height="10" style="animation-delay:0.290s"/>
+      <rect class="px" x="60" y="24" width="10" height="10" style="animation-delay:0.304s"/>
+      <rect class="px" x="72" y="24" width="10" height="10" style="animation-delay:0.318s"/>
+      <rect class="px" x="48" y="36" width="10" height="10" style="animation-delay:0.332s"/>
+      <rect class="px" x="60" y="36" width="10" height="10" style="animation-delay:0.346s"/>
+      <rect class="px" x="36" y="48" width="10" height="10" style="animation-delay:0.360s"/>
+      <rect class="px" x="48" y="48" width="10" height="10" style="animation-delay:0.374s"/>
+      <rect class="px" x="24" y="60" width="10" height="10" style="animation-delay:0.388s"/>
+      <rect class="px" x="36" y="60" width="10" height="10" style="animation-delay:0.402s"/>
+      <rect class="px" x="12" y="72" width="10" height="10" style="animation-delay:0.080s"/>
+      <rect class="px" x="24" y="72" width="10" height="10" style="animation-delay:0.094s"/>
+      <rect class="px" x="0" y="84" width="10" height="10" style="animation-delay:0.108s"/>
+      <rect class="px" x="12" y="84" width="10" height="10" style="animation-delay:0.122s"/>
+      <rect class="px" x="24" y="84" width="10" height="10" style="animation-delay:0.136s"/>
+      <rect class="px" x="36" y="84" width="10" height="10" style="animation-delay:0.150s"/>
+      <rect class="px" x="48" y="84" width="10" height="10" style="animation-delay:0.164s"/>
+      <rect class="px" x="60" y="84" width="10" height="10" style="animation-delay:0.178s"/>
+      <rect class="px" x="72" y="84" width="10" height="10" style="animation-delay:0.192s"/>
+      <rect class="px" x="84" y="84" width="10" height="10" style="animation-delay:0.206s"/>
+    </g>
+    <g class="letter" transform="translate(525,92)" style="animation-delay:0.69s">
+      <rect class="px" x="0" y="0" width="10" height="10" style="animation-delay:0.220s"/>
+      <rect class="px" x="12" y="0" width="10" height="10" style="animation-delay:0.234s"/>
+      <rect class="px" x="72" y="0" width="10" height="10" style="animation-delay:0.248s"/>
+      <rect class="px" x="84" y="0" width="10" height="10" style="animation-delay:0.262s"/>
+      <rect class="px" x="0" y="12" width="10" height="10" style="animation-delay:0.276s"/>
+      <rect class="px" x="12" y="12" width="10" height="10" style="animation-delay:0.290s"/>
+      <rect class="px" x="72" y="12" width="10" height="10" style="animation-delay:0.304s"/>
+      <rect class="px" x="84" y="12" width="10" height="10" style="animation-delay:0.318s"/>
+      <rect class="px" x="12" y="24" width="10" height="10" style="animation-delay:0.332s"/>
+      <rect class="px" x="24" y="24" width="10" height="10" style="animation-delay:0.346s"/>
+      <rect class="px" x="60" y="24" width="10" height="10" style="animation-delay:0.360s"/>
+      <rect class="px" x="72" y="24" width="10" height="10" style="animation-delay:0.374s"/>
+      <rect class="px" x="24" y="36" width="10" height="10" style="animation-delay:0.388s"/>
+      <rect class="px" x="36" y="36" width="10" height="10" style="animation-delay:0.402s"/>
+      <rect class="px" x="48" y="36" width="10" height="10" style="animation-delay:0.080s"/>
+      <rect class="px" x="60" y="36" width="10" height="10" style="animation-delay:0.094s"/>
+      <rect class="px" x="36" y="48" width="10" height="10" style="animation-delay:0.108s"/>
+      <rect class="px" x="48" y="48" width="10" height="10" style="animation-delay:0.122s"/>
+      <rect class="px" x="36" y="60" width="10" height="10" style="animation-delay:0.136s"/>
+      <rect class="px" x="48" y="60" width="10" height="10" style="animation-delay:0.150s"/>
+      <rect class="px" x="36" y="72" width="10" height="10" style="animation-delay:0.164s"/>
+      <rect class="px" x="48" y="72" width="10" height="10" style="animation-delay:0.178s"/>
+      <rect class="px" x="36" y="84" width="10" height="10" style="animation-delay:0.192s"/>
+      <rect class="px" x="48" y="84" width="10" height="10" style="animation-delay:0.206s"/>
+    </g>
+    <g class="letter" transform="translate(637,92)" style="animation-delay:0.86s">
+      <rect class="px" x="24" y="0" width="10" height="10" style="animation-delay:0.220s"/>
+      <rect class="px" x="36" y="0" width="10" height="10" style="animation-delay:0.234s"/>
+      <rect class="px" x="48" y="0" width="10" height="10" style="animation-delay:0.248s"/>
+      <rect class="px" x="60" y="0" width="10" height="10" style="animation-delay:0.262s"/>
+      <rect class="px" x="12" y="12" width="10" height="10" style="animation-delay:0.276s"/>
+      <rect class="px" x="24" y="12" width="10" height="10" style="animation-delay:0.290s"/>
+      <rect class="px" x="36" y="12" width="10" height="10" style="animation-delay:0.304s"/>
+      <rect class="px" x="48" y="12" width="10" height="10" style="animation-delay:0.318s"/>
+      <rect class="px" x="60" y="12" width="10" height="10" style="animation-delay:0.332s"/>
+      <rect class="px" x="72" y="12" width="10" height="10" style="animation-delay:0.346s"/>
+      <rect class="px" x="0" y="24" width="10" height="10" style="animation-delay:0.360s"/>
+      <rect class="px" x="12" y="24" width="10" height="10" style="animation-delay:0.374s"/>
+      <rect class="px" x="72" y="24" width="10" height="10" style="animation-delay:0.388s"/>
+      <rect class="px" x="84" y="24" width="10" height="10" style="animation-delay:0.402s"/>
+      <rect class="px" x="0" y="36" width="10" height="10" style="animation-delay:0.080s"/>
+      <rect class="px" x="12" y="36" width="10" height="10" style="animation-delay:0.094s"/>
+      <rect class="px" x="72" y="36" width="10" height="10" style="animation-delay:0.108s"/>
+      <rect class="px" x="84" y="36" width="10" height="10" style="animation-delay:0.122s"/>
+      <rect class="px" x="0" y="48" width="10" height="10" style="animation-delay:0.136s"/>
+      <rect class="px" x="12" y="48" width="10" height="10" style="animation-delay:0.150s"/>
+      <rect class="px" x="24" y="48" width="10" height="10" style="animation-delay:0.164s"/>
+      <rect class="px" x="36" y="48" width="10" height="10" style="animation-delay:0.178s"/>
+      <rect class="px" x="48" y="48" width="10" height="10" style="animation-delay:0.192s"/>
+      <rect class="px" x="60" y="48" width="10" height="10" style="animation-delay:0.206s"/>
+      <rect class="px" x="72" y="48" width="10" height="10" style="animation-delay:0.220s"/>
+      <rect class="px" x="84" y="48" width="10" height="10" style="animation-delay:0.234s"/>
+      <rect class="px" x="0" y="60" width="10" height="10" style="animation-delay:0.248s"/>
+      <rect class="px" x="12" y="60" width="10" height="10" style="animation-delay:0.262s"/>
+      <rect class="px" x="72" y="60" width="10" height="10" style="animation-delay:0.276s"/>
+      <rect class="px" x="84" y="60" width="10" height="10" style="animation-delay:0.290s"/>
+      <rect class="px" x="0" y="72" width="10" height="10" style="animation-delay:0.304s"/>
+      <rect class="px" x="12" y="72" width="10" height="10" style="animation-delay:0.318s"/>
+      <rect class="px" x="72" y="72" width="10" height="10" style="animation-delay:0.332s"/>
+      <rect class="px" x="84" y="72" width="10" height="10" style="animation-delay:0.346s"/>
+      <rect class="px" x="0" y="84" width="10" height="10" style="animation-delay:0.360s"/>
+      <rect class="px" x="12" y="84" width="10" height="10" style="animation-delay:0.374s"/>
+      <rect class="px" x="72" y="84" width="10" height="10" style="animation-delay:0.388s"/>
+      <rect class="px" x="84" y="84" width="10" height="10" style="animation-delay:0.402s"/>
+    </g>
+
+  <rect class="dot" x="749" y="164" width="22" height="22" fill="#F6B519"/>
+
+  <!-- Impact dust -->
+    <rect class="dust" x="189" y="192" width="6" height="6" style="animation-delay:0.53s;--dx:-32px;--dy:-16px"/>
+    <rect class="dust" x="207" y="192" width="6" height="6" style="animation-delay:0.55s;--dx:-16px;--dy:-30px"/>
+    <rect class="dust" x="225" y="192" width="6" height="6" style="animation-delay:0.57s;--dx:0px;--dy:-16px"/>
+    <rect class="dust" x="243" y="192" width="6" height="6" style="animation-delay:0.59s;--dx:16px;--dy:-30px"/>
+    <rect class="dust" x="261" y="192" width="6" height="6" style="animation-delay:0.61s;--dx:32px;--dy:-16px"/>
+    <rect class="dust" x="301" y="192" width="6" height="6" style="animation-delay:0.70s;--dx:-32px;--dy:-16px"/>
+    <rect class="dust" x="319" y="192" width="6" height="6" style="animation-delay:0.72s;--dx:-16px;--dy:-30px"/>
+    <rect class="dust" x="337" y="192" width="6" height="6" style="animation-delay:0.74s;--dx:0px;--dy:-16px"/>
+    <rect class="dust" x="355" y="192" width="6" height="6" style="animation-delay:0.76s;--dx:16px;--dy:-30px"/>
+    <rect class="dust" x="373" y="192" width="6" height="6" style="animation-delay:0.78s;--dx:32px;--dy:-16px"/>
+    <rect class="dust" x="413" y="192" width="6" height="6" style="animation-delay:0.87s;--dx:-32px;--dy:-16px"/>
+    <rect class="dust" x="431" y="192" width="6" height="6" style="animation-delay:0.89s;--dx:-16px;--dy:-30px"/>
+    <rect class="dust" x="449" y="192" width="6" height="6" style="animation-delay:0.91s;--dx:0px;--dy:-16px"/>
+    <rect class="dust" x="467" y="192" width="6" height="6" style="animation-delay:0.93s;--dx:16px;--dy:-30px"/>
+    <rect class="dust" x="485" y="192" width="6" height="6" style="animation-delay:0.95s;--dx:32px;--dy:-16px"/>
+    <rect class="dust" x="525" y="192" width="6" height="6" style="animation-delay:1.04s;--dx:-32px;--dy:-16px"/>
+    <rect class="dust" x="543" y="192" width="6" height="6" style="animation-delay:1.06s;--dx:-16px;--dy:-30px"/>
+    <rect class="dust" x="561" y="192" width="6" height="6" style="animation-delay:1.08s;--dx:0px;--dy:-16px"/>
+    <rect class="dust" x="579" y="192" width="6" height="6" style="animation-delay:1.10s;--dx:16px;--dy:-30px"/>
+    <rect class="dust" x="597" y="192" width="6" height="6" style="animation-delay:1.12s;--dx:32px;--dy:-16px"/>
+    <rect class="dust" x="637" y="192" width="6" height="6" style="animation-delay:1.21s;--dx:-32px;--dy:-16px"/>
+    <rect class="dust" x="655" y="192" width="6" height="6" style="animation-delay:1.23s;--dx:-16px;--dy:-30px"/>
+    <rect class="dust" x="673" y="192" width="6" height="6" style="animation-delay:1.25s;--dx:0px;--dy:-16px"/>
+    <rect class="dust" x="691" y="192" width="6" height="6" style="animation-delay:1.27s;--dx:16px;--dy:-30px"/>
+    <rect class="dust" x="709" y="192" width="6" height="6" style="animation-delay:1.29s;--dx:32px;--dy:-16px"/>
+
+
+  <!-- Tilted amber splash -->
+  <g class="splash">
+    <rect x="330" y="206" width="300" height="26" fill="#0C0E10" opacity=".55"/>
+    <text x="480" y="224" text-anchor="middle" fill="#F6B519" font-family="monospace" font-size="14" font-weight="bold" letter-spacing="2">NOW 100% MORE PIXEL-POWERED!</text>
+  </g>
+
+  <!-- Bottom prompt -->
+  <g class="arrow">
+    <text x="306" y="278" fill="#F1F0EC" font-family="monospace" font-size="13" font-weight="bold" letter-spacing="1">&gt;</text>
+  </g>
+  <text x="326" y="278" fill="#A4A8AC" font-family="monospace" font-size="13" font-weight="bold" letter-spacing="2">VIDEO EDITOR &amp; MOTION GRAPHICS</text>
+  <text class="blink" x="700" y="278" fill="#F6B519" font-family="monospace" font-size="13" font-weight="bold" letter-spacing="2">_PRESS START</text>
+
+  <!-- Bottom pixel progress bar -->
+  <rect x="22" y="298" width="916" height="4" fill="#282C30"/>
+  <rect class="bar" x="22" y="298" width="916" height="4" fill="#F6B519"/>
+
+  <!-- Scanlines -->
+  <rect width="960" height="320" fill="url(#scan)" pointer-events="none"/>
+</svg>

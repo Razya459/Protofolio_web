@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 110" width="960" height="110" role="img" aria-label="Animated pixel tech stack cards">
+  <style>
+    @keyframes enter { 0% { opacity: 0; transform: translateY(16px); } 100% { opacity: 1; transform: translateY(0); } }
+    @keyframes cubeHop { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+    .card { animation: enter .45s steps(5) both; }
+    .cube { animation: cubeHop 1.3s steps(3) infinite; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <rect width="960" height="110" fill="#141618"/>
+  <g class="card" style="animation-delay:0.0s">
+    <rect x="24" y="14" width="212" height="82" fill="#1D2023" stroke="#3A3E42" stroke-width="2"/>
+    <rect x="24" y="14" width="212" height="4" fill="#F1F0EC"/>
+    <rect class="cube" x="40" y="34" width="16" height="16" fill="#F6B519" style="animation-delay:0.0s"/>
+    <rect x="62" y="34" width="8" height="8" fill="#F1F0EC" opacity=".45"/>
+    <text x="40" y="74" fill="#F1F0EC" font-family="monospace" font-size="15" font-weight="bold" letter-spacing="1">REACT 19</text>
+    <text x="220" y="74" text-anchor="end" fill="#A4A8AC" font-family="monospace" font-size="9" font-weight="bold" letter-spacing="1">UI ENGINE</text>
+  </g>
+  <g class="card" style="animation-delay:0.2s">
+    <rect x="256" y="14" width="212" height="82" fill="#1D2023" stroke="#3A3E42" stroke-width="2"/>
+    <rect x="256" y="14" width="212" height="4" fill="#F6B519"/>
+    <rect class="cube" x="272" y="34" width="16" height="16" fill="#F6B519" style="animation-delay:0.2s"/>
+    <rect x="294" y="34" width="8" height="8" fill="#F6B519" opacity=".45"/>
+    <text x="272" y="74" fill="#F1F0EC" font-family="monospace" font-size="15" font-weight="bold" letter-spacing="1">VITE 8</text>
+    <text x="452" y="74" text-anchor="end" fill="#A4A8AC" font-family="monospace" font-size="9" font-weight="bold" letter-spacing="1">BUILD TOOL</text>
+  </g>
+  <g class="card" style="animation-delay:0.4s">
+    <rect x="488" y="14" width="212" height="82" fill="#1D2023" stroke="#3A3E42" stroke-width="2"/>
+    <rect x="488" y="14" width="212" height="4" fill="#F1F0EC"/>
+    <rect class="cube" x="504" y="34" width="16" height="16" fill="#F6B519" style="animation-delay:0.4s"/>
+    <rect x="526" y="34" width="8" height="8" fill="#F1F0EC" opacity=".45"/>
+    <text x="504" y="74" fill="#F1F0EC" font-family="monospace" font-size="15" font-weight="bold" letter-spacing="1">TAILWIND 4</text>
+    <text x="684" y="74" text-anchor="end" fill="#A4A8AC" font-family="monospace" font-size="9" font-weight="bold" letter-spacing="1">PIXEL CSS</text>
+  </g>
+  <g class="card" style="animation-delay:0.6s">
+    <rect x="720" y="14" width="212" height="82" fill="#1D2023" stroke="#3A3E42" stroke-width="2"/>
+    <rect x="720" y="14" width="212" height="4" fill="#F6B519"/>
+    <rect class="cube" x="736" y="34" width="16" height="16" fill="#F6B519" style="animation-delay:0.6s"/>
+    <rect x="758" y="34" width="8" height="8" fill="#F6B519" opacity=".45"/>
+    <text x="736" y="74" fill="#F1F0EC" font-family="monospace" font-size="15" font-weight="bold" letter-spacing="1">GSAP 3</text>
+    <text x="916" y="74" text-anchor="end" fill="#A4A8AC" font-family="monospace" font-size="9" font-weight="bold" letter-spacing="1">8-BIT MOTION</text>
+  </g>
+</svg>
