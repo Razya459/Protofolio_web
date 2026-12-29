@@ -3,10 +3,11 @@ import { Upload, X } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 
 const ALLOWED_CATEGORIES = portfolioData.projectCategories.filter((c) => c !== 'All');
+const DEFAULT_CATEGORY = ALLOWED_CATEGORIES[0] || 'Motion Graphic';
 
 const EMPTY_FORM = {
   title: '',
-  category: 'Motion Graphics',
+  category: DEFAULT_CATEGORY,
   software: '',
   aspectRatio: '16:9',
   duration: '',
@@ -25,7 +26,7 @@ export default function ProjectModal({ isOpen, editingProject, onClose, onSave }
     if (editingProject) {
       setForm({
         title: editingProject.title || '',
-        category: editingProject.category || 'Motion Graphics',
+        category: editingProject.category || DEFAULT_CATEGORY,
         software: editingProject.software || '',
         aspectRatio: editingProject.aspectRatio === '9:16' ? '9:16' : '16:9',
         duration: editingProject.duration || '',

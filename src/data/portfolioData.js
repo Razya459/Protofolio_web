@@ -91,39 +91,34 @@ export const portfolioData = {
     },
   ],
 
-  // Table Of Content / Services (4 amber squircle cards)
+  // Table Of Content / Services
   services: [
     {
-      id: 'graphic-design',
-      title: 'Graphic Design',
-      targetFilter: 'Motion Graphics',
+      id: 'motion-graphic',
+      title: 'Motion Graphic',
+      targetFilter: 'Motion Graphic',
     },
     {
-      id: 'photographer',
-      title: 'Photographer',
-      targetFilter: 'All',
+      id: 'video-editor',
+      title: 'Video Editor',
+      targetFilter: 'Video Editor',
     },
     {
-      id: 'videographer',
-      title: 'Videographer',
-      targetFilter: 'Video Editing',
-    },
-    {
-      id: 'video-photo-editor',
-      title: 'Video & Photo Editor',
-      targetFilter: 'Short-Form / Reels',
+      id: 'short-reels',
+      title: 'Short Reels',
+      targetFilter: 'Short Reels',
     },
   ],
 
   // Project Filter Categories
-  projectCategories: ['All', 'Motion Graphics', 'Video Editing', 'Short-Form / Reels'],
+  projectCategories: ['All', 'Motion Graphic', 'Video Editor', 'Short Reels'],
 
   // CRITICAL: Start with ONLY 1 default sample video project card
   defaultProjects: [
     {
       id: 'sample-kinetic-reel-2026',
       title: 'Kinetic Brand Launch Opener',
-      category: 'Motion Graphics',
+      category: 'Motion Graphic',
       software: 'After Effects',
       aspectRatio: '16:9',
       duration: '01:24',

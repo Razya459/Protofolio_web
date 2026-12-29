@@ -10,10 +10,9 @@ import {
 } from './Decorations';
 
 const SERVICE_ICONS = {
-  'graphic-design': Monitor,
-  photographer: Camera,
-  videographer: Film,
-  'video-photo-editor': SlidersHorizontal,
+  'motion-graphic': SlidersHorizontal,
+  'video-editor': Film,
+  'short-reels': Monitor,
 };
 
 export default function Services({ onSelectCategory }) {
@@ -82,8 +81,8 @@ export default function Services({ onSelectCategory }) {
           </h2>
         </div>
 
-        {/* 4-column row of flat amber squircle cards */}
-        <div data-anim="service-grid" className="grid grid-cols-2 md:grid-cols-4 gap-5 sm:gap-7">
+        {/* Service cards */}
+        <div data-anim="service-grid" className="grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-7 max-w-5xl mx-auto">
           {portfolioData.services.map((service) => {
             const Icon = SERVICE_ICONS[service.id] || Monitor;
             return (
