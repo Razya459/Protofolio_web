@@ -153,52 +153,47 @@ export function usePortfolioAnimations({ activeCategory, manageMode, projectsCou
         );
       });
 
-      // Table Of Content hollow echo: subtle horizontal drift (kept light to avoid scroll "lag" feel)
+      // Table Of Content hollow echo: gentle idle drift (playful, without scroll-coupled lag)
       const tocHollow = document.querySelector('[data-anim="toc-hollow"]');
       if (tocHollow) {
         gsap.fromTo(
           tocHollow,
-          { xPercent: -4 },
+          { xPercent: -3, yPercent: 0, rotation: -0.6 },
           {
-            xPercent: 4,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: '#services',
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: 1.2,
-            },
+            xPercent: 3,
+            yPercent: -2,
+            rotation: 0.6,
+            duration: 3.4,
+            repeat: -1,
+            yoyo: true,
+            ease: 'sine.inOut',
           }
         );
       }
 
-      // Amber quotation marks & period dots drift continuously with the scroll
-      gsap.utils.toArray('[data-anim="quote-mark"]').forEach((el) => {
-        const section = el.closest('section, footer') || el.parentElement;
-        gsap.fromTo(
-          el,
-          { yPercent: 20, rotation: -8 },
-          {
-            yPercent: -20,
-            rotation: 8,
-            ease: 'none',
-            scrollTrigger: { trigger: section, start: 'top bottom', end: 'bottom top', scrub: 0.6 },
-          }
-        );
+      // Amber quotation marks & period dots: playful idle accents (no scroll-coupled lag)
+      gsap.utils.toArray('[data-anim="quote-mark"]').forEach((el, i) => {
+        gsap.to(el, {
+          yPercent: -12,
+          rotation: i % 2 === 0 ? 6 : -6,
+          duration: 1.9 + i * 0.15,
+          repeat: -1,
+          yoyo: true,
+          ease: 'sine.inOut',
+          delay: i * 0.12,
+        });
       });
 
-      gsap.utils.toArray('[data-anim="amber-dot"]').forEach((el) => {
-        const section = el.closest('section, footer') || el.parentElement;
-        gsap.fromTo(
-          el,
-          { yPercent: 28, scale: 0.85 },
-          {
-            yPercent: -28,
-            scale: 1.18,
-            ease: 'none',
-            scrollTrigger: { trigger: section, start: 'top bottom', end: 'bottom top', scrub: 0.6 },
-          }
-        );
+      gsap.utils.toArray('[data-anim="amber-dot"]').forEach((el, i) => {
+        gsap.to(el, {
+          yPercent: -14,
+          scale: 1.18,
+          duration: 1.3 + i * 0.1,
+          repeat: -1,
+          yoyo: true,
+          ease: 'sine.inOut',
+          delay: i * 0.1,
+        });
       });
 
       // Display headings visibly glide as their section travels through the viewport
@@ -507,14 +502,20 @@ export function usePortfolioAnimations({ activeCategory, manageMode, projectsCou
       });
 
       // Services / Table Of Content
-      reveal('[data-anim="toc-title"]', '#services', { y: 34, scale: 0.94, duration: 0.85, repeat: true });
+      reveal('[data-anim="toc-title"]', '#services', {
+        y: 30,
+        scale: 0.95,
+        duration: 0.8,
+        ease: 'back.out(1.35)',
+        repeat: true,
+      });
       revealBatch('[data-anim="service-card"]', {
-        y: 48,
-        scale: 0.86,
-        rotation: -6,
-        duration: 0.75,
-        stagger: 0.11,
-        ease: 'back.out(1.5)',
+        y: 42,
+        scale: 0.9,
+        rotation: -4,
+        duration: 0.72,
+        stagger: 0.1,
+        ease: 'back.out(1.6)',
         repeat: true,
       });
 
@@ -593,11 +594,11 @@ export function usePortfolioAnimations({ activeCategory, manageMode, projectsCou
           const rx = (e.clientX - r.left) / r.width - 0.5;
           const ry = (e.clientY - r.top) / r.height - 0.5;
           const isService = aCard.matches('[data-anim="service-card"]');
-          const st = isService ? 0.45 : 1;
-          const scale = isService ? 1.008 : 1.025;
+          const st = isService ? 0.65 : 1;
+          const scale = isService ? 1.015 : 1.025;
           gsap.to(aCard, { y: -10*st + ry*-4, x: rx*6*st, rotation: rx*2.2*st, scale, duration: 0.32, ease: 'power3.out', overwrite: 'auto' });
           const ic = aCard.querySelector('[data-scroll-play], .service-icon-pop');
-          if (ic) gsap.to(ic, { scale: isService ? 1.06 : 1.2, rotation: rx*(isService ? 5 : 14), x: rx*(isService ? 2 : 5), y: ry*(isService ? 2 : 5), duration: 0.25, ease: 'power2.out', overwrite: 'auto' });
+          if (ic) gsap.to(ic, { scale: isService ? 1.08 : 1.2, rotation: rx*(isService ? 8 : 14), x: rx*(isService ? 3 : 5), y: ry*(isService ? 3 : 5), duration: 0.25, ease: 'power2.out', overwrite: 'auto' });
         });
         onD('pointerout', (e) => {
           const to = e.relatedTarget && e.relatedTarget.closest ? e.relatedTarget.closest(liftSel) : null;
