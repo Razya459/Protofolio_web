@@ -153,47 +153,56 @@ export function usePortfolioAnimations({ activeCategory, manageMode, projectsCou
         );
       });
 
-      // Table Of Content hollow echo: gentle idle drift (playful, without scroll-coupled lag)
+      // Table Of Content hollow echo: follows scroll with a subtle playful drift
       const tocHollow = document.querySelector('[data-anim="toc-hollow"]');
       if (tocHollow) {
         gsap.fromTo(
           tocHollow,
-          { xPercent: -3, yPercent: 0, rotation: -0.6 },
+          { xPercent: -6, yPercent: 4, rotation: -1.2 },
           {
-            xPercent: 3,
-            yPercent: -2,
-            rotation: 0.6,
-            duration: 3.4,
-            repeat: -1,
-            yoyo: true,
-            ease: 'sine.inOut',
+            xPercent: 6,
+            yPercent: -4,
+            rotation: 1.2,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: '#services',
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: 0.6,
+            },
           }
         );
       }
 
-      // Amber quotation marks & period dots: playful idle accents (no scroll-coupled lag)
+      // Amber quotation marks & period dots: follow scroll with a light playful sway
       gsap.utils.toArray('[data-anim="quote-mark"]').forEach((el, i) => {
-        gsap.to(el, {
-          yPercent: -12,
-          rotation: i % 2 === 0 ? 6 : -6,
-          duration: 1.9 + i * 0.15,
-          repeat: -1,
-          yoyo: true,
-          ease: 'sine.inOut',
-          delay: i * 0.12,
-        });
+        const section = el.closest('section, footer') || el.parentElement;
+        const dir = i % 2 === 0 ? 1 : -1;
+        gsap.fromTo(
+          el,
+          { yPercent: 14 * dir, rotation: -5 * dir },
+          {
+            yPercent: -14 * dir,
+            rotation: 5 * dir,
+            ease: 'none',
+            scrollTrigger: { trigger: section, start: 'top bottom', end: 'bottom top', scrub: 0.6 },
+          }
+        );
       });
 
       gsap.utils.toArray('[data-anim="amber-dot"]').forEach((el, i) => {
-        gsap.to(el, {
-          yPercent: -14,
-          scale: 1.18,
-          duration: 1.3 + i * 0.1,
-          repeat: -1,
-          yoyo: true,
-          ease: 'sine.inOut',
-          delay: i * 0.1,
-        });
+        const section = el.closest('section, footer') || el.parentElement;
+        const dir = i % 2 === 0 ? 1 : -1;
+        gsap.fromTo(
+          el,
+          { yPercent: 12 * dir, scale: 0.9 },
+          {
+            yPercent: -12 * dir,
+            scale: 1.12,
+            ease: 'none',
+            scrollTrigger: { trigger: section, start: 'top bottom', end: 'bottom top', scrub: 0.55 },
+          }
+        );
       });
 
       // Display headings visibly glide as their section travels through the viewport
