@@ -153,21 +153,20 @@ export function usePortfolioAnimations({ activeCategory, manageMode, projectsCou
         );
       });
 
-      // Table Of Content hollow echo drifts horizontally
+      // Table Of Content hollow echo: subtle horizontal drift (kept light to avoid scroll "lag" feel)
       const tocHollow = document.querySelector('[data-anim="toc-hollow"]');
       if (tocHollow) {
         gsap.fromTo(
           tocHollow,
-          { xPercent: -9, scale: 0.97 },
+          { xPercent: -4 },
           {
-            xPercent: 9,
-            scale: 1.03,
+            xPercent: 4,
             ease: 'none',
             scrollTrigger: {
               trigger: '#services',
               start: 'top bottom',
               end: 'bottom top',
-              scrub: 0.75,
+              scrub: 1.2,
             },
           }
         );
@@ -203,15 +202,16 @@ export function usePortfolioAnimations({ activeCategory, manageMode, projectsCou
       });
 
       // Display headings visibly glide as their section travels through the viewport
+      // (Keep subtle to avoid a "lagging behind scroll" feeling.)
       gsap.utils.toArray('[data-scroll-heading]').forEach((el) => {
         const section = el.closest('section, footer') || el.parentElement;
         gsap.fromTo(
           el,
-          { yPercent: 20 },
+          { yPercent: 8 },
           {
-            yPercent: -20,
+            yPercent: -8,
             ease: 'none',
-            scrollTrigger: { trigger: section, start: 'top bottom', end: 'bottom top', scrub: 0.7 },
+            scrollTrigger: { trigger: section, start: 'top bottom', end: 'bottom top', scrub: 1.2 },
           }
         );
       });
@@ -222,31 +222,33 @@ export function usePortfolioAnimations({ activeCategory, manageMode, projectsCou
         const dir = i % 2 === 0 ? 1 : -1;
         gsap.fromTo(
           el,
-          { yPercent: 8 * dir },
+          { yPercent: 5 * dir },
           {
-            yPercent: -8 * dir,
+            yPercent: -5 * dir,
             ease: 'none',
-            scrollTrigger: { trigger: section, start: 'top bottom', end: 'bottom top', scrub: 0.8 },
+            scrollTrigger: { trigger: section, start: 'top bottom', end: 'bottom top', scrub: 1.1 },
           }
         );
       });
 
-      // Card media & skill letterforms parallax visibly against their card frames
+      // Card media & skill letterforms parallax against their frames.
+      // Service cards are excluded: moving the whole clickable area creates a "delayed" feel on scroll.
       gsap.utils.toArray('[data-scroll-lift]').forEach((el, i) => {
         const trigger =
-          el.closest('[data-anim="project-card"], [data-anim="service-card"], [data-anim="skill-tile"]') ||
+          el.closest('[data-anim="project-card"], [data-anim="skill-tile"]') ||
           el.closest('section');
         const isSkill = !!el.closest('[data-anim="skill-tile"]');
-        const distance = isSkill ? 28 : 13;
+        const isProject = !!el.closest('[data-anim="project-card"]');
+        const distance = isSkill ? 18 : isProject ? 8 : 10;
         const dir = i % 2 === 0 ? 1 : -1;
         gsap.fromTo(
           el,
-          { yPercent: distance * dir, rotation: isSkill ? 7 * dir : 1.5 * dir },
+          { yPercent: distance * dir, rotation: isSkill ? 4 * dir : 1 * dir },
           {
             yPercent: -distance * dir,
-            rotation: isSkill ? -7 * dir : -1.5 * dir,
+            rotation: isSkill ? -4 * dir : -1 * dir,
             ease: 'none',
-            scrollTrigger: { trigger, start: 'top bottom', end: 'bottom top', scrub: 0.7 },
+            scrollTrigger: { trigger, start: 'top bottom', end: 'bottom top', scrub: isProject ? 1.1 : 0.9 },
           }
         );
       });

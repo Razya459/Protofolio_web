@@ -70,7 +70,7 @@ export default function Services({ onSelectCategory }) {
             className="relative z-10 font-black uppercase text-charcoal tracking-[-0.02em] leading-none text-[2rem] sm:text-[3.4rem] md:text-[4.3rem] xl:text-[5rem]"
             style={{ fontFamily: 'var(--font-display)' }}
           >
-            <span data-scroll-heading className="inline-block">
+            <span className="inline-block">
               TABLE{' '}
               <span className="relative inline-block px-1">
                 <span className="relative z-10">&ldquo;OF&rdquo;</span>
@@ -94,9 +94,9 @@ export default function Services({ onSelectCategory }) {
                 onClick={() => handleCardClick(service.targetFilter)}
                 className="group flex flex-col items-center gap-4 text-center focus-visible:outline-2 focus-visible:outline-charcoal focus-visible:outline-offset-4 rounded-3xl"
               >
-                <div data-scroll-lift className="service-icon-pop w-full aspect-square bg-accent-soft border-2 border-accent/45 flex items-center justify-center transition-all duration-300 group-hover:-translate-y-1 group-hover:bg-accent group-hover:border-accent group-hover:shadow-[6px_6px_0_0_#F6B519]">
+                <div className="service-icon-pop w-full aspect-square bg-accent-soft border-2 border-accent/45 flex items-center justify-center transition-[background-color,border-color,box-shadow,transform] duration-300 group-hover:-translate-y-1 group-hover:bg-accent group-hover:border-accent group-hover:shadow-[6px_6px_0_0_#F6B519]">
                   <Icon
-                    className="w-[44%] h-[44%] text-accent transition-all duration-300 group-hover:text-viewport group-hover:scale-[1.03] group-hover:-rotate-3"
+                    className="w-[44%] h-[44%] text-accent transition-[color,transform] duration-300 group-hover:text-viewport group-hover:scale-[1.03] group-hover:-rotate-3"
                     strokeWidth={1.9}
                   />
                 </div>
