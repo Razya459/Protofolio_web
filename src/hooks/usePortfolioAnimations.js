@@ -647,21 +647,26 @@ export function usePortfolioAnimations({ activeCategory, manageMode, projectsCou
     }
 
     if (cards.length > 0) {
-      gsap.killTweensOf(cards);
-      gsap.fromTo(
-        cards,
-        { opacity: 0, y: 20, scale: 0.965 },
-        {
-          opacity: 1,
-          y: 0,
-          scale: 1,
-          duration: 0.55,
-          stagger: 0.06,
-          ease: EASE_OUT,
-          clearProps: 'transform,opacity,scale',
-          overwrite: 'auto',
-        }
-      );
+      // The "+ Add Project" card manages its own enter/exit bounce in ProjectsSection.
+      const regularCards = cards.filter((card) => !card.matches('[data-anim-add-card]'));
+      gsap.killTweensOf(regularCards);
+
+      if (regularCards.length > 0) {
+        gsap.fromTo(
+          regularCards,
+          { opacity: 0, y: 20, scale: 0.965 },
+          {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            duration: 0.55,
+            stagger: 0.06,
+            ease: EASE_OUT,
+            clearProps: 'transform,opacity,scale',
+            overwrite: 'auto',
+          }
+        );
+      }
     }
 
     // Clean up triggers left behind by removed cards before recalculating positions

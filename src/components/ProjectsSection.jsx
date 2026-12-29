@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useLayoutEffect, useRef, useState } from 'react';
 import { Plus } from 'lucide-react';
+import gsap from 'gsap';
 import { portfolioData } from '../data/portfolioData';
 import BackgroundDecor from './BackgroundDecor';
 import {
@@ -24,6 +25,95 @@ export default function ProjectsSection({
   onDeleteProject,
   onPlayProject,
 }) {
+  const [showAddCard, setShowAddCard] = useState(manageMode);
+  const addCardRef = useRef(null);
+  const exitTweenRef = useRef(null);
+
+  useLayoutEffect(() => {
+    const card = addCardRef.current;
+
+    if (manageMode) {
+      if (exitTweenRef.current) {
+        exitTweenRef.current.kill();
+        exitTweenRef.current = null;
+      }
+      if (card) {
+        gsap.set(card, { clearProps: 'transform,opacity,scale,rotation' });
+        card.style.pointerEvents = '';
+        delete card.dataset.exiting;
+      }
+      setShowAddCard(true);
+
+      // Play the entrance bounce once per activation, after the card is in the DOM.
+      if (card && !card.dataset.entered) {
+        const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+        if (prefersReduced) {
+          card.dataset.entered = 'true';
+          return;
+        }
+        card.dataset.entered = 'true';
+        gsap.fromTo(
+          card,
+          { opacity: 0, y: 34, scale: 0.86, rotation: -4 },
+          {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            rotation: 0,
+            duration: 0.72,
+            ease: 'back.out(1.9)',
+            clearProps: 'transform,opacity,scale,rotation',
+            overwrite: 'auto',
+          }
+        );
+      }
+      return;
+    }
+
+    if (!showAddCard || !card || card.dataset.exiting) return;
+
+    const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) {
+      setShowAddCard(false);
+      return;
+    }
+
+    delete card.dataset.entered;
+    card.dataset.exiting = 'true';
+    card.style.pointerEvents = 'none';
+    exitTweenRef.current = gsap
+      .timeline({
+        onComplete: () => {
+          delete card.dataset.exiting;
+          card.style.pointerEvents = '';
+          exitTweenRef.current = null;
+          setShowAddCard(false);
+        },
+      })
+      .to(card, {
+        scale: 0.62,
+        y: 16,
+        rotation: 2,
+        duration: 0.36,
+        ease: 'back.in(1.5)',
+        overwrite: 'auto',
+      })
+      .to(card, {
+        opacity: 0,
+        scale: 0.48,
+        duration: 0.14,
+        ease: 'power2.in',
+        overwrite: 'auto',
+      });
+
+    return () => {
+      if (exitTweenRef.current) {
+        exitTweenRef.current.kill();
+        exitTweenRef.current = null;
+      }
+    };
+  }, [manageMode, showAddCard]);
+
   const filteredProjects =
     activeCategory === 'All'
       ? projects
@@ -143,11 +233,13 @@ export default function ProjectsSection({
             />
           ))}
 
-          {/* Dashed "+ Add Project" Trigger Card (only visible when Manage Mode is ON) */}
-          {manageMode && (
+          {/* Dashed "+ Add Project" Trigger Card (stays mounted briefly for exit bounce) */}
+          {showAddCard && (
             <button
+              ref={addCardRef}
               type="button"
               data-anim="project-card"
+              data-anim-add-card
               onClick={onOpenAdd}
               className="add-card-dashed group rounded-[24px] min-h-[22rem] h-full px-6 py-12 flex flex-col items-center justify-center text-center gap-3.5 bg-transparent hover:bg-surface/70 transition-colors focus-visible:outline-2 focus-visible:outline-charcoal focus-visible:outline-offset-2"
             >
