@@ -4,13 +4,17 @@ import { Volume2, VolumeX } from 'lucide-react';
 
 /** 8x8 blocky bitmaps — 2-pixel-thick strokes for a chunky Mojang-style wordmark. */
 const GLYPHS = {
+  P: ['11111110', '11000011', '11000011', '11111110', '11000000', '11000000', '11000000', '11000000'],
+  O: ['00111100', '01111110', '11000011', '11000011', '11000011', '11000011', '01111110', '00111100'],
   R: ['11111111', '11000011', '11000011', '11111111', '11001100', '11000110', '11000011', '11000011'],
-  A: ['00111100', '01111110', '11000011', '11000011', '11111111', '11000011', '11000011', '11000011'],
-  Z: ['11111111', '00000011', '00000110', '00001100', '00011000', '00110000', '01100000', '11111111'],
-  Y: ['11000011', '11000011', '01100110', '00111100', '00011000', '00011000', '00011000', '00011000'],
+  T: ['11111111', '11111111', '00011000', '00011000', '00011000', '00011000', '00011000', '00011000'],
+  F: ['11111111', '11111111', '11000000', '11111100', '11111100', '11000000', '11000000', '11000000'],
+  L: ['11000000', '11000000', '11000000', '11000000', '11000000', '11000000', '11111111', '11111111'],
+  I: ['00111100', '00111100', '00011000', '00011000', '00011000', '00011000', '00111100', '00111100'],
 };
 
-const WORDMARK = 'RAZYA';
+const WORDMARK = 'PORTOFOLIO';
+const SUBTITLE = 'RAZYA';
 
 /** Tiny synthesized 8-bit blips — no external audio assets required. */
 function createRetroAudio() {
@@ -124,6 +128,13 @@ export default function IntroOverlay({ onDone }) {
         onComplete: finish,
       });
 
+      const letterStagger = 0.12;
+      const letters = gsap.utils.toArray('[data-intro="letter"]');
+      const lastLand = 0.18 + (letters.length - 1) * letterStagger + 0.38;
+      const dotAt = lastLand + 0.08;
+      const subAt = dotAt + 0.16;
+      const exitAt = subAt + 1.15;
+
       // 1. Pixel grid & floating blocks snap on like an 8-bit boot screen
       tl.fromTo(
         '[data-intro="bg-pixel"]',
@@ -133,8 +144,8 @@ export default function IntroOverlay({ onDone }) {
       );
 
       // 2. Each blocky letter drops in, squashes on impact, and settles slightly askew
-      gsap.utils.toArray('[data-intro="letter"]').forEach((letter, i) => {
-        const start = 0.18 + i * 0.17;
+      letters.forEach((letter, i) => {
+        const start = 0.18 + i * letterStagger;
         const pixels = letter.querySelectorAll('[data-intro="pixel"]');
         const dust = letter.querySelectorAll('[data-intro="dust-piece"]');
 
@@ -188,41 +199,35 @@ export default function IntroOverlay({ onDone }) {
         tl.call(() => audio.clack(i), null, start + 0.35);
       });
 
-      // 3. Pixel period, credits line, and a tilted Minecraft-style amber splash
+      // 3. Pixel period, small "RAZYA" label, and a soft accent line
       tl.fromTo(
         '[data-intro="dot"]',
         { opacity: 0, scale: 0 },
         { opacity: 1, scale: 1, duration: 0.22, ease: 'back.out(3)' },
-        1.02
+        dotAt
       )
         .fromTo(
           '[data-intro="sub"]',
-          { opacity: 0, y: 8 },
-          { opacity: 1, y: 0, duration: 0.24, ease: 'steps(4)' },
-          1.16
+          { opacity: 0, y: 10 },
+          { opacity: 1, y: 0, duration: 0.32, ease: 'power3.out' },
+          subAt
         )
         .fromTo(
-          '[data-intro="splash"]',
-          { opacity: 0, scale: 0.35, rotation: 18 },
-          { opacity: 1, scale: 1, rotation: -7, duration: 0.42, ease: 'back.out(2.6)' },
-          1.38
-        )
-        .to(
-          '[data-intro="splash"]',
-          { rotation: -4, y: -3, duration: 0.48, repeat: 1, yoyo: true, ease: 'sine.inOut' },
-          1.84
+          '[data-intro="sub-line"]',
+          { scaleX: 0, opacity: 0 },
+          { scaleX: 1, opacity: 1, duration: 0.36, ease: 'power2.out', stagger: 0.06 },
+          subAt + 0.08
         )
         .fromTo(
           '[data-intro="flash"]',
           { opacity: 0 },
-          { opacity: 0.14, duration: 0.08, ease: 'steps(1)' },
-          1.38
+          { opacity: 0.12, duration: 0.08, ease: 'steps(1)' },
+          subAt + 0.08
         )
-        .to('[data-intro="flash"]', { opacity: 0, duration: 0.22, ease: 'steps(2)' }, 1.46)
-        .call(() => audio.chord(), null, 1.38);
+        .to('[data-intro="flash"]', { opacity: 0, duration: 0.22, ease: 'steps(2)' }, subAt + 0.16)
+        .call(() => audio.chord(), null, subAt + 0.08);
 
       // 4. Block-crumble exit, then wipe the overlay away to reveal the hero
-      const exitAt = 2.45;
       tl.to(
         '[data-intro="pixel"], [data-intro="dot"]',
         {
@@ -237,7 +242,7 @@ export default function IntroOverlay({ onDone }) {
         exitAt
       )
         .to(
-          ['[data-intro="sub"]', '[data-intro="splash"]', '[data-intro="hint"]', '[data-intro="sound"]'],
+          ['[data-intro="sub"]', '[data-intro="sub-line"]', '[data-intro="hint"]', '[data-intro="sound"]'],
           { opacity: 0, duration: 0.2 },
           exitAt + 0.05
         )
@@ -275,7 +280,7 @@ export default function IntroOverlay({ onDone }) {
       ref={rootRef}
       className="fixed inset-0 z-[70] bg-canvas flex items-center justify-center overflow-hidden"
       role="status"
-      aria-label="Opening animation — Razya Fahmi portfolio"
+      aria-label="Opening animation — Portfolio Razya"
     >
       {/* Coarse pixel grid + scattered blocks */}
       <div
@@ -304,8 +309,8 @@ export default function IntroOverlay({ onDone }) {
 
       <div className="relative z-10 w-full max-w-[1100px] px-5 flex flex-col items-center justify-center text-center">
         <div
-          className="flex items-end justify-center gap-[clamp(0.25rem,1.1vw,0.85rem)]"
-          style={{ '--px': 'clamp(4px, 1.35vw, 15px)' }}
+          className="flex items-end justify-center gap-[clamp(0.12rem,0.65vw,0.45rem)]"
+          style={{ '--px': 'clamp(3px, 0.92vw, 11px)' }}
           aria-label={WORDMARK}
         >
           {WORDMARK.split('').map((ch, li) => (
@@ -340,23 +345,16 @@ export default function IntroOverlay({ onDone }) {
           />
         </div>
 
-        <p
-          data-intro="sub"
-          className="mt-8 sm:mt-10 flex flex-wrap items-center justify-center gap-3 text-[9px] sm:text-[11px] font-bold tracking-[0.18em] uppercase text-slate"
-          style={{ fontFamily: 'var(--font-pixel)' }}
-        >
-          <span className="w-2 h-2 bg-accent" aria-hidden="true" />
-          Video Editor &amp; Motion Graphics
-          <span className="w-2 h-2 bg-accent" aria-hidden="true" />
-        </p>
-
-        <p
-          data-intro="splash"
-          className="mt-5 text-xs sm:text-sm font-bold text-accent tracking-wide"
-          style={{ fontFamily: 'var(--font-pixel)' }}
-        >
-          Now 100% more pixel-powered!
-        </p>
+        <div data-intro="sub" className="mt-7 sm:mt-9 flex items-center justify-center gap-4 sm:gap-6">
+          <span data-intro="sub-line" className="h-[2px] w-8 sm:w-14 bg-accent origin-center" aria-hidden="true" />
+          <p
+            className="text-[11px] sm:text-[14px] font-bold tracking-[0.42em] uppercase text-slate"
+            style={{ fontFamily: 'var(--font-pixel)' }}
+          >
+            {SUBTITLE}
+          </p>
+          <span data-intro="sub-line" className="h-[2px] w-8 sm:w-14 bg-accent origin-center" aria-hidden="true" />
+        </div>
       </div>
 
       <p
