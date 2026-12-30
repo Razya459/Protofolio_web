@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 96" width="960" height="96" role="img" aria-label="Animated pixel cursor and marquee footer">
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 96" width="960" height="96" role="img" aria-label="Animated pixel cursor and marquee footer">
   <style>
     @keyframes bounceArrow {
       0%, 100% { transform: translate(0, 0) scale(1); }
@@ -150,8 +150,8 @@
   <rect class="spark" x="54" y="26" width="6" height="6" fill="#F6B519"/>
   <rect x="98" y="18" width="844" height="60" fill="#0C0E10" stroke="#3A3E42" stroke-width="2"/>
   <g class="marquee">
-    <text x="120" y="55" fill="#F6B519" font-family="monospace" font-size="14" font-weight="bold" letter-spacing="2">&gt; VIDEO EDITING  //  MOTION GRAPHICS  //  KINETIC TYPOGRAPHY  //  8-BIT PIXEL ERA  //  RAZYA FAHMI © 2026</text>
-    <text x="600" y="55" fill="#F6B519" font-family="monospace" font-size="14" font-weight="bold" letter-spacing="2">&gt; VIDEO EDITING  //  MOTION GRAPHICS  //  KINETIC TYPOGRAPHY  //  8-BIT PIXEL ERA  //  RAZYA FAHMI © 2026</text>
+    <text x="120" y="55" fill="#F6B519" font-family="monospace" font-size="14" font-weight="bold" letter-spacing="2">&gt; WELCOME  //  CREATIVE PORTFOLIO  //  WELCOME  //  8-BIT PIXEL ERA  //  2026</text>
+    <text x="600" y="55" fill="#F6B519" font-family="monospace" font-size="14" font-weight="bold" letter-spacing="2">&gt; WELCOME  //  CREATIVE PORTFOLIO  //  WELCOME  //  8-BIT PIXEL ERA  //  2026</text>
   </g>
   <rect class="blink" x="910" y="42" width="10" height="14" fill="#F6B519"/>
 </svg>

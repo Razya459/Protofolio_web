@@ -1,12 +1,12 @@
 <div align="center">
 
-<img src="assets/readme-banner-v2.svg" alt="RAZYA — animated 8-bit pixel portfolio banner" width="100%" />
+<img src="assets/readme-banner-v2.svg" alt="WELCOME — animated 8-bit pixel portfolio banner" width="100%" />
 
 <br>
 
-## ██ PORTFOLIO // RAZYA FAHMI ██
+## ██ PORTFOLIO // WELCOME ██
 
-**Video Editor & Motion Graphic Designer** — satu halaman, penuh tekstur pixel, dan berasa kayak level baru pas dibuka.
+Satu halaman, penuh tekstur pixel, dan berasa kayak level baru pas dibuka.
 
 ![React](https://img.shields.io/badge/React-19-2B2D2F?style=flat-square)
 ![Vite](https://img.shields.io/badge/Vite-8-F6B519?style=flat-square)
@@ -19,7 +19,7 @@
 </div>
 
 > [!NOTE]
-> **PRESS START →** Website ini dibangun ulang dengan gaya **8-bit / pixel** mengacu pada opening Mojang: huruf `RAZYA` tebal berbasis bitmap `8x8`, cursor panah Windows pixel tanpa trail, sudut kotak semua, hard shadow, dan palet gelap `#141618` + amber `#F6B519`.
+> **PRESS START →** Website ini dibangun ulang dengan gaya **8-bit / pixel** mengacu pada opening Mojang: huruf `WELCOME` tebal berbasis bitmap `8x8`, cursor panah Windows pixel tanpa trail, sudut kotak semua, hard shadow, dan palet gelap `#141618` + amber `#F6B519`.
 
 ---
 
@@ -27,7 +27,7 @@
 
 | ▪ | Fitur | Deskripsi |
 |:---:|---|---|
-| **01** | **Mojang Pixel Intro** | Opening `RAZYA` bitmap `8x8` tebal, reveal per-blok, drop + squash/stretch, debu amber, splash text miring, dan efek suara 8-bit (bisa di-mute / di-skip). |
+| **01** | **Mojang Pixel Intro** | Opening `WELCOME` bitmap `8x8` tebal, reveal per-blok, drop + squash/stretch, debu amber, splash text miring, dan efek suara 8-bit (bisa di-mute / di-skip). |
 | **02** | **Windows Pixel Cursor** | Panah klasik Windows versi 8-bit dengan hotspot ujung kiri-atas, isi amber saat hover, percikan kotak saat klik — **tanpa trail** saat digeser. |
 | **03** | **Editorial Pixel UI** | Semua sudut kotak (`border-radius: 0`), divider panah badge, watermark angka hollow `01`–`04`, kutipan amber, dan watermark vertikal `[NAME] © 2026`. |
 | **04** | **Manage Mode** | Tambah / edit / hapus proyek langsung dari website, tersimpan otomatis di `localStorage`. |
@@ -131,6 +131,6 @@ Semua konten pribadi, bio, kontak, layanan, skill, dan sample proyek ada di satu
 
 **Razya Fahmi Afrianto** · `razyafahmi459@gmail.com` · [Instagram](https://instagram.com) · [Behance](https://behance.net) · [Vimeo](https://vimeo.com)
 
-<sub>RAZYA FAHMI © 2026 — BUILT WITH PIXELS &amp; COFFEE ☕</sub>
+<sub>WELCOME © 2026 — BUILT WITH PIXELS &amp; COFFEE ☕</sub>
 
 </div>
